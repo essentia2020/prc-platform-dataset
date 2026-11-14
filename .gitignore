@@ -35,3 +35,6 @@ data/manifests/*/evidence/*.json
 
 # release archives are deposited on Zenodo, never tracked (D-056)
 /prc-platform-dataset_*.zip
+
+# Raw responses of one-off DataCite probes stay local (hashes are in requests.jsonl)
+data/probes/datacite_probe_*/raw/

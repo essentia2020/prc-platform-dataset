@@ -228,7 +228,7 @@ list is completed before the release freeze.
 | hypothes.is-only journal clubs | heterogeneous, no operator-level documentation, no machine-readable records |
 | Episciences overlay journals | not verifiable in this pass (documentation site unreachable); expected to fail criterion 1 or 2 |
 | Peeriodicals | register-only row `peeriodicals` (D-028): operational, public reviews and decisions, no identifiers in the permitted sources |
-| Octopus | register-only row `octopus` (D-028): publish-first with open reviews; DOIs through DataCite, outside the permitted sources |
+| Octopus | register-only row `octopus` (D-028): publish-first with optional open reviews; DataCite is admitted through a row-declared repository selector (D-077) and the counting rule is set (D-078), but the extraction is not implemented |
 | Researchers.One | about page not reachable at verification; not verifiable |
 | Sinai Immunology Review Project | project domain no longer resolves; not verifiable |
 | bioRxiv / medRxiv comment sections | reader comments, not service-attributable evaluation outputs |

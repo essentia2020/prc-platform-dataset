@@ -1,0 +1,2552 @@
+{
+  "probe": "datacite_read_only",
+  "started_at": "20261114T084105Z",
+  "api": "https://api.datacite.org",
+  "analysis_cutoff_date": "2026-09-30",
+  "arguments": {
+    "client_id": null,
+    "prefix": null,
+    "label": "target",
+    "name_query": "octopus",
+    "register_prefixes": "10.21956,10.5256,10.68336,10.3310",
+    "max_pages": 30,
+    "pause": 1.0,
+    "skip_landscape": false,
+    "out": null
+  },
+  "clients_discovery": {
+    "status": 200,
+    "total": 1,
+    "clients": [
+      {
+        "id": "upnf.octopus",
+        "name": "Octopus",
+        "clientType": "repository",
+        "url": "https://www.octopus.ac/",
+        "provider": "upnf",
+        "prefixes": [
+          "10.57874"
+        ]
+      }
+    ]
+  },
+  "doi_discovery": {
+    "publisher_exact": {
+      "url": "https://api.datacite.org/dois?query=publisher%3A%22Octopus%22&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 11101,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 11101
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 11081
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "report",
+          "title": "Report",
+          "count": 6
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 1
+        },
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 1
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 633
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 946
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3955
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 143
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5423
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 1
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 604
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 630
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4297
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 167
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5402
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 607
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 631
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4294
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 168
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5400
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "clients": [
+        {
+          "id": "upnf.octopus",
+          "title": "Octopus",
+          "count": 11094
+        },
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 6
+        },
+        {
+          "id": "rg.rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.57874",
+          "title": "10.57874",
+          "count": 11094
+        },
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 6
+        },
+        {
+          "id": "10.13140",
+          "title": "10.13140",
+          "count": 1
+        }
+      ],
+      "providers": [
+        {
+          "id": "upnf",
+          "title": "Jisc",
+          "count": 11094
+        },
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 6
+        },
+        {
+          "id": "rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 10489
+        }
+      ]
+    },
+    "publisher_name_exact": {
+      "url": "https://api.datacite.org/dois?query=publisher.name%3A%22Octopus%22&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 11101,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 11101
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 11081
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "report",
+          "title": "Report",
+          "count": 6
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 1
+        },
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 1
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 633
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 946
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3955
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 143
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5423
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 1
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 604
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 630
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4297
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 167
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5402
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 607
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 631
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4294
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 168
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5400
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "clients": [
+        {
+          "id": "upnf.octopus",
+          "title": "Octopus",
+          "count": 11094
+        },
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 6
+        },
+        {
+          "id": "rg.rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.57874",
+          "title": "10.57874",
+          "count": 11094
+        },
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 6
+        },
+        {
+          "id": "10.13140",
+          "title": "10.13140",
+          "count": 1
+        }
+      ],
+      "providers": [
+        {
+          "id": "upnf",
+          "title": "Jisc",
+          "count": 11094
+        },
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 6
+        },
+        {
+          "id": "rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 10489
+        }
+      ]
+    },
+    "url_wildcard": {
+      "url": "https://api.datacite.org/dois?query=url%3A%2Aoctopus%2A&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 11502,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 11502
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 11092
+        },
+        {
+          "id": "dataset",
+          "title": "Dataset",
+          "count": 125
+        },
+        {
+          "id": "audiovisual",
+          "title": "Audiovisual",
+          "count": 65
+        },
+        {
+          "id": "conference-proceeding",
+          "title": "Conference Proceeding",
+          "count": 41
+        },
+        {
+          "id": "collection",
+          "title": "Collection",
+          "count": 37
+        },
+        {
+          "id": "journal-article",
+          "title": "Journal Article",
+          "count": 32
+        },
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 28
+        },
+        {
+          "id": "dissertation",
+          "title": "Dissertation",
+          "count": 24
+        },
+        {
+          "id": "image",
+          "title": "Image",
+          "count": 22
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "sound",
+          "title": "Sound",
+          "count": 12
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 6
+        },
+        {
+          "id": "presentation",
+          "title": "Presentation",
+          "count": 4
+        },
+        {
+          "id": "model",
+          "title": "Model",
+          "count": 2
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 659
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 988
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4034
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 212
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5474
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 32
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 18
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 44
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 10
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 12
+        },
+        {
+          "id": "2015",
+          "title": "2015",
+          "count": 7
+        },
+        {
+          "id": "2013",
+          "title": "2013",
+          "count": 2
+        },
+        {
+          "id": "2012",
+          "title": "2012",
+          "count": 2
+        },
+        {
+          "id": "2009",
+          "title": "2009",
+          "count": 8
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 638
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 674
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4366
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 256
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5454
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 24
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 20
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 36
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 8
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 4
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 643
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 675
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4361
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 257
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5452
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 24
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 20
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 36
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 8
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 4
+        }
+      ],
+      "clients": [
+        {
+          "id": "upnf.octopus",
+          "title": "Octopus",
+          "count": 11094
+        },
+        {
+          "id": "figshare.ars",
+          "title": "figshare Academic Research System",
+          "count": 256
+        },
+        {
+          "id": "dk.ices",
+          "title": "International Council for the Exploration of the Sea (ICES)",
+          "count": 40
+        },
+        {
+          "id": "ardcx.utas",
+          "title": "University of Tasmania",
+          "count": 24
+        },
+        {
+          "id": "pdsc.repo",
+          "title": "PARADISEC",
+          "count": 18
+        },
+        {
+          "id": "jbru.openedit",
+          "title": "OpenEdition Center",
+          "count": 12
+        },
+        {
+          "id": "undsci.oopmau",
+          "title": "Underline Science Inc.",
+          "count": 12
+        },
+        {
+          "id": "figshare.lest",
+          "title": "University of Leicester",
+          "count": 10
+        },
+        {
+          "id": "uow.figshare",
+          "title": "University of Wollongong",
+          "count": 8
+        },
+        {
+          "id": "latrobe.repo",
+          "title": "La Trobe University",
+          "count": 6
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.57874",
+          "title": "10.57874",
+          "count": 11094
+        },
+        {
+          "id": "10.6084",
+          "title": "10.6084",
+          "count": 256
+        },
+        {
+          "id": "10.17895",
+          "title": "10.17895",
+          "count": 40
+        },
+        {
+          "id": "10.25959",
+          "title": "10.25959",
+          "count": 24
+        },
+        {
+          "id": "10.26278",
+          "title": "10.26278",
+          "count": 15
+        },
+        {
+          "id": "10.48448",
+          "title": "10.48448",
+          "count": 12
+        },
+        {
+          "id": "10.58079",
+          "title": "10.58079",
+          "count": 12
+        },
+        {
+          "id": "10.25392",
+          "title": "10.25392",
+          "count": 10
+        },
+        {
+          "id": "10.71747",
+          "title": "10.71747",
+          "count": 8
+        },
+        {
+          "id": "10.25384",
+          "title": "10.25384",
+          "count": 6
+        }
+      ],
+      "providers": [
+        {
+          "id": "upnf",
+          "title": "Jisc",
+          "count": 11094
+        },
+        {
+          "id": "otjm",
+          "title": "Figshare Internal",
+          "count": 256
+        },
+        {
+          "id": "hgee",
+          "title": "International Council for the Exploration of the Sea",
+          "count": 40
+        },
+        {
+          "id": "utas",
+          "title": "University of Tasmania",
+          "count": 24
+        },
+        {
+          "id": "pdsc",
+          "title": "PARADISEC",
+          "count": 18
+        },
+        {
+          "id": "jbru",
+          "title": "Centre National de la Recherche Scientifique",
+          "count": 12
+        },
+        {
+          "id": "undsci",
+          "title": "Underline Science Inc.",
+          "count": 12
+        },
+        {
+          "id": "wnij",
+          "title": "University of Leicester",
+          "count": 10
+        },
+        {
+          "id": "uow",
+          "title": "University of Wollongong",
+          "count": 8
+        },
+        {
+          "id": "latrobe",
+          "title": "La Trobe University",
+          "count": 6
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 10884
+        }
+      ]
+    }
+  },
+  "register_review_prefixes_in_datacite": {
+    "10.21956": {
+      "url": "https://api.datacite.org/dois?prefix=10.21956&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    },
+    "10.5256": {
+      "url": "https://api.datacite.org/dois?prefix=10.5256&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    },
+    "10.68336": {
+      "url": "https://api.datacite.org/dois?prefix=10.68336&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    },
+    "10.3310": {
+      "url": "https://api.datacite.org/dois?prefix=10.3310&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    }
+  },
+  "landscape": {
+    "all_peer_review": {
+      "url": "https://api.datacite.org/dois?resource-type-id=peer-review&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 36188,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 36188
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 36188
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 10314
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 9953
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3320
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 1751
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 747
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 475
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 420
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 347
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 405
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 427
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 335
+        },
+        {
+          "id": "2015",
+          "title": "2015",
+          "count": 339
+        },
+        {
+          "id": "2014",
+          "title": "2014",
+          "count": 258
+        },
+        {
+          "id": "2013",
+          "title": "2013",
+          "count": 235
+        },
+        {
+          "id": "2012",
+          "title": "2012",
+          "count": 243
+        },
+        {
+          "id": "2011",
+          "title": "2011",
+          "count": 242
+        },
+        {
+          "id": "2010",
+          "title": "2010",
+          "count": 221
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 12261
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 9952
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3099
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 1877
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 7882
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 586
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 355
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 124
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 49
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 3
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 12255
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 9952
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3100
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 1879
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 7880
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 586
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 355
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 123
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 49
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 3
+        }
+      ],
+      "clients": [
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 25054
+        },
+        {
+          "id": "tib.mediarep",
+          "title": "FID Media Publish",
+          "count": 10115
+        },
+        {
+          "id": "cos.osf",
+          "title": "Open Science Framework",
+          "count": 324
+        },
+        {
+          "id": "cifra.journals",
+          "title": "Cifra LLC Journals",
+          "count": 199
+        },
+        {
+          "id": "zbmed.oroboros",
+          "title": "Oroboros Instruments",
+          "count": 70
+        },
+        {
+          "id": "admee.prod",
+          "title": "Association pour le Développement des Méthodologies d’Évaluation en Éducation - Europe",
+          "count": 64
+        },
+        {
+          "id": "wlym.reticula",
+          "title": "Reticula",
+          "count": 52
+        },
+        {
+          "id": "msu.core",
+          "title": "Knowledge Commons Works",
+          "count": 45
+        },
+        {
+          "id": "wwpx.bkb",
+          "title": "Bundesakademie für Kulturelle Bildung Wolfenbüttel e.V.",
+          "count": 38
+        },
+        {
+          "id": "csic.digital",
+          "title": "Digital CSIC",
+          "count": 33
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 25054
+        },
+        {
+          "id": "10.25969",
+          "title": "10.25969",
+          "count": 10115
+        },
+        {
+          "id": "10.17605",
+          "title": "10.17605",
+          "count": 324
+        },
+        {
+          "id": "10.60797",
+          "title": "10.60797",
+          "count": 199
+        },
+        {
+          "id": "10.26124",
+          "title": "10.26124",
+          "count": 70
+        },
+        {
+          "id": "10.48782",
+          "title": "10.48782",
+          "count": 64
+        },
+        {
+          "id": "10.83114",
+          "title": "10.83114",
+          "count": 52
+        },
+        {
+          "id": "10.17613",
+          "title": "10.17613",
+          "count": 45
+        },
+        {
+          "id": "10.25529",
+          "title": "10.25529",
+          "count": 38
+        },
+        {
+          "id": "10.20350",
+          "title": "10.20350",
+          "count": 33
+        }
+      ],
+      "providers": [
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 25054
+        },
+        {
+          "id": "dbvx",
+          "title": "Philipps-Universität Marburg/Universitätsbibliothek",
+          "count": 10115
+        },
+        {
+          "id": "cos",
+          "title": "Center for Open Science",
+          "count": 324
+        },
+        {
+          "id": "cifra",
+          "title": "CIFRA",
+          "count": 199
+        },
+        {
+          "id": "wfnq",
+          "title": "ZB MED Bucket",
+          "count": 83
+        },
+        {
+          "id": "admee",
+          "title": "Association pour le Développement de la Mesure et de l'Evaluation en Education",
+          "count": 64
+        },
+        {
+          "id": "wlym",
+          "title": "Istituto Superiore per la Protezione e la Ricerca Ambientale",
+          "count": 52
+        },
+        {
+          "id": "msu",
+          "title": "Michigan State University",
+          "count": 45
+        },
+        {
+          "id": "aadh",
+          "title": "Bundesakademie für Kulturelle Bildung Wolfenbüttel e.V.",
+          "count": 38
+        },
+        {
+          "id": "csic",
+          "title": "Spanish National Research Council (CSIC)",
+          "count": 33
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 36143
+        }
+      ]
+    },
+    "zenodo_peer_review": {
+      "url": "https://api.datacite.org/dois?client-id=cern.zenodo&resource-type-id=peer-review&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 25054,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 25054
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 25054
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 9719
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 9475
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 2875
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 1394
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 419
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 253
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 160
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 99
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 143
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 103
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 45
+        },
+        {
+          "id": "2015",
+          "title": "2015",
+          "count": 59
+        },
+        {
+          "id": "2014",
+          "title": "2014",
+          "count": 47
+        },
+        {
+          "id": "2013",
+          "title": "2013",
+          "count": 20
+        },
+        {
+          "id": "2012",
+          "title": "2012",
+          "count": 20
+        },
+        {
+          "id": "2011",
+          "title": "2011",
+          "count": 16
+        },
+        {
+          "id": "2010",
+          "title": "2010",
+          "count": 17
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 11439
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 9509
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 2667
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 1067
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 266
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 82
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 24
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 11433
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 9509
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 2667
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 1067
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 266
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 82
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 24
+        }
+      ],
+      "clients": [
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 25054
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 25054
+        }
+      ],
+      "providers": [
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 25054
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 25054
+        }
+      ]
+    },
+    "zenodo_peer_review_title_prereview": {
+      "url": "https://api.datacite.org/dois?client-id=cern.zenodo&resource-type-id=peer-review&query=titles.title%3APREreview&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 3787,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 3787
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 3787
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 1568
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 1295
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 536
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 370
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 18
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 1568
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 1295
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 536
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 370
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 18
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 1567
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 1295
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 536
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 370
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 18
+        }
+      ],
+      "clients": [
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 3787
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 3787
+        }
+      ],
+      "providers": [
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 3787
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 3787
+        }
+      ]
+    },
+    "relation_reviews_any_type": {
+      "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relationType%3AReviews&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 41882,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 41882
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 35469
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 4813
+        },
+        {
+          "id": "journal-article",
+          "title": "Journal Article",
+          "count": 607
+        },
+        {
+          "id": "report",
+          "title": "Report",
+          "count": 351
+        },
+        {
+          "id": "preprint",
+          "title": "Preprint",
+          "count": 270
+        },
+        {
+          "id": "dataset",
+          "title": "Dataset",
+          "count": 131
+        },
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 42
+        },
+        {
+          "id": "book",
+          "title": "Book",
+          "count": 35
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 24
+        },
+        {
+          "id": "conference-paper",
+          "title": "Conference Paper",
+          "count": 23
+        },
+        {
+          "id": "image",
+          "title": "Image",
+          "count": 23
+        },
+        {
+          "id": "audiovisual",
+          "title": "Audiovisual",
+          "count": 17
+        },
+        {
+          "id": "book-chapter",
+          "title": "Book Chapter",
+          "count": 17
+        },
+        {
+          "id": "journal",
+          "title": "Journal",
+          "count": 12
+        },
+        {
+          "id": "event",
+          "title": "Event",
+          "count": 11
+        },
+        {
+          "id": "model",
+          "title": "Model",
+          "count": 8
+        },
+        {
+          "id": "collection",
+          "title": "Collection",
+          "count": 6
+        },
+        {
+          "id": "dissertation",
+          "title": "Dissertation",
+          "count": 6
+        },
+        {
+          "id": "physical-object",
+          "title": "Physical Object",
+          "count": 5
+        },
+        {
+          "id": "interactive-resource",
+          "title": "Interactive Resource",
+          "count": 4
+        },
+        {
+          "id": "output-management-plan",
+          "title": "Output Management Plan",
+          "count": 4
+        },
+        {
+          "id": "conference-proceeding",
+          "title": "Conference Proceeding",
+          "count": 2
+        },
+        {
+          "id": "presentation",
+          "title": "Presentation",
+          "count": 2
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 2601
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 1886
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 931
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 498
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 312
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 477
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 3257
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 4820
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 5523
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 2775
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 3758
+        },
+        {
+          "id": "2015",
+          "title": "2015",
+          "count": 3294
+        },
+        {
+          "id": "2014",
+          "title": "2014",
+          "count": 3299
+        },
+        {
+          "id": "2013",
+          "title": "2013",
+          "count": 3716
+        },
+        {
+          "id": "2012",
+          "title": "2012",
+          "count": 1923
+        },
+        {
+          "id": "2011",
+          "title": "2011",
+          "count": 2710
+        },
+        {
+          "id": "2010",
+          "title": "2010",
+          "count": 12
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 2764
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 1898
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 927
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 549
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 522
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 557
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 3660
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 4082
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 5654
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 3002
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 2764
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 1897
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 927
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 549
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 522
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 557
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 3660
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 4082
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 5654
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 3002
+        }
+      ],
+      "clients": [
+        {
+          "id": "wwpx.bsb",
+          "title": "Bayerische Staatsbibliothek",
+          "count": 29927
+        },
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 6150
+        },
+        {
+          "id": "cngb.gigadb",
+          "title": "GigaDB",
+          "count": 2994
+        },
+        {
+          "id": "vgzm.xxtrle",
+          "title": "recensio.antiquitatis",
+          "count": 1070
+        },
+        {
+          "id": "vgzm.dhlils",
+          "title": "resensio.artium",
+          "count": 1057
+        },
+        {
+          "id": "cifra.journals",
+          "title": "Cifra LLC Journals",
+          "count": 199
+        },
+        {
+          "id": "tib.mediarep",
+          "title": "FID Media Publish",
+          "count": 136
+        },
+        {
+          "id": "figshare.ars",
+          "title": "figshare Academic Research System",
+          "count": 135
+        },
+        {
+          "id": "zbmed.oroboros",
+          "title": "Oroboros Instruments",
+          "count": 62
+        },
+        {
+          "id": "tawj.musi",
+          "title": "Res Musica",
+          "count": 28
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.15463",
+          "title": "10.15463",
+          "count": 29927
+        },
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 6150
+        },
+        {
+          "id": "10.5524",
+          "title": "10.5524",
+          "count": 2994
+        },
+        {
+          "id": "10.21245",
+          "title": "10.21245",
+          "count": 1070
+        },
+        {
+          "id": "10.18446",
+          "title": "10.18446",
+          "count": 1057
+        },
+        {
+          "id": "10.60797",
+          "title": "10.60797",
+          "count": 199
+        },
+        {
+          "id": "10.25969",
+          "title": "10.25969",
+          "count": 136
+        },
+        {
+          "id": "10.6084",
+          "title": "10.6084",
+          "count": 135
+        },
+        {
+          "id": "10.26124",
+          "title": "10.26124",
+          "count": 62
+        },
+        {
+          "id": "10.58162",
+          "title": "10.58162",
+          "count": 28
+        }
+      ],
+      "providers": [
+        {
+          "id": "duws",
+          "title": "Bayerische Staatsbibliothek",
+          "count": 29927
+        },
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 6150
+        },
+        {
+          "id": "cngb",
+          "title": "China National GeneBank",
+          "count": 2994
+        },
+        {
+          "id": "vgzm",
+          "title": "Universitätsbibliothek Heidelberg",
+          "count": 2127
+        },
+        {
+          "id": "cifra",
+          "title": "CIFRA",
+          "count": 199
+        },
+        {
+          "id": "dbvx",
+          "title": "Philipps-Universität Marburg/Universitätsbibliothek",
+          "count": 136
+        },
+        {
+          "id": "otjm",
+          "title": "Figshare Internal",
+          "count": 135
+        },
+        {
+          "id": "wfnq",
+          "title": "ZB MED Bucket",
+          "count": 63
+        },
+        {
+          "id": "tawj",
+          "title": "University of Tartu",
+          "count": 28
+        },
+        {
+          "id": "aacs",
+          "title": "Parafia Ewangelicko-Augsburska w Gdańsku",
+          "count": 23
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 35921
+        },
+        {
+          "id": "3",
+          "title": "Schema 3",
+          "count": 1468
+        }
+      ]
+    },
+    "relation_isreviewedby_any_type": {
+      "url": "https://api.datacite.org/dois?query=relatedIdentifiers.relationType%3AIsReviewedBy&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 3623,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 3623
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 1897
+        },
+        {
+          "id": "book",
+          "title": "Book",
+          "count": 234
+        },
+        {
+          "id": "journal-article",
+          "title": "Journal Article",
+          "count": 211
+        },
+        {
+          "id": "dataset",
+          "title": "Dataset",
+          "count": 208
+        },
+        {
+          "id": "preprint",
+          "title": "Preprint",
+          "count": 198
+        },
+        {
+          "id": "conference-paper",
+          "title": "Conference Paper",
+          "count": 61
+        },
+        {
+          "id": "report",
+          "title": "Report",
+          "count": 60
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 60
+        },
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 54
+        },
+        {
+          "id": "image",
+          "title": "Image",
+          "count": 39
+        },
+        {
+          "id": "book-chapter",
+          "title": "Book Chapter",
+          "count": 23
+        },
+        {
+          "id": "audiovisual",
+          "title": "Audiovisual",
+          "count": 17
+        },
+        {
+          "id": "conference-proceeding",
+          "title": "Conference Proceeding",
+          "count": 15
+        },
+        {
+          "id": "dissertation",
+          "title": "Dissertation",
+          "count": 15
+        },
+        {
+          "id": "journal",
+          "title": "Journal",
+          "count": 13
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "event",
+          "title": "Event",
+          "count": 4
+        },
+        {
+          "id": "model",
+          "title": "Model",
+          "count": 4
+        },
+        {
+          "id": "collection",
+          "title": "Collection",
+          "count": 2
+        },
+        {
+          "id": "physical-object",
+          "title": "Physical Object",
+          "count": 1
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 599
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 427
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 264
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 330
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 232
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 290
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 257
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 293
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 251
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 136
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 138
+        },
+        {
+          "id": "2015",
+          "title": "2015",
+          "count": 122
+        },
+        {
+          "id": "2014",
+          "title": "2014",
+          "count": 74
+        },
+        {
+          "id": "2013",
+          "title": "2013",
+          "count": 53
+        },
+        {
+          "id": "2012",
+          "title": "2012",
+          "count": 25
+        },
+        {
+          "id": "2011",
+          "title": "2011",
+          "count": 21
+        },
+        {
+          "id": "2010",
+          "title": "2010",
+          "count": 7
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 660
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 476
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 295
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 324
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 279
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 297
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 284
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 750
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 253
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 4
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 660
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 477
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 295
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 323
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 279
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 297
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 283
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 759
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 244
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 4
+        }
+      ],
+      "clients": [
+        {
+          "id": "tib.unibi",
+          "title": "PUB - Publications at Bielefeld University",
+          "count": 1399
+        },
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 1342
+        },
+        {
+          "id": "austintx.atxdr",
+          "title": "City of Austin Digital Repository",
+          "count": 495
+        },
+        {
+          "id": "tib.mediarep",
+          "title": "FID Media Publish",
+          "count": 131
+        },
+        {
+          "id": "iwfh.pub",
+          "title": "Hochschule Bielefeld Publikationsserver",
+          "count": 71
+        },
+        {
+          "id": "pawsey.repo",
+          "title": "Pawsey Supercomputing Research Centre",
+          "count": 61
+        },
+        {
+          "id": "griffith.figshare",
+          "title": "Griffith University Figshare",
+          "count": 31
+        },
+        {
+          "id": "figshare.ars",
+          "title": "figshare Academic Research System",
+          "count": 17
+        },
+        {
+          "id": "unimelb.repo1",
+          "title": "University of Melbourne data repository",
+          "count": 8
+        },
+        {
+          "id": "bl.lincoln",
+          "title": "Lincoln repository",
+          "count": 7
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.4119",
+          "title": "10.4119",
+          "count": 1399
+        },
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 1342
+        },
+        {
+          "id": "10.26000",
+          "title": "10.26000",
+          "count": 495
+        },
+        {
+          "id": "10.25969",
+          "title": "10.25969",
+          "count": 131
+        },
+        {
+          "id": "10.57720",
+          "title": "10.57720",
+          "count": 72
+        },
+        {
+          "id": "10.48569",
+          "title": "10.48569",
+          "count": 61
+        },
+        {
+          "id": "10.57831",
+          "title": "10.57831",
+          "count": 31
+        },
+        {
+          "id": "10.6084",
+          "title": "10.6084",
+          "count": 17
+        },
+        {
+          "id": "10.26188",
+          "title": "10.26188",
+          "count": 8
+        },
+        {
+          "id": "10.24385",
+          "title": "10.24385",
+          "count": 7
+        }
+      ],
+      "providers": [
+        {
+          "id": "oexl",
+          "title": "Bielefeld University",
+          "count": 1399
+        },
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 1342
+        },
+        {
+          "id": "qjzc",
+          "title": "Deactivated repositories",
+          "count": 495
+        },
+        {
+          "id": "dbvx",
+          "title": "Philipps-Universität Marburg/Universitätsbibliothek",
+          "count": 131
+        },
+        {
+          "id": "iwfh",
+          "title": "Hochschule Bielefeld - University of Applied Sciences and Arts",
+          "count": 72
+        },
+        {
+          "id": "pawsey",
+          "title": "Pawsey Supercomputing Research Centre",
+          "count": 61
+        },
+        {
+          "id": "griffith",
+          "title": "Griffith University",
+          "count": 31
+        },
+        {
+          "id": "otjm",
+          "title": "Figshare Internal",
+          "count": 17
+        },
+        {
+          "id": "unimelb",
+          "title": "The University of Melbourne",
+          "count": 8
+        },
+        {
+          "id": "nmku",
+          "title": "University of Lincoln",
+          "count": 7
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 2728
+        },
+        {
+          "id": "3",
+          "title": "Schema 3",
+          "count": 11
+        }
+      ]
+    }
+  },
+  "target": null,
+  "requests_made": 13
+}

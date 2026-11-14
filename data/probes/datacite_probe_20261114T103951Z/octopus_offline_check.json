@@ -1,0 +1,756 @@
+{
+  "run": "C:\\Projects\\prc-platform-dataset\\data\\probes\\datacite_probe_20261114T103951Z",
+  "raw_pages_read": 56,
+  "records": 11094,
+  "cutoff": "2026-09-30",
+  "role_by_kind": [
+    [
+      "Other/ANALYSIS",
+      "container",
+      48
+    ],
+    [
+      "Other/ANALYSIS",
+      "edition",
+      61
+    ],
+    [
+      "Other/DATA",
+      "container",
+      58
+    ],
+    [
+      "Other/DATA",
+      "edition",
+      69
+    ],
+    [
+      "Other/HYPOTHESIS",
+      "container",
+      118
+    ],
+    [
+      "Other/HYPOTHESIS",
+      "edition",
+      142
+    ],
+    [
+      "Other/HYPOTHESIS",
+      "standalone",
+      1
+    ],
+    [
+      "Other/INTERPRETATION",
+      "container",
+      28
+    ],
+    [
+      "Other/INTERPRETATION",
+      "edition",
+      35
+    ],
+    [
+      "Other/PROBLEM",
+      "container",
+      262
+    ],
+    [
+      "Other/PROBLEM",
+      "edition",
+      315
+    ],
+    [
+      "Other/PROBLEM",
+      "standalone",
+      9733
+    ],
+    [
+      "Other/PROTOCOL",
+      "container",
+      76
+    ],
+    [
+      "Other/PROTOCOL",
+      "edition",
+      91
+    ],
+    [
+      "Other/REAL_WORLD_APPLICATION",
+      "container",
+      20
+    ],
+    [
+      "Other/REAL_WORLD_APPLICATION",
+      "edition",
+      24
+    ],
+    [
+      "PeerReview/PEER_REVIEW",
+      "container",
+      1
+    ],
+    [
+      "PeerReview/PEER_REVIEW",
+      "edition",
+      1
+    ],
+    [
+      "PeerReview/PEER_REVIEW",
+      "standalone",
+      10
+    ],
+    [
+      "Software/",
+      "standalone",
+      1
+    ]
+  ],
+  "role_totals": {
+    "standalone": 9745,
+    "container": 611,
+    "edition": 738
+  },
+  "role_by_version_field": [
+    [
+      "container",
+      "empty",
+      611
+    ],
+    [
+      "edition",
+      "set",
+      738
+    ],
+    [
+      "standalone",
+      "empty",
+      9745
+    ]
+  ],
+  "relation_targets": [
+    [
+      "HasVersion",
+      "inside_repository",
+      738
+    ],
+    [
+      "IsNewVersionOf",
+      "inside_repository",
+      127
+    ],
+    [
+      "IsPreviousVersionOf",
+      "inside_repository",
+      127
+    ],
+    [
+      "IsReviewedBy",
+      "inside_repository",
+      8
+    ],
+    [
+      "IsVersionOf",
+      "inside_repository",
+      738
+    ],
+    [
+      "Reviews",
+      "inside_repository",
+      8
+    ]
+  ],
+  "editions_per_container": [
+    [
+      1,
+      532
+    ],
+    [
+      2,
+      55
+    ],
+    [
+      3,
+      14
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      7,
+      3
+    ]
+  ],
+  "containers_per_edition": [
+    [
+      1,
+      738
+    ]
+  ],
+  "publication_year_vs_created_year": [
+    [
+      "container",
+      "different_year",
+      18
+    ],
+    [
+      "container",
+      "same_year",
+      593
+    ],
+    [
+      "edition",
+      "different_year",
+      24
+    ],
+    [
+      "edition",
+      "same_year",
+      714
+    ],
+    [
+      "standalone",
+      "different_year",
+      360
+    ],
+    [
+      "standalone",
+      "same_year",
+      9385
+    ]
+  ],
+  "role_publication_year_created_year": [
+    [
+      "container",
+      "2022",
+      "2022",
+      20
+    ],
+    [
+      "container",
+      "2023",
+      "2023",
+      66
+    ],
+    [
+      "container",
+      "2024",
+      "2023",
+      2
+    ],
+    [
+      "container",
+      "2024",
+      "2024",
+      120
+    ],
+    [
+      "container",
+      "2025",
+      "2023",
+      2
+    ],
+    [
+      "container",
+      "2025",
+      "2024",
+      2
+    ],
+    [
+      "container",
+      "2025",
+      "2025",
+      130
+    ],
+    [
+      "container",
+      "2026",
+      "2025",
+      12
+    ],
+    [
+      "container",
+      "2026",
+      "2026",
+      257
+    ],
+    [
+      "edition",
+      "2022",
+      "2023",
+      20
+    ],
+    [
+      "edition",
+      "2023",
+      "2023",
+      71
+    ],
+    [
+      "edition",
+      "2023",
+      "2024",
+      1
+    ],
+    [
+      "edition",
+      "2024",
+      "2024",
+      144
+    ],
+    [
+      "edition",
+      "2024",
+      "2025",
+      3
+    ],
+    [
+      "edition",
+      "2025",
+      "2025",
+      171
+    ],
+    [
+      "edition",
+      "2026",
+      "2026",
+      328
+    ],
+    [
+      "standalone",
+      "2022",
+      "2022",
+      5382
+    ],
+    [
+      "standalone",
+      "2022",
+      "2023",
+      1
+    ],
+    [
+      "standalone",
+      "2023",
+      "2023",
+      1
+    ],
+    [
+      "standalone",
+      "2024",
+      "2024",
+      3684
+    ],
+    [
+      "standalone",
+      "2025",
+      "2024",
+      342
+    ],
+    [
+      "standalone",
+      "2025",
+      "2025",
+      299
+    ],
+    [
+      "standalone",
+      "2026",
+      "2024",
+      2
+    ],
+    [
+      "standalone",
+      "2026",
+      "2025",
+      15
+    ],
+    [
+      "standalone",
+      "2026",
+      "2026",
+      19
+    ]
+  ],
+  "non_edition_records_by_group_created_year_cutoff": [
+    [
+      "other_kind",
+      "2023",
+      "within_cutoff",
+      1
+    ],
+    [
+      "other_research",
+      "2022",
+      "within_cutoff",
+      15
+    ],
+    [
+      "other_research",
+      "2023",
+      "within_cutoff",
+      44
+    ],
+    [
+      "other_research",
+      "2024",
+      "within_cutoff",
+      71
+    ],
+    [
+      "other_research",
+      "2025",
+      "within_cutoff",
+      82
+    ],
+    [
+      "other_research",
+      "2026",
+      "after_cutoff",
+      14
+    ],
+    [
+      "other_research",
+      "2026",
+      "within_cutoff",
+      123
+    ],
+    [
+      "peer_review",
+      "2024",
+      "within_cutoff",
+      2
+    ],
+    [
+      "peer_review",
+      "2025",
+      "within_cutoff",
+      4
+    ],
+    [
+      "peer_review",
+      "2026",
+      "after_cutoff",
+      1
+    ],
+    [
+      "peer_review",
+      "2026",
+      "within_cutoff",
+      4
+    ],
+    [
+      "problem",
+      "2022",
+      "within_cutoff",
+      5387
+    ],
+    [
+      "problem",
+      "2023",
+      "within_cutoff",
+      27
+    ],
+    [
+      "problem",
+      "2024",
+      "within_cutoff",
+      4077
+    ],
+    [
+      "problem",
+      "2025",
+      "within_cutoff",
+      370
+    ],
+    [
+      "problem",
+      "2026",
+      "after_cutoff",
+      16
+    ],
+    [
+      "problem",
+      "2026",
+      "within_cutoff",
+      118
+    ]
+  ],
+  "review_families_total": 11,
+  "review_families_by_basis_created_year_cutoff": [
+    [
+      "continues_fallback",
+      "2024",
+      "within_cutoff",
+      2
+    ],
+    [
+      "continues_fallback",
+      "2025",
+      "within_cutoff",
+      1
+    ],
+    [
+      "reviews_relation",
+      "2025",
+      "within_cutoff",
+      3
+    ],
+    [
+      "reviews_relation",
+      "2026",
+      "after_cutoff",
+      1
+    ],
+    [
+      "reviews_relation",
+      "2026",
+      "within_cutoff",
+      4
+    ]
+  ],
+  "review_families_with_both_relations": 0,
+  "review_relation_targets_outside": [],
+  "reviewed_families_total": 10,
+  "reviewed_families_qualifying_total": 9,
+  "reviewed_families_by_basis_and_state": [
+    [
+      "continues_fallback",
+      "qualifying",
+      3
+    ],
+    [
+      "reviews_relation",
+      "not_qualifying",
+      1
+    ],
+    [
+      "reviews_relation",
+      "qualifying",
+      6
+    ]
+  ],
+  "reviewed_families_by_kind_role_posting_year_state": [
+    [
+      "Other/ANALYSIS",
+      "container",
+      "2026",
+      "qualifying",
+      1
+    ],
+    [
+      "Other/HYPOTHESIS",
+      "container",
+      "2024",
+      "qualifying",
+      2
+    ],
+    [
+      "Other/PROBLEM",
+      "container",
+      "2024",
+      "qualifying",
+      1
+    ],
+    [
+      "Other/PROBLEM",
+      "container",
+      "2026",
+      "not_qualifying",
+      1
+    ],
+    [
+      "Other/PROBLEM",
+      "standalone",
+      "2022",
+      "qualifying",
+      1
+    ],
+    [
+      "Other/PROBLEM",
+      "standalone",
+      "2024",
+      "qualifying",
+      3
+    ],
+    [
+      "Other/PROTOCOL",
+      "container",
+      "2023",
+      "qualifying",
+      1
+    ]
+  ],
+  "reviewed_families_date_order": {
+    "review_on_or_after_posting": 10
+  },
+  "review_links": {
+    "from_review_side": 8,
+    "from_reviewed_side": 8,
+    "only_from_review_side": 0,
+    "only_from_reviewed_side": 0
+  },
+  "review_family_listing": [
+    {
+      "review_family": "10.57874/8gz2-ay61",
+      "review_created": "2026-10-02",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/whgf-qh15",
+          "kind": "Other/PROBLEM",
+          "role": "container",
+          "posted": "2026-09-01"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/bjhe-3336",
+      "review_created": "2025-10-12",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/5nj8-zm76",
+          "kind": "Other/PROBLEM",
+          "role": "standalone",
+          "posted": "2024-11-25"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/gwvb-7m89",
+      "review_created": "2026-05-20",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/6qq7-7708",
+          "kind": "Other/PROBLEM",
+          "role": "container",
+          "posted": "2024-12-17"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/j8bh-ed11",
+      "review_created": "2025-02-25",
+      "review_role": "standalone",
+      "basis": "continues_fallback",
+      "reviewed_families": [
+        {
+          "family": "10.57874/dgr5-ma73",
+          "kind": "Other/PROBLEM",
+          "role": "standalone",
+          "posted": "2024-11-25"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/k9cz-ez59",
+      "review_created": "2025-07-14",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/c4n4-d597",
+          "kind": "Other/HYPOTHESIS",
+          "role": "container",
+          "posted": "2024-11-19"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/n480-gx28",
+      "review_created": "2025-07-31",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/4g4v-m255",
+          "kind": "Other/PROBLEM",
+          "role": "standalone",
+          "posted": "2024-11-25"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/t5h5-x592",
+      "review_created": "2026-06-10",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/kfp4-2z03",
+          "kind": "Other/HYPOTHESIS",
+          "role": "container",
+          "posted": "2024-12-17"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/v5jw-aa78",
+      "review_created": "2024-03-14",
+      "review_role": "standalone",
+      "basis": "continues_fallback",
+      "reviewed_families": [
+        {
+          "family": "10.57874/w5jk-cn56",
+          "kind": "Other/PROBLEM",
+          "role": "standalone",
+          "posted": "2022-07-14"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/x5sz-1a70",
+      "review_created": "2026-05-04",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/6qq7-7708",
+          "kind": "Other/PROBLEM",
+          "role": "container",
+          "posted": "2024-12-17"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/xtsb-xs05",
+      "review_created": "2024-02-16",
+      "review_role": "container",
+      "basis": "continues_fallback",
+      "reviewed_families": [
+        {
+          "family": "10.57874/nmvx-c419",
+          "kind": "Other/PROTOCOL",
+          "role": "container",
+          "posted": "2023-06-14"
+        }
+      ]
+    },
+    {
+      "review_family": "10.57874/y93x-4p77",
+      "review_created": "2026-05-12",
+      "review_role": "standalone",
+      "basis": "reviews_relation",
+      "reviewed_families": [
+        {
+          "family": "10.57874/pd2v-fy20",
+          "kind": "Other/ANALYSIS",
+          "role": "container",
+          "posted": "2026-03-04"
+        }
+      ]
+    }
+  ]
+}

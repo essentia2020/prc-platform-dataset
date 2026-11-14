@@ -2496,3 +2496,123 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   Unjournal (D-058 follow-up, D-063); Review Commons and PeerRef depend on
   sciety/sciety#4254.
 - Update 2026-10-31: Crossref selectors adopted for The Unjournal (D-063), MetaROR (D-064) and Review Commons (D-065), all applied at the next extraction. PeerRef remains source_not_covering and depends on sciety/sciety#4254; a direct request to the service follows if Sciety declines.
+
+## D-077 DataCite admitted as a source through row-declared repository selectors only
+
+- Date: 2026-11-14
+- Status: decided (source admission only; no row is quantified by this decision)
+- decided_by: researcher
+- Question: Octopus mints its DOIs through DataCite and has been register_only
+  because DataCite was outside the permitted sources (D-028). Under what
+  condition, if any, may DataCite be used?
+- Options considered: (a) admit DataCite as a general third source, including
+  discovery of services by resource type or relation type; (b) admit it only
+  through a selector declared on a register row that names a DataCite
+  repository identifier; (c) keep two sources and leave Octopus register_only.
+- Decision: (b). A register row may declare a DataCite selector that names one
+  repository (client) identifier. Records are retrieved by that identifier
+  only. Resource type, relation type, publisher name, title and URL may filter
+  records inside the retrieved repository; they never select records across
+  repositories, never discover candidate services and never attribute records
+  to a row. A service whose records sit in a general-purpose repository shared
+  with unrelated depositors cannot be quantified from DataCite under this
+  decision. Unit of count, treatment of peer-review records, versions and the
+  counting event of any DataCite row are set by separate decisions.
+- Evidence: read-only probe of 2026-11-14, 13 requests, all HTTP 200
+  (data/probes/datacite_probe_20261114T084105Z/summary.json;
+  tools/datacite_probe.py). Repository upnf.octopus (provider Jisc, prefix
+  10.57874) holds 11,094 records; the publisher query "Octopus" returns
+  11,101, i.e. 7 records of other repositories. Relation type Reviews:
+  41,882 records, of which 29,927 belong to one library repository.
+  Resource type PeerReview: 36,188 records, of which 25,054 are in Zenodo.
+  The four review prefixes declared in the register (10.21956, 10.5256,
+  10.68336, 10.3310) return 0 DataCite records.
+- Consequences: no count, table or figure changes. Octopus stays
+  register_only until the row-specific decisions are taken and the
+  extraction is implemented and tested. Statements naming two permitted
+  sources are amended when the first DataCite row is quantified. The status
+  of OpenAlex as a diagnostic source is unchanged.
+
+## D-078: Octopus counts reviewed publication families, dated by the DataCite `created` timestamp
+
+- **Date:** 2026-11-14
+- **Status:** decided; extraction not implemented; `octopus` stays
+  `register_only`
+- decided_by: researcher
+- **Question:** Under D-077 the Octopus repository can be read from
+  DataCite. What is a work, which event counts it, how are the DOIs of
+  successive editions treated, which relation names the reviewed work,
+  and which field dates the event when no record carries an `Issued`
+  date?
+- **Options considered:** unit: (a) every DOI; (b) every publication
+  family; (c) families with at least one public review. Event: (d) first
+  public posting of the family, with the evaluation requirement of D-036,
+  as for `qeios_hosted_works` (D-001); (e) the earliest review. Date:
+  (f) the DataCite `created` timestamp; (g) `publicationYear`; (h) D-073
+  applied unchanged, which excludes every record. Reviewed work: (i) the
+  `Reviews` relation only; (j) `Reviews`, and `Continues` for a review
+  family that carries no `Reviews` relation.
+- **Decision:** (c), (d), (f) and (j).
+  1. A work is a publication family: a record without an `IsVersionOf`
+     relation (a container or a standalone record). Records with
+     `IsVersionOf` are editions of their container and are never counted
+     separately.
+  2. An evaluation record is a review family (resource type general
+     `PeerReview`). Its reviewed work is the family of the target of its
+     `Reviews` relation. A review family that carries no `Reviews`
+     relation on any of its records takes the target of its `Continues`
+     relation instead. In both cases the target must be a record of the
+     repository; a review with neither relation creates no work. `Continues`
+     is never read on a review family that has a `Reviews` relation, nor on
+     any record that is not a review. The number of works identified
+     through `Continues` is reported at every run.
+  3. Counting event: first public posting of a family that has at least
+     one review; posting and review are both dated on or before
+     `analysis_cutoff_date`. The row joins the set derived under D-036
+     when the register row is written.
+  4. Posting and review are dated by the UTC date of the `created`
+     timestamp of the family record. This is an exception to D-073 limited
+     to DataCite rows whose records carry no `Issued` date; D-073 is
+     unchanged for Crossref records.
+  5. The number of families without a review is recorded in this decision
+     only. It enters no register row, series, table or figure.
+- **Rationale:** reviews are optional on the platform: a publication is
+  posted without assessment and a review is a separate, voluntary
+  publication type, so a posted family without a review is not an
+  evaluated work. `qeios_hosted_works` already counts a hosted work only
+  when it has a public review (D-001). No record carries an `Issued` date.
+  `publicationYear` has year precision, so the cutoff cannot be applied
+  inside the cutoff year, and it differs from the year of `created` for
+  18 of 611 containers. `created` has day precision
+  for every record; it is a registration timestamp, which is why the
+  exception is stated and limited. 3 of the
+  11 review families carry `Continues` and no `Reviews`
+  relation; with option (i) their reviewed works would be lost. All
+  3 were read on the platform on 2026-11-14 and each
+  `Continues` target is the publication the review assesses, so the
+  relation is admitted for review families only.
+- **Evidence:** https://www.octopus.ac/author-guide ;
+  https://www.octopus.ac/octopus-aims ; offline check of the complete
+  walk (`tools/datacite_offline_check.py`;
+  `data/probes/datacite_probe_20261114T103951Z/octopus_offline_check.json`): 11,094 records =
+  9,745 standalone, 611 containers and 738
+  editions; every edition names exactly one container and every version
+  and review relation target lies inside the repository. Families created
+  on or before 2026-09-30: 10,325 (9,979 of type PROBLEM,
+  335 of the six other research types, 10 reviews,
+  1 other); 31 families were created after that date.
+  Review families: 11, of which 10 created on or
+  before 2026-09-30; 8 name their target by `Reviews`,
+  3 by `Continues` and 0 by neither; none
+  carries both. Review families read on the platform (2026-11-14):
+  10.57874/j8bh-ed11 reviews 10.57874/dgr5-ma73;
+  10.57874/v5jw-aa78 reviews 10.57874/w5jk-cn56;
+  10.57874/xtsb-xs05 reviews 10.57874/nmvx-c419.
+  Reviewed families: 10, of which 9 meet point 3
+  at 2026-09-30 (6 identified by `Reviews`,
+  3 by `Continues` only).
+- **Consequences:** no count, table or figure changes. Still to do before
+  the row can be quantified: the register row with its DataCite selector
+  and `eligibility_events`, the extraction and normalisation code with
+  tests, the deliberate update of the set pinned under D-036, and the
+  date-semantics paragraph of `docs/limitations.md`.

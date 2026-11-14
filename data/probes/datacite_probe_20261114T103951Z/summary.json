@@ -1,0 +1,2466 @@
+{
+  "probe": "datacite_read_only",
+  "started_at": "20261114T103951Z",
+  "api": "https://api.datacite.org",
+  "analysis_cutoff_date": "2026-09-30",
+  "arguments": {
+    "client_id": "upnf.octopus",
+    "prefix": null,
+    "label": "octopus",
+    "name_query": "octopus",
+    "register_prefixes": "10.21956,10.5256,10.68336,10.3310",
+    "max_pages": 500,
+    "page_size": 200,
+    "timeout": 180.0,
+    "pause": 1.0,
+    "skip_landscape": true,
+    "out": null
+  },
+  "clients_discovery": {
+    "status": 200,
+    "total": 1,
+    "clients": [
+      {
+        "id": "upnf.octopus",
+        "name": "Octopus",
+        "clientType": "repository",
+        "url": "https://www.octopus.ac/",
+        "provider": "upnf",
+        "prefixes": [
+          "10.57874"
+        ]
+      }
+    ]
+  },
+  "doi_discovery": {
+    "publisher_exact": {
+      "url": "https://api.datacite.org/dois?query=publisher%3A%22Octopus%22&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 11101,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 11101
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 11081
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "report",
+          "title": "Report",
+          "count": 6
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 1
+        },
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 1
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 633
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 946
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3955
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 143
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5423
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 1
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 604
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 630
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4297
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 167
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5402
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 607
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 631
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4294
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 168
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5400
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "clients": [
+        {
+          "id": "upnf.octopus",
+          "title": "Octopus",
+          "count": 11094
+        },
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 6
+        },
+        {
+          "id": "rg.rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.57874",
+          "title": "10.57874",
+          "count": 11094
+        },
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 6
+        },
+        {
+          "id": "10.13140",
+          "title": "10.13140",
+          "count": 1
+        }
+      ],
+      "providers": [
+        {
+          "id": "upnf",
+          "title": "Jisc",
+          "count": 11094
+        },
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 6
+        },
+        {
+          "id": "rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 10489
+        }
+      ]
+    },
+    "publisher_name_exact": {
+      "url": "https://api.datacite.org/dois?query=publisher.name%3A%22Octopus%22&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 11101,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 11101
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 11081
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "report",
+          "title": "Report",
+          "count": 6
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 1
+        },
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 1
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 633
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 946
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3955
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 143
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5423
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 1
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 604
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 630
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4297
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 167
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5402
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 607
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 631
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4294
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 168
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5400
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 1
+        }
+      ],
+      "clients": [
+        {
+          "id": "upnf.octopus",
+          "title": "Octopus",
+          "count": 11094
+        },
+        {
+          "id": "cern.zenodo",
+          "title": "Zenodo",
+          "count": 6
+        },
+        {
+          "id": "rg.rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.57874",
+          "title": "10.57874",
+          "count": 11094
+        },
+        {
+          "id": "10.5281",
+          "title": "10.5281",
+          "count": 6
+        },
+        {
+          "id": "10.13140",
+          "title": "10.13140",
+          "count": 1
+        }
+      ],
+      "providers": [
+        {
+          "id": "upnf",
+          "title": "Jisc",
+          "count": 11094
+        },
+        {
+          "id": "cern",
+          "title": "CERN - European Organization for Nuclear Research",
+          "count": 6
+        },
+        {
+          "id": "rg",
+          "title": "ResearchGate",
+          "count": 1
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 10489
+        }
+      ]
+    },
+    "url_wildcard": {
+      "url": "https://api.datacite.org/dois?query=url%3A%2Aoctopus%2A&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 11502,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 11502
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 11092
+        },
+        {
+          "id": "dataset",
+          "title": "Dataset",
+          "count": 125
+        },
+        {
+          "id": "audiovisual",
+          "title": "Audiovisual",
+          "count": 65
+        },
+        {
+          "id": "conference-proceeding",
+          "title": "Conference Proceeding",
+          "count": 41
+        },
+        {
+          "id": "collection",
+          "title": "Collection",
+          "count": 37
+        },
+        {
+          "id": "journal-article",
+          "title": "Journal Article",
+          "count": 32
+        },
+        {
+          "id": "text",
+          "title": "Text",
+          "count": 28
+        },
+        {
+          "id": "dissertation",
+          "title": "Dissertation",
+          "count": 24
+        },
+        {
+          "id": "image",
+          "title": "Image",
+          "count": 22
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "sound",
+          "title": "Sound",
+          "count": 12
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 6
+        },
+        {
+          "id": "presentation",
+          "title": "Presentation",
+          "count": 4
+        },
+        {
+          "id": "model",
+          "title": "Model",
+          "count": 2
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 659
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 988
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4034
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 212
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5474
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 32
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 18
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 44
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 10
+        },
+        {
+          "id": "2016",
+          "title": "2016",
+          "count": 12
+        },
+        {
+          "id": "2015",
+          "title": "2015",
+          "count": 7
+        },
+        {
+          "id": "2013",
+          "title": "2013",
+          "count": 2
+        },
+        {
+          "id": "2012",
+          "title": "2012",
+          "count": 2
+        },
+        {
+          "id": "2009",
+          "title": "2009",
+          "count": 8
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 638
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 674
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4366
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 256
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5454
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 24
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 20
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 36
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 8
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 4
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 643
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 675
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4361
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 257
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5452
+        },
+        {
+          "id": "2021",
+          "title": "2021",
+          "count": 24
+        },
+        {
+          "id": "2020",
+          "title": "2020",
+          "count": 20
+        },
+        {
+          "id": "2019",
+          "title": "2019",
+          "count": 36
+        },
+        {
+          "id": "2018",
+          "title": "2018",
+          "count": 8
+        },
+        {
+          "id": "2017",
+          "title": "2017",
+          "count": 4
+        }
+      ],
+      "clients": [
+        {
+          "id": "upnf.octopus",
+          "title": "Octopus",
+          "count": 11094
+        },
+        {
+          "id": "figshare.ars",
+          "title": "figshare Academic Research System",
+          "count": 256
+        },
+        {
+          "id": "dk.ices",
+          "title": "International Council for the Exploration of the Sea (ICES)",
+          "count": 40
+        },
+        {
+          "id": "ardcx.utas",
+          "title": "University of Tasmania",
+          "count": 24
+        },
+        {
+          "id": "pdsc.repo",
+          "title": "PARADISEC",
+          "count": 18
+        },
+        {
+          "id": "jbru.openedit",
+          "title": "OpenEdition Center",
+          "count": 12
+        },
+        {
+          "id": "undsci.oopmau",
+          "title": "Underline Science Inc.",
+          "count": 12
+        },
+        {
+          "id": "figshare.lest",
+          "title": "University of Leicester",
+          "count": 10
+        },
+        {
+          "id": "uow.figshare",
+          "title": "University of Wollongong",
+          "count": 8
+        },
+        {
+          "id": "latrobe.repo",
+          "title": "La Trobe University",
+          "count": 6
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.57874",
+          "title": "10.57874",
+          "count": 11094
+        },
+        {
+          "id": "10.6084",
+          "title": "10.6084",
+          "count": 256
+        },
+        {
+          "id": "10.17895",
+          "title": "10.17895",
+          "count": 40
+        },
+        {
+          "id": "10.25959",
+          "title": "10.25959",
+          "count": 24
+        },
+        {
+          "id": "10.26278",
+          "title": "10.26278",
+          "count": 15
+        },
+        {
+          "id": "10.48448",
+          "title": "10.48448",
+          "count": 12
+        },
+        {
+          "id": "10.58079",
+          "title": "10.58079",
+          "count": 12
+        },
+        {
+          "id": "10.25392",
+          "title": "10.25392",
+          "count": 10
+        },
+        {
+          "id": "10.71747",
+          "title": "10.71747",
+          "count": 8
+        },
+        {
+          "id": "10.25384",
+          "title": "10.25384",
+          "count": 6
+        }
+      ],
+      "providers": [
+        {
+          "id": "upnf",
+          "title": "Jisc",
+          "count": 11094
+        },
+        {
+          "id": "otjm",
+          "title": "Figshare Internal",
+          "count": 256
+        },
+        {
+          "id": "hgee",
+          "title": "International Council for the Exploration of the Sea",
+          "count": 40
+        },
+        {
+          "id": "utas",
+          "title": "University of Tasmania",
+          "count": 24
+        },
+        {
+          "id": "pdsc",
+          "title": "PARADISEC",
+          "count": 18
+        },
+        {
+          "id": "jbru",
+          "title": "Centre National de la Recherche Scientifique",
+          "count": 12
+        },
+        {
+          "id": "undsci",
+          "title": "Underline Science Inc.",
+          "count": 12
+        },
+        {
+          "id": "wnij",
+          "title": "University of Leicester",
+          "count": 10
+        },
+        {
+          "id": "uow",
+          "title": "University of Wollongong",
+          "count": 8
+        },
+        {
+          "id": "latrobe",
+          "title": "La Trobe University",
+          "count": 6
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 10884
+        }
+      ]
+    }
+  },
+  "register_review_prefixes_in_datacite": {
+    "10.21956": {
+      "url": "https://api.datacite.org/dois?prefix=10.21956&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    },
+    "10.5256": {
+      "url": "https://api.datacite.org/dois?prefix=10.5256&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    },
+    "10.68336": {
+      "url": "https://api.datacite.org/dois?prefix=10.68336&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    },
+    "10.3310": {
+      "url": "https://api.datacite.org/dois?prefix=10.3310&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 0
+    }
+  },
+  "target": {
+    "selector": {
+      "client-id": "upnf.octopus"
+    },
+    "facets": {
+      "url": "https://api.datacite.org/dois?client-id=upnf.octopus&page%5Bsize%5D=0&disable-facets=false",
+      "status": 200,
+      "error": null,
+      "total": 11094,
+      "states": [
+        {
+          "id": "findable",
+          "title": "Findable",
+          "count": 11094
+        }
+      ],
+      "resourceTypes": [
+        {
+          "id": "other",
+          "title": "Other",
+          "count": 11081
+        },
+        {
+          "id": "peer-review",
+          "title": "Peer Review",
+          "count": 12
+        },
+        {
+          "id": "software",
+          "title": "Software",
+          "count": 1
+        }
+      ],
+      "published": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 633
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 946
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 3953
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 139
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5423
+        }
+      ],
+      "created": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 604
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 630
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4295
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 163
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5402
+        }
+      ],
+      "registered": [
+        {
+          "id": "2026",
+          "title": "2026",
+          "count": 607
+        },
+        {
+          "id": "2025",
+          "title": "2025",
+          "count": 631
+        },
+        {
+          "id": "2024",
+          "title": "2024",
+          "count": 4292
+        },
+        {
+          "id": "2023",
+          "title": "2023",
+          "count": 164
+        },
+        {
+          "id": "2022",
+          "title": "2022",
+          "count": 5400
+        }
+      ],
+      "clients": [
+        {
+          "id": "upnf.octopus",
+          "title": "Octopus",
+          "count": 11094
+        }
+      ],
+      "prefixes": [
+        {
+          "id": "10.57874",
+          "title": "10.57874",
+          "count": 11094
+        }
+      ],
+      "providers": [
+        {
+          "id": "upnf",
+          "title": "Jisc",
+          "count": 11094
+        }
+      ],
+      "schemaVersions": [
+        {
+          "id": "4",
+          "title": "Schema 4",
+          "count": 10482
+        }
+      ]
+    },
+    "walk": {
+      "pages": 56,
+      "page_size_used": 200,
+      "page_sizes_tried": [
+        200
+      ],
+      "first_page_total": 11094,
+      "records_accepted": 11094,
+      "distinct_ids": 11094,
+      "stop_reason": "no_next_link",
+      "last_error": null,
+      "complete": true
+    },
+    "tabulation": {
+      "n": 11094,
+      "flags": {
+        "has_issued_day_precision": 0,
+        "published_attribute_not_null": 0,
+        "created_after_cutoff": 71,
+        "issued_after_cutoff_day_precision": 0,
+        "has_any_relation": 6744,
+        "has_review_relation": 15,
+        "has_version_relation": 1349,
+        "versionCount_gt0": 581,
+        "versionOfCount_gt0": 704
+      },
+      "states": {
+        "findable": 11094
+      },
+      "types": [
+        [
+          "Other",
+          "PROBLEM",
+          10310
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          261
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          167
+        ],
+        [
+          "Other",
+          "DATA",
+          127
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          109
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          63
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          44
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          12
+        ],
+        [
+          "Software",
+          "",
+          1
+        ]
+      ],
+      "type_year": [
+        [
+          "Other",
+          "ANALYSIS",
+          2022,
+          6
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          2023,
+          12
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          2024,
+          25
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          2025,
+          28
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          2026,
+          38
+        ],
+        [
+          "Other",
+          "DATA",
+          2022,
+          6
+        ],
+        [
+          "Other",
+          "DATA",
+          2023,
+          16
+        ],
+        [
+          "Other",
+          "DATA",
+          2024,
+          20
+        ],
+        [
+          "Other",
+          "DATA",
+          2025,
+          20
+        ],
+        [
+          "Other",
+          "DATA",
+          2026,
+          65
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          2022,
+          8
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          2023,
+          21
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          2024,
+          51
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          2025,
+          68
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          2026,
+          113
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          2022,
+          2
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          2023,
+          10
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          2024,
+          18
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          2025,
+          12
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          2026,
+          21
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          2022,
+          5392
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          2023,
+          52
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          2024,
+          3796
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          2025,
+          764
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          2026,
+          306
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          2022,
+          6
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          2023,
+          22
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          2024,
+          30
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          2025,
+          40
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          2026,
+          69
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          2022,
+          2
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          2023,
+          6
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          2024,
+          10
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          2025,
+          10
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          2026,
+          16
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          2024,
+          3
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          2025,
+          4
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          2026,
+          5
+        ],
+        [
+          "Software",
+          "",
+          2022,
+          1
+        ]
+      ],
+      "issued_precision_by_type": [
+        [
+          "Other",
+          "ANALYSIS",
+          "no_issued_date",
+          109
+        ],
+        [
+          "Other",
+          "DATA",
+          "no_issued_date",
+          127
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "no_issued_date",
+          261
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          "no_issued_date",
+          63
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          "no_issued_date",
+          10310
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          "no_issued_date",
+          167
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          "no_issued_date",
+          44
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          "no_issued_date",
+          12
+        ],
+        [
+          "Software",
+          "",
+          "no_issued_date",
+          1
+        ]
+      ],
+      "dates": [],
+      "relations": [
+        [
+          "Other",
+          "PROBLEM",
+          "Continues",
+          "DOI",
+          "",
+          5939
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          "References",
+          "DOI",
+          "",
+          1349
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "References",
+          "DOI",
+          "",
+          411
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "Continues",
+          "DOI",
+          "",
+          325
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          "HasVersion",
+          "DOI",
+          "Other",
+          315
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          "IsVersionOf",
+          "DOI",
+          "Other",
+          315
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          "References",
+          "DOI",
+          "",
+          196
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          "Continues",
+          "DOI",
+          "",
+          187
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "HasVersion",
+          "DOI",
+          "Other",
+          142
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "IsVersionOf",
+          "DOI",
+          "Other",
+          142
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          "References",
+          "DOI",
+          "",
+          136
+        ],
+        [
+          "Other",
+          "DATA",
+          "Continues",
+          "DOI",
+          "",
+          127
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          "Continues",
+          "DOI",
+          "",
+          113
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          "HasVersion",
+          "DOI",
+          "Other",
+          91
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          "IsVersionOf",
+          "DOI",
+          "Other",
+          91
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          "References",
+          "DOI",
+          "",
+          84
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          "Continues",
+          "DOI",
+          "",
+          71
+        ],
+        [
+          "Other",
+          "DATA",
+          "References",
+          "DOI",
+          "",
+          70
+        ],
+        [
+          "Other",
+          "DATA",
+          "HasVersion",
+          "DOI",
+          "Other",
+          69
+        ],
+        [
+          "Other",
+          "DATA",
+          "IsVersionOf",
+          "DOI",
+          "Other",
+          69
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          "HasVersion",
+          "DOI",
+          "Other",
+          61
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          "IsVersionOf",
+          "DOI",
+          "Other",
+          61
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          "References",
+          "DOI",
+          "",
+          55
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          "IsPreviousVersionOf",
+          "DOI",
+          "Other",
+          53
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          "IsNewVersionOf",
+          "DOI",
+          "Other",
+          53
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          "Continues",
+          "DOI",
+          "",
+          44
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          "HasVersion",
+          "DOI",
+          "Other",
+          35
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          "IsVersionOf",
+          "DOI",
+          "Other",
+          35
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          "HasVersion",
+          "DOI",
+          "Other",
+          24
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          "IsVersionOf",
+          "DOI",
+          "Other",
+          24
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "IsPreviousVersionOf",
+          "DOI",
+          "Other",
+          24
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "IsNewVersionOf",
+          "DOI",
+          "Other",
+          24
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          "IsPreviousVersionOf",
+          "DOI",
+          "Other",
+          15
+        ],
+        [
+          "Other",
+          "PROTOCOL",
+          "IsNewVersionOf",
+          "DOI",
+          "Other",
+          15
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          "References",
+          "DOI",
+          "",
+          14
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          "IsPreviousVersionOf",
+          "DOI",
+          "Other",
+          13
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          "IsNewVersionOf",
+          "DOI",
+          "Other",
+          13
+        ],
+        [
+          "Other",
+          "DATA",
+          "IsPreviousVersionOf",
+          "DOI",
+          "Other",
+          11
+        ],
+        [
+          "Other",
+          "DATA",
+          "IsNewVersionOf",
+          "DOI",
+          "Other",
+          11
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          "Reviews",
+          "DOI",
+          "",
+          8
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          "IsPreviousVersionOf",
+          "DOI",
+          "Other",
+          7
+        ],
+        [
+          "Other",
+          "INTERPRETATION",
+          "IsNewVersionOf",
+          "DOI",
+          "Other",
+          7
+        ],
+        [
+          "Other",
+          "PROBLEM",
+          "IsReviewedBy",
+          "DOI",
+          "",
+          5
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          "IsPreviousVersionOf",
+          "DOI",
+          "Other",
+          4
+        ],
+        [
+          "Other",
+          "REAL_WORLD_APPLICATION",
+          "IsNewVersionOf",
+          "DOI",
+          "Other",
+          4
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          "Continues",
+          "DOI",
+          "",
+          4
+        ],
+        [
+          "Other",
+          "HYPOTHESIS",
+          "IsReviewedBy",
+          "DOI",
+          "",
+          2
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          "HasVersion",
+          "DOI",
+          "PeerReview",
+          1
+        ],
+        [
+          "PeerReview",
+          "PEER_REVIEW",
+          "IsVersionOf",
+          "DOI",
+          "PeerReview",
+          1
+        ],
+        [
+          "Other",
+          "ANALYSIS",
+          "IsReviewedBy",
+          "DOI",
+          "",
+          1
+        ]
+      ],
+      "versions": [
+        [
+          "None",
+          10356
+        ],
+        [
+          "1",
+          611
+        ],
+        [
+          "2",
+          79
+        ],
+        [
+          "3",
+          24
+        ],
+        [
+          "4",
+          10
+        ],
+        [
+          "5",
+          7
+        ],
+        [
+          "6",
+          4
+        ],
+        [
+          "7",
+          3
+        ]
+      ],
+      "url_hosts": [
+        [
+          "www.octopus.ac",
+          11094
+        ]
+      ],
+      "created_year": [
+        [
+          "2022",
+          5402
+        ],
+        [
+          "2023",
+          163
+        ],
+        [
+          "2024",
+          4295
+        ],
+        [
+          "2025",
+          630
+        ],
+        [
+          "2026",
+          604
+        ]
+      ],
+      "first_creator_name_type": {
+        "Personal": 9098,
+        "Organizational": 1996
+      },
+      "first_creator_top10": [
+        [
+          "Octopus, Science",
+          5379
+        ],
+        [
+          "Department for Science, Innovation & Technology (GB)",
+          511
+        ],
+        [
+          "Department for Science, Innovation & Technology (UK)",
+          511
+        ],
+        [
+          "Department for Transport (GB)",
+          298
+        ],
+        [
+          "Department for Transport (UK)",
+          298
+        ],
+        [
+          "Department for Education (UK)",
+          271
+        ],
+        [
+          "Department for Digital, Culture, Media & Sport (GB)",
+          229
+        ],
+        [
+          "Department for Digital, Culture, Media & Sport (UK)",
+          229
+        ],
+        [
+          "Department for International Trade (GB)",
+          171
+        ],
+        [
+          "Department for International Trade (UK)",
+          171
+        ]
+      ],
+      "samples": [
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROBLEM",
+          "doi": "10.57874/vyhe-3q50",
+          "title": "Modern, 1519-",
+          "url": "https://www.octopus.ac/publications/vyhe-3q50",
+          "issued": null,
+          "created": "2022-07-14T16:37:41Z",
+          "version": null,
+          "relations": [
+            "Continues"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROBLEM",
+          "doi": "10.57874/7gdx-e526",
+          "title": "Neurosciences. Biological psychiatry. Neuropsychiatry",
+          "url": "https://www.octopus.ac/publications/7gdx-e526",
+          "issued": null,
+          "created": "2022-07-14T17:06:47Z",
+          "version": null,
+          "relations": [
+            "Continues"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROBLEM",
+          "doi": "10.57874/5wwa-kc81",
+          "title": "Drilling is a major process in the manufacturing of holes required for the assemblies of composite laminates in aerospac",
+          "url": "https://www.octopus.ac/publications/5wwa-kc81",
+          "issued": null,
+          "created": "2022-07-14T17:17:05Z",
+          "version": null,
+          "relations": [
+            "Continues"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROBLEM",
+          "doi": "10.57874/b30j-gf75",
+          "title": "The group-III nitrides, InN, GaN, AlN, and their alloys have emerged to one of the most important material classes for o",
+          "url": "https://www.octopus.ac/publications/b30j-gf75",
+          "issued": null,
+          "created": "2022-07-14T17:17:07Z",
+          "version": null,
+          "relations": [
+            "Continues"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROBLEM",
+          "doi": "10.57874/c7ak-h530",
+          "title": "The internal curing of cementitious composites (CCs) has been a subject of supreme importance for the past few years.",
+          "url": "https://www.octopus.ac/publications/c7ak-h530",
+          "issued": null,
+          "created": "2022-07-14T17:17:10Z",
+          "version": null,
+          "relations": [
+            "Continues"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "HYPOTHESIS",
+          "doi": "10.57874/7ttf-k120",
+          "title": "Investigating the effects of the format that numbers are presented in, on people’s perception of the risk of dying from ",
+          "url": "https://www.octopus.ac/publications/7ttf-k120",
+          "issued": null,
+          "created": "2022-07-15T18:35:03Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "HYPOTHESIS",
+          "doi": "10.57874/jysm-jg74",
+          "title": "Finding out what the public already know, and want to know, about their personal risks from COVID-19",
+          "url": "https://www.octopus.ac/publications/jysm-jg74",
+          "issued": null,
+          "created": "2022-07-19T13:12:07Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "HYPOTHESIS",
+          "doi": "10.57874/qkc0-fr97",
+          "title": "Test",
+          "url": "https://www.octopus.ac/publications/qkc0-fr97",
+          "issued": null,
+          "created": "2022-07-23T21:13:03Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "HYPOTHESIS",
+          "doi": "10.57874/fkpv-xp18",
+          "title": "Generating tracks of individual storms from pre-existing time series of sea level pressure data",
+          "url": "https://www.octopus.ac/publications/fkpv-xp18",
+          "issued": null,
+          "created": "2022-08-29T06:24:35Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "HYPOTHESIS",
+          "doi": "10.57874/gcm8-p948",
+          "title": "A Framework for the Study of “Mercury Jars” and Other Stoneware - Rationale/Hypothesis",
+          "url": "https://www.octopus.ac/publications/gcm8-p948",
+          "issued": null,
+          "created": "2023-03-17T10:51:37Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROTOCOL",
+          "doi": "10.57874/v8k9-cr12",
+          "title": "Testing the effects of different numerical formats on people’s perception of their risk of dying from COVID-19",
+          "url": "https://www.octopus.ac/publications/v8k9-cr12",
+          "issued": null,
+          "created": "2022-07-15T18:39:11Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROTOCOL",
+          "doi": "10.57874/14zy-t461",
+          "title": "Method for online surveys to find out what the public already know, want to know and need to know, about their personal ",
+          "url": "https://www.octopus.ac/publications/14zy-t461",
+          "issued": null,
+          "created": "2022-07-19T13:17:06Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROTOCOL",
+          "doi": "10.57874/2b7c-w217",
+          "title": "Method for qualitative interviews to find out what the public already know, want to know and need to know, about their p",
+          "url": "https://www.octopus.ac/publications/2b7c-w217",
+          "issued": null,
+          "created": "2022-07-21T12:34:47Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROTOCOL",
+          "doi": "10.57874/td9n-ps58",
+          "title": "A Framework for the Study of “Mercury Jars” and Other Stoneware - Method",
+          "url": "https://www.octopus.ac/publications/td9n-ps58",
+          "issued": null,
+          "created": "2023-03-17T10:21:53Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "PROTOCOL",
+          "doi": "10.57874/nmvx-c419",
+          "title": "Pilot via a participatory design workshop on \"Open Research Futures\"",
+          "url": "https://www.octopus.ac/publications/nmvx-c419",
+          "issued": null,
+          "created": "2023-06-14T10:06:37Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "DATA",
+          "doi": "10.57874/2smd-q209",
+          "title": "Results of testing the effects of different numerical formats on people’s perception of their risk of dying from COVID-1",
+          "url": "https://www.octopus.ac/publications/2smd-q209",
+          "issued": null,
+          "created": "2022-07-15T18:44:24Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "DATA",
+          "doi": "10.57874/pyeq-az32",
+          "title": "Results of surveys: finding out what the public already know, want to know and need to know, about their personal risks ",
+          "url": "https://www.octopus.ac/publications/pyeq-az32",
+          "issued": null,
+          "created": "2022-07-21T12:49:40Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "DATA",
+          "doi": "10.57874/y9am-se18",
+          "title": "Results of interviews: finding out what the public already know, want to know and need to know, about their personal ris",
+          "url": "https://www.octopus.ac/publications/y9am-se18",
+          "issued": null,
+          "created": "2022-08-27T10:50:15Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "DATA",
+          "doi": "10.57874/8rtx-8017",
+          "title": "A Framework for the Study of “Mercury Jars” and Other Stoneware - Results (non-quant)",
+          "url": "https://www.octopus.ac/publications/8rtx-8017",
+          "issued": null,
+          "created": "2023-03-17T12:06:58Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "DATA",
+          "doi": "10.57874/32h4-n080",
+          "title": "A Framework for the Study of “Mercury Jars” and Other Stoneware - Quantitative Results",
+          "url": "https://www.octopus.ac/publications/32h4-n080",
+          "issued": null,
+          "created": "2023-03-17T12:52:51Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "ANALYSIS",
+          "doi": "10.57874/d27m-c782",
+          "title": "Analysis of the effects of different numerical formats on people’s perception of their risk of dying from COVID-19",
+          "url": "https://www.octopus.ac/publications/d27m-c782",
+          "issued": null,
+          "created": "2022-07-21T11:50:59Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "ANALYSIS",
+          "doi": "10.57874/a46e-gd59",
+          "title": "Analysis of survey findings: what the public already know, want to know and need to know, about their personal risks fro",
+          "url": "https://www.octopus.ac/publications/a46e-gd59",
+          "issued": null,
+          "created": "2022-07-22T10:13:59Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "ANALYSIS",
+          "doi": "10.57874/7rpw-xn12",
+          "title": "Analysis of interviews: what the public already know, want to know and need to know, about their personal risks from COV",
+          "url": "https://www.octopus.ac/publications/7rpw-xn12",
+          "issued": null,
+          "created": "2022-08-27T11:03:23Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "ANALYSIS",
+          "doi": "10.57874/1yvt-ps55",
+          "title": "A Framework for the Study of “Mercury Jars” and Other Stoneware - Discussion (Comparison with Chinese Ceramics)",
+          "url": "https://www.octopus.ac/publications/1yvt-ps55",
+          "issued": null,
+          "created": "2023-03-17T13:51:19Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "ANALYSIS",
+          "doi": "10.57874/spbh-yx60",
+          "title": "Analysis of qualitative interviews to identify whether Octopus might help researchers produce high quality, open researc",
+          "url": "https://www.octopus.ac/publications/spbh-yx60",
+          "issued": null,
+          "created": "2023-10-25T12:59:51Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "INTERPRETATION",
+          "doi": "10.57874/qxmk-zt94",
+          "title": "Interpretation of an analysis of the effects of different numerical formats on people’s perception of their risk of dyin",
+          "url": "https://www.octopus.ac/publications/qxmk-zt94",
+          "issued": null,
+          "created": "2022-07-21T12:10:08Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "INTERPRETATION",
+          "doi": "10.57874/v2r9-pd45",
+          "title": "A Framework for the Study of “Mercury Jars” and Other Stoneware - Interpretation (Trade and Exchange of Stoneware [and m",
+          "url": "https://www.octopus.ac/publications/v2r9-pd45",
+          "issued": null,
+          "created": "2023-03-17T14:38:51Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "INTERPRETATION",
+          "doi": "10.57874/b4a2-w530",
+          "title": "Interpretation: what the public already know, want to know and need to know, about their personal risks from COVID-19",
+          "url": "https://www.octopus.ac/publications/b4a2-w530",
+          "issued": null,
+          "created": "2023-05-11T20:01:07Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "INTERPRETATION",
+          "doi": "10.57874/cwtb-0p95",
+          "title": "Interpretation of survey and interviews: might Octopus help researchers produce high quality, open research?",
+          "url": "https://www.octopus.ac/publications/cwtb-0p95",
+          "issued": null,
+          "created": "2023-10-25T13:10:13Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "INTERPRETATION",
+          "doi": "10.57874/73mp-s246",
+          "title": "Interpretation of survey and interviews: might Octopus help researchers produce high quality, open research?",
+          "url": "https://www.octopus.ac/publications/cwtb-0p95/versions/1",
+          "issued": null,
+          "created": "2023-11-10T10:19:43Z",
+          "version": "1",
+          "relations": [
+            "Continues",
+            "IsVersionOf"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "REAL_WORLD_APPLICATION",
+          "doi": "10.57874/azvw-ex38",
+          "title": "The benefits of F-effects",
+          "url": "https://www.octopus.ac/publications/azvw-ex38",
+          "issued": null,
+          "created": "2022-09-12T10:50:33Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "REAL_WORLD_APPLICATION",
+          "doi": "10.57874/xw90-dm13",
+          "title": "A Framework for the Study of “Mercury Jars” and Other Stoneware - Future Directions",
+          "url": "https://www.octopus.ac/publications/xw90-dm13",
+          "issued": null,
+          "created": "2023-03-17T14:43:50Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "REAL_WORLD_APPLICATION",
+          "doi": "10.57874/g90m-jp42",
+          "title": "The real world applications of findings about the current research culture",
+          "url": "https://www.octopus.ac/publications/g90m-jp42",
+          "issued": null,
+          "created": "2023-10-27T14:57:35Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "REAL_WORLD_APPLICATION",
+          "doi": "10.57874/55vc-x648",
+          "title": "The benefits of F-effects",
+          "url": "https://www.octopus.ac/publications/azvw-ex38/versions/1",
+          "issued": null,
+          "created": "2023-11-10T10:20:03Z",
+          "version": "1",
+          "relations": [
+            "Continues",
+            "IsVersionOf"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Other",
+          "resourceType": "REAL_WORLD_APPLICATION",
+          "doi": "10.57874/rw87-5e66",
+          "title": "The real world applications of findings about the current research culture",
+          "url": "https://www.octopus.ac/publications/g90m-jp42/versions/1",
+          "issued": null,
+          "created": "2023-11-10T10:20:04Z",
+          "version": "1",
+          "relations": [
+            "Continues",
+            "IsVersionOf"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "Software",
+          "resourceType": "",
+          "doi": "10.57874/octopus",
+          "title": "Octopus",
+          "url": "https://www.octopus.ac/",
+          "issued": null,
+          "created": "2023-04-18T13:59:02Z",
+          "version": null,
+          "relations": []
+        },
+        {
+          "resourceTypeGeneral": "PeerReview",
+          "resourceType": "PEER_REVIEW",
+          "doi": "10.57874/xtsb-xs05",
+          "title": "Review of Corneli's Method for using Octopus to evaluate Open Research training",
+          "url": "https://www.octopus.ac/publications/xtsb-xs05",
+          "issued": null,
+          "created": "2024-02-16T14:08:22Z",
+          "version": null,
+          "relations": [
+            "Continues",
+            "HasVersion"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "PeerReview",
+          "resourceType": "PEER_REVIEW",
+          "doi": "10.57874/9s6y-ev46",
+          "title": "Review of Corneli's Method for using Octopus to evaluate Open Research training",
+          "url": "https://www.octopus.ac/publications/xtsb-xs05/versions/1",
+          "issued": null,
+          "created": "2024-02-16T14:42:09Z",
+          "version": "1",
+          "relations": [
+            "Continues",
+            "IsVersionOf"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "PeerReview",
+          "resourceType": "PEER_REVIEW",
+          "doi": "10.57874/v5jw-aa78",
+          "title": "The Dynamic Symphony of Brainwaves: Understanding Joint Dominant Frequencies and Cognitive Complexity",
+          "url": "https://www.octopus.ac/publications/v5jw-aa78",
+          "issued": null,
+          "created": "2024-03-14T12:44:34Z",
+          "version": null,
+          "relations": [
+            "Continues"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "PeerReview",
+          "resourceType": "PEER_REVIEW",
+          "doi": "10.57874/j8bh-ed11",
+          "title": "Impact of Individualism & Collectivism On Consumer Behavior: A Cross Culture Perspective",
+          "url": "https://www.octopus.ac/publications/j8bh-ed11",
+          "issued": null,
+          "created": "2025-02-25T11:16:43Z",
+          "version": null,
+          "relations": [
+            "Continues"
+          ]
+        },
+        {
+          "resourceTypeGeneral": "PeerReview",
+          "resourceType": "PEER_REVIEW",
+          "doi": "10.57874/k9cz-ez59",
+          "title": "Thoughts on the harmony-bonding hypothesis",
+          "url": "https://www.octopus.ac/publications/k9cz-ez59",
+          "issued": null,
+          "created": "2025-07-14T15:51:34Z",
+          "version": null,
+          "relations": [
+            "References",
+            "Reviews"
+          ]
+        }
+      ]
+    }
+  },
+  "requests_made": 65
+}
