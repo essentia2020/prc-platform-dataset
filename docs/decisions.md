@@ -3,7 +3,7 @@
 Numbered record of every design, classification and process decision. 
 Each entry states the date, the question, the options considered, the 
 decision, the evidence URL(s) and who decided. Every entry, D-001 through 
-D-076 and Q-1 through Q-5, carries decided_by: researcher. D-027 through
+D-078 and Q-1 through Q-5, carries decided_by: researcher. D-027 through
 D-031 document preparation choices; D-032 through D-035 record the decisions 
 on extraction, 2026-10-20, and govern their implementation; D-036 through D-041 
 record the decisions on normalisation, analysis and reporting, 2026-10-20; D-042 
@@ -34,6 +34,10 @@ decision status are independent: a decided classification may retain medium or l
 confidence without being provisional.
 D-076 records the 2026-11-05 approval in principle of notice identification,
 with implementation deferred to the next minor release.
+D-077 and D-078 record the decisions of 2026-11-14 on DataCite as a
+source through row-declared repository selectors and on the Octopus
+counting rule; Octopus stays `register_only` until the extraction is
+implemented.
 Decision entries in this log are identified by decision number, date and subject.
 
 ---
@@ -2616,3 +2620,37 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   and `eligibility_events`, the extraction and normalisation code with
   tests, the deliberate update of the set pinned under D-036, and the
   date-semantics paragraph of `docs/limitations.md`.
+- **Note 2026-11-14 (wrapper records and bulk-loaded records):** two
+  additions to the counting rule.
+  (i) Wrapper records over external objects ("Pearls") are not works of
+  the row. None is present among the 11,094 records of the repository
+  as retrieved on 2026-11-14; the check is repeated at every extraction.
+  (ii) A family is bulk-loaded, and is not counted as a work even when a
+  review of it exists, if its first creator meets any of three
+  conditions: the creator name is `Octopus, Science`; the name ends in
+  `(GB)` or `(UK)`; or `nameType` is `Organizational`. Such records were
+  not submitted by an author: the platform was pre-populated with
+  research problems in 2022 (5,379 records under `Octopus, Science`,
+  created in July and December 2022), and research questions of UK
+  public bodies were loaded in September and November 2024 (1,995
+  records ending in `(UK)`; 1,996 with `nameType` `Organizational`).
+  `nameType` alone is not sufficient: the 2022 records and the `(GB)`
+  records carry `Personal`. Reviews of bulk-loaded families remain
+  evaluation records and add nothing to the count.
+  Every extraction lists first creators with 20 or more records that
+  meet none of the three conditions, for manual inspection.
+  Effect on 2026-11-14: of the nine reviewed families dated on or before
+  the cutoff, five remain; three families of public bodies and
+  `10.57874/w5jk-cn56` are excluded. Of the three works identified
+  through `Continues` only, two (`10.57874/dgr5-ma73` and
+  `10.57874/w5jk-cn56`) are bulk-loaded; of the five remaining works,
+  four are identified by `Reviews` and one (`10.57874/nmvx-c419`) by
+  `Continues`. Point 2 is unchanged. The two 2024 loads are not linked
+  as versions (`IsNewVersionOf` absent on all 1,995 `(UK)` records);
+  whether they duplicate each other in content is not established.
+  Still to do, in addition to the list under Consequences: the
+  bulk-load test on the first creator and the listing of first creators
+  with 20 or more records that meet none of the three conditions.
+- **Evidence (note):** https://www.octopus.ac/blog/introducing-pearls ;
+  https://www.ukrn.org/2023/09/15/octopus_blog/ ;
+  `data/probes/datacite_probe_20261114T103951Z/`
