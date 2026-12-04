@@ -14,6 +14,7 @@ Run `run_20261201_01`; analysis cutoff 2026-09-30. The last walk of a counting s
 - Totals: `unique_works_to_cutoff` sums to 115,480 over the 45 quantified series. The all-rows deduplicated series holds 115,125 works: 107 works of `wikijournal` enter no group, and 248 counts fall away because a work is counted in more than one series (`cross_platform_overlap.csv`).
 - Excluded candidates: 51 records (35 verified, 12 not verifiable, 4 pending), 6 of them comparators. The field `machine_readable_source` was checked against Crossref and Sciety on 2026-12-02 (D-107).
 - Notices (D-076): 30 notice works of four series are identified and excluded from the work count (SciPost 23, JMIRx Med 4, F1000Research 2, Wellcome Open Research 1); `register_summary.csv` reports them per row in `n_correction_notice_works`. Works marked as retracted in the title stay counted (DQ-025).
+- Open Research Europe (note of 2026-12-02 to D-048, DQ-027): the review records of the row are read under both owner prefixes, 10.68336 and 10.21956. Three review records created on 2026-10-30 are held by member 2560 under 10.21956; with them the row has 5,214 review records, and the work 10.12688/openreseurope.23530 carries three evaluation records. The published tables and figures are unchanged.
 - Data-quality log: 214 rows in 12 columns; 71 run rows of `run_20261201_01`, 28 preset rows and 115 run rows kept from three runs before it (16, 29 and 70).
 
 ### Documentation and schema
