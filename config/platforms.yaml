@@ -1,4 +1,4 @@
-# Platform register — source of truth for PRC Platform Dataset 1.5.0
+# Platform register — source of truth for PRC Platform Dataset 1.6.0
 #
 # Rows are observation series, not organisations. One organisation may own
 # several rows (linked by organisation_id) when different counting events are
@@ -20,7 +20,7 @@ register_meta:
   initiation_classes: [author_initiated, community_initiated, mixed]
   prc_configurations: [core_publish_first, approval_threshold, hybrid_public_discussion, review_or_curation_service]
   prc_roles: [integrated_platform, review_service, curation_service, overlay_journal]
-  data_sources: [crossref, sciety, both, none]
+  data_sources: [crossref, sciety, both, joss_catalogue, wikiversity, none]
   register_statuses: [quantified, register_only]
   data_statuses: [machine_readable, not_machine_readable, defunct, partial_coverage]
   statuses: [active, dormant, closed]
@@ -31,6 +31,7 @@ register_meta:
   review_to_object_relations: [crossref_is_review_of, sciety_docmap, both, none, unknown]
   editorial_decision_values: [binary, none, unknown]
   review_disclosure_timings: [during_review, with_acceptance, none, unknown]
+  evaluation_modes: [human, automated]
   discipline_scopes: [life_sciences, physical_sciences, social_sciences, metaresearch, multidisciplinary]
 
 platforms:
@@ -83,6 +84,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: both
     register_status: quantified
     data_status: machine_readable
@@ -161,6 +163,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -230,6 +233,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -296,6 +300,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -359,6 +364,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -410,7 +416,7 @@ platforms:
   - row_id: open_research_europe
     row_label: "Open Research Europe"
     organisation_id: f1000
-    organisation_name: "F1000 Research Ltd for the European Commission"
+    organisation_name: "CERN for the funders of Open Research Europe (since 2026-11-02; F1000 Research Ltd for the European Commission before)"
     prc_role: integrated_platform
     status: active
     launch_year: 2021
@@ -419,12 +425,14 @@ platforms:
     coverage_start_year: 2021
     coverage_end_year: null
     discipline_scope: multidisciplinary
-    country_of_operator: "United Kingdom"
+    country_of_operator: "Switzerland"
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: >-
       Funder platform operated with the F1000 model. Own website could not be
-      parsed on verified_on; the model is stated on the operator's venue page.
+      parsed on 2026-10-20; the model is stated on the operator's venue page.
+      Since 2026-11-02 the platform is hosted and operated by CERN; the
+      harvest of 2026-11-02 covers the period before that date.
     prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: F1000 approval statuses and indexing threshold apply.
@@ -443,6 +451,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -452,17 +461,29 @@ platforms:
     sciety_group_slug: null
     extraction_selector:
       # D-048: Open Research Europe articles (10.12688/openreseurope.*) and
-      # reviews (10.21956/openreseurope.*) are both owned by the European
-      # Commission member 13904 under prefix 10.68336; the owner-prefix walks
-      # of 10.12688 and 10.21956 do not return them.
+      # reviews (10.21956/openreseurope.*) are owned by member 13904 under
+      # prefix 10.68336; the owner-prefix walk of 10.12688 does not return
+      # them. Three review records created on 2026-10-30 are owned by member
+      # 2560 under 10.21956 (DQ-027), so both review prefixes are read.
       crossref:
         prefix: "10.68336"
         record_types: [journal-article, peer-review]
         doi_regex: "^10\\.12688/openreseurope\\.\\d+\\.\\d+$"
-        review_doi_prefix: "10.68336"
+        review_doi_prefix: ["10.68336", "10.21956"]
         review_doi_regex: "^10\\.21956/openreseurope\\.\\d+\\.r\\d+$"
         sample_work_doi: "10.12688/openreseurope.13104.1"
         sample_review_doi: "10.21956/openreseurope.14256.r26750"
+        notes: >-
+          Crossref names member 13904 CERN (read 2026-11-23). In
+          run_20261201_01 that member owns 5,211 peer-review records of the
+          venue under 10.68336: 5,198 of the form
+          10.21956/openreseurope.N.rM, which review_doi_regex matches, one
+          of the form 10.68336/openreseurope.N.rM and 12 with opaque
+          suffixes; these 13 are attributed by their is-review-of target.
+          Three records of the first form are owned by member 2560 under
+          10.21956; review_doi_prefix names both prefixes since 2026-12-02
+          (checked that day against the member count). See the data quality
+          log.
     eligibility_events:
       - first public posting of version 1 of an article (journal-article)
     counting_event: first_public_posting
@@ -470,7 +491,9 @@ platforms:
     evidence_url:
       - https://open-research-europe.ec.europa.eu/about
       - https://www.f1000.com/resources-for-researchers/where-to-publish-your-research/f1000-publishing-venues/
-    verified_on: "2026-10-20"
+      - https://ore.eu/news/new-chapter-for-open-research-europe-now-live
+      - https://ore.eu/governance
+    verified_on: "2026-11-23"
 
   - row_id: hrb_open_research
     row_label: "HRB Open Research"
@@ -506,6 +529,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -564,6 +588,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -623,6 +648,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -687,6 +713,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -751,6 +778,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -809,6 +837,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -869,6 +898,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -928,6 +958,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -985,6 +1016,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -1049,6 +1081,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -1111,6 +1144,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -1172,6 +1206,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: unknown
     review_disclosure_timing: unknown
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -1237,6 +1272,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -1324,6 +1360,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: unknown
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -1429,6 +1466,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: both
     register_status: quantified
     data_status: machine_readable
@@ -1510,6 +1548,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
+    evaluation_mode: human
     data_source: both
     register_status: quantified
     data_status: machine_readable
@@ -1596,6 +1635,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -1610,6 +1650,14 @@ platforms:
         doi_regex: "^10\\.21468/scipost(?!\\.report\\.)"
         exclude_doi_regex: "^10\\.21468/scipost\\.report\\."
         sample_work_doi: "10.21468/scipostphysproc.1.009"
+        notes: >-
+          The pattern selects journal-article records whose DOI begins with
+          10.21468/scipost; referee reports (10.21468/scipost.report.*) are
+          excluded. Three journals registered under the same prefix have
+          DOIs that do not match the pattern and are outside the row: 27, 12
+          and 5 works by the Crossref facet by container title of
+          2026-11-22. D-097 names them; their refereeing procedure has not
+          been read.
     eligibility_events:
       - published work (journal-article under 10.21468, excluding 10.21468/scipost.report.*) that underwent the public-refereeing workflow
     counting_event: final_article
@@ -1676,6 +1724,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -2184,6 +2233,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -2266,6 +2316,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: machine_readable
@@ -2343,7 +2394,7 @@ platforms:
     curation_arrangement: platform_own
     output_types: [reviewed_preprint, version_of_record, review_report]
     public_review_reports: true
-    approval_status_public: true
+    approval_status_public: false
     summary_assessment: false
     reviewer_identity_disclosed: optional
     version_linked_review: true
@@ -2352,6 +2403,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
+    evaluation_mode: human
     data_source: both
     register_status: quantified
     data_status: machine_readable
@@ -2436,7 +2488,11 @@ platforms:
       test this per work, and the series is kept whole with this note. The
       counting event (the public report record) is unaffected. The external
       review named no further change that is absent from the service's
-      pages.
+      pages. Peer Feedback, an earlier project listed in the ASAPbio
+      ReimagineReview catalogue, is recorded there as having evolved into
+      Review Commons
+      (https://reimaginereview.asapbio.org/listing/peer-feedback/, read
+      2026-11-23); it has no row of its own.
     coverage_start_year: 2020
     coverage_end_year: null
     discipline_scope: life_sciences
@@ -2471,6 +2527,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: both
     register_status: quantified
     data_status: machine_readable
@@ -2519,7 +2576,16 @@ platforms:
     status: dormant
     launch_year: 2021
     model_since: 2021
-    model_note: null
+    model_note: >-
+      Counted from Crossref peer-review records under the prefix 10.58505
+      (ruling of 2026-12-01): each record is a referee report with
+      is-review-of pointing to a preprint on another server, and the counting
+      event is the earliest such record per reviewed preprint (issued date).
+      On 2026-12-01 the prefix held 20 records issued in 2022 and 2023 with 11
+      distinct is-review-of targets. The Sciety group of the service is absent from the
+      docmaps index and is kept as a cross-check only. Whether every report
+      of the service is registered with Crossref was not checked against its
+      website, so the series is a lower bound (data_status partial_coverage).
     coverage_start_year: 2022
     coverage_end_year: null
     discipline_scope: multidisciplinary
@@ -2545,15 +2611,16 @@ platforms:
     summary_assessment: false
     reviewer_identity_disclosed: unknown
     version_linked_review: true
-    review_to_object_relation: sciety_docmap
+    review_to_object_relation: crossref_is_review_of
     public_author_response: unknown
-    review_has_doi: unknown
+    review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    data_source: sciety
+    evaluation_mode: human
+    data_source: both
     register_status: quantified
     data_status: partial_coverage
-    doi_prefix: null
+    doi_prefix: "10.58505"
     doi_pattern: null
     doi_version_pattern: null
     sciety_group_slug: peerref
@@ -2562,11 +2629,21 @@ platforms:
         group_slug: peerref
         group_id: b5f31635-d32b-4df9-92a5-0325a1524343
         group_page_url: https://sciety.org/groups/peerref
+        role: cross_check
+      crossref:
+        prefix: "10.58505"
+        record_types: [peer-review]
+        target_filter: external
         role: primary
+        sample_review_doi: "10.58505/dpxe6054"
+        notes: >-
+          Twenty records of 2022 and 2023 on 2026-11-30, each a referee report
+          with is-review-of pointing at a preprint on another server. The
+          member deposits nothing else under the prefix.
     eligibility_events:
-      - qualifying docmap evaluation output for an already-public preprint
+      - qualifying Crossref peer-review record (review report) with is-review-of pointing to an already-public preprint
     counting_event: earliest_qualifying_evaluation
-    counting_event_date_field: "evaluation published"
+    counting_event_date_field: issued
     evidence_url:
       - https://www.peerref.com/
       - https://sciety.org/groups/peerref
@@ -2614,7 +2691,8 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    data_source: sciety
+    evaluation_mode: human
+    data_source: both
     register_status: quantified
     data_status: machine_readable
     doi_prefix: null
@@ -2627,6 +2705,22 @@ platforms:
         group_id: 4bbf0c12-629b-4bb8-91d6-974f4df8efb2
         group_page_url: https://sciety.org/groups/biophysics-colab
         role: primary
+      crossref:
+        prefix: "10.63204"
+        record_types: [peer-review]
+        review_doi_regex: "^10\\.63204/\\d+\\.\\d+\\.sa\\d+$"
+        role: cross_check
+        sample_work_doi: "10.63204/4759.2"
+        sample_review_doi: "10.63204/4759.2.sa1"
+        notes: >-
+          Forty-one records on 2026-11-30: consolidated reports, endorsement
+          statements and author responses, each with is-review-of pointing at
+          a reviewed preprint that the member posts under the same prefix
+          (27 posted-content records, each linked to a preprint on another
+          server; the sample work DOI is one of them). Selection is by DOI
+          regex. Only peer-review records are walked: the reviewed preprints
+          and the one journal article under the prefix are not collected, and
+          the row is counted from Sciety.
     eligibility_events:
       - qualifying docmap evaluation output for an already-public preprint
     counting_event: earliest_qualifying_evaluation
@@ -2679,6 +2773,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: partial_coverage
@@ -2751,6 +2846,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: crossref
     register_status: quantified
     data_status: partial_coverage
@@ -2818,6 +2914,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: partial_coverage
@@ -2887,6 +2984,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: partial_coverage
@@ -2950,6 +3048,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: both
     register_status: quantified
     data_status: machine_readable
@@ -2964,10 +3063,10 @@ platforms:
         group_page_url: https://sciety.org/groups/rapid-reviews-covid-19
         role: primary
       crossref:
-        prefix: "10.1162"
+        prefix: ["10.1162", "10.21428"]
         record_types: [peer-review]
         container_titles: ["Rapid Reviews COVID-19", "Rapid Reviews: COVID-19", "Rapid Reviews Infectious Diseases", "Rapid Reviews\\Infectious Diseases"]
-        review_doi_regex: "^10\\.1162/2e3983f5\\."
+        review_doi_regex: "^10\\.(?:1162|21428)/2e3983f5\\."
         target_filter: external
         role: cross_check
         sample_review_doi: "10.1162/2e3983f5.da219ef4"
@@ -2981,6 +3080,9 @@ platforms:
           DOI regex and external target (D-054); a bare prefix test would
           claim the reviews of every other MIT Press journal (QSS decision and
           review records target 10.1162 DOIs).
+          Four reviews of 2020-08-11 are registered under the prefix of
+          Knowledge Futures as 10.21428/2e3983f5.<hash>; that prefix is shared
+          by other PubPub communities, and the same DOI regex selects them.
     eligibility_events:
       - qualifying docmap evaluation output for an already-public preprint
     counting_event: earliest_qualifying_evaluation
@@ -3031,6 +3133,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: machine_readable
@@ -3096,6 +3199,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: machine_readable
@@ -3155,6 +3259,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: machine_readable
@@ -3216,6 +3321,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: defunct
@@ -3278,6 +3384,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: machine_readable
@@ -3338,6 +3445,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: sciety
     register_status: quantified
     data_status: machine_readable
@@ -3405,6 +3513,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: both
     register_status: quantified
     data_status: partial_coverage
@@ -3493,6 +3602,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: none
     register_status: register_only
     data_status: not_machine_readable
@@ -3559,6 +3669,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
+    evaluation_mode: human
     data_source: none
     register_status: register_only
     data_status: not_machine_readable
@@ -3627,6 +3738,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: unknown
+    evaluation_mode: human
     data_source: none
     register_status: register_only
     data_status: not_machine_readable
@@ -3647,3 +3759,2657 @@ platforms:
       - https://peeriodicals.com/about
       - https://peeriodicals.com/
     verified_on: "2026-10-20"
+
+  - row_id: digital_csic_review_module
+    row_label: "DIGITAL.CSIC — open peer review module (author-invited reviews outside journals)"
+    organisation_id: csic
+    organisation_name: "Spanish National Research Council (CSIC)"
+    prc_role: integrated_platform
+    status: dormant
+    launch_year: 2016
+    model_since: 2016
+    model_note: >-
+      Open peer review module installed on the institutional repository of
+      CSIC as a pilot in 2016 (project coordinated by Open Scholar with
+      OpenAIRE funding). A researcher whose work is already deposited in the
+      repository invites reviewers; reviews are signed, become separate
+      repository items and include ratings on scales; no decision follows. A
+      harvest of the review collection in November 2026 returned 103 reviews:
+      85 of manuscripts of the journal Psicológica (2022 to 2026), 4 of
+      articles of the bulletin Iberomyrmex (2025) and 14 of 7 works outside
+      journals, deposited between 2016-04-06 and 2018-04-17. This row covers
+      the 14 reviews only; Psicológica runs on the same software and is a
+      separate row of a different organisation, and Iberomyrmex is an excluded
+      candidate. Six of the 14 reviews come from the pilot on the e-IEO
+      repository according to the final report of the project; they are items
+      of the review collection of DIGITAL.CSIC and are counted in this row. No
+      review outside journals is dated after 2018; the operator has not
+      announced the end of the service.
+    coverage_start_year: 2016
+    coverage_end_year: 2018
+    discipline_scope: multidisciplinary
+    country_of_operator: Spain
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors of deposited works start the evaluation by inviting
+      reviewers ("reviews are conducted at the invitation of the authors").
+      The 2016 FAQ also lets an administrator or an authorised user send the
+      invitation; the row is limited to reviews outside journals.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      The work is public in the repository before review and reviews are open.
+      The library of CSIC describes the module as separate from editorial
+      services. Medium: no source states in so many words that no decision on
+      the work follows.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types: [review_report]
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: unknown
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Reviews are repository items identified by a handle; none of the 14
+          reviews of this row carries a DOI. A review belongs to this row when
+          the collection of the reviewed work is neither Psicológica nor
+          Iberomyrmex; this rule was applied by hand to the harvest of
+          November 2026 and is not part of the pipeline.
+    eligibility_events:
+      - "public author-invited review of a work deposited in the repository, outside the journal Psicológica"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://digital.csic.es/"
+      - "https://digital.csic.es/handle/10261/131210"
+      - "https://digital.csic.es/handle/10261/131502"
+      - "https://www.cid.csic.es/biblioteca/article/open-peer-review-module?lang=en"
+      - "https://bibliotecas.csic.es/es/modulo-revisiones-abiertas-dc-destacado"
+      - "https://digital.csic.es/bitstream/10261/135982/4/FAQs_OPRM.pdf"
+    verified_on: "2026-11-20"
+
+  - row_id: researchhub_funding_proposals
+    row_label: "ResearchHub — public paid reviews of funding proposals (ResearchHub Journal)"
+    organisation_id: researchhub
+    organisation_name: "ResearchHub Foundation with ResearchHub, Inc."
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2025
+    model_since: 2025
+    model_note: >-
+      Funding platform on which researchers post proposals (preregistered
+      studies) publicly; the foundation pays a bounty for up to two public
+      reviews per proposal, selected by editors among reviews that any
+      verified expert may submit. The funding documentation states that peer
+      review does not determine funding, while reviews give funders the
+      context for deciding which proposals to support and the winner is chosen
+      by the funder; influence and formal decision power are not the same. The
+      foundation announced the public launch of the funding mechanism with
+      paid review of preregistrations on 2025-04-23; a crowdfunding pilot with
+      proposals open to review is described for 2024, but no dated review from
+      the pilot was found, so the launch year follows the announcement. A
+      funded proposal can then be published in ResearchHub Journal (ISSN
+      3070-3395) as a Registered Report; the journal's decision is whether the
+      preregistration was funded. The evaluated objects of this row are
+      funding proposals, not journal articles. The journal documentation dated
+      2026-03-02 still describes an editor's decision on reviewed preprints,
+      and the documentation dated 2026-08-13 states that the journal publishes
+      Registered Reports exclusively; the date of the change is not announced.
+      Evaluations labelled "AI Review" appear beside the reviews written by
+      people (seen on 2 of 10 proposals opened on 2026-11-19, under one
+      account); they are not counted in this row, and whether they form a
+      separate automated series is open. The terms of service effective
+      2026-04-21 take peer review content out of the CC BY licence and
+      restrict automated processing.
+    coverage_start_year: 2025
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: "United States"
+    initiation_class: author_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Researchers post their own proposals; reviewers self-select and are
+      attracted by a bounty offered by the foundation. Medium: the share of
+      proposals that receive reviews is not documented (3 of 10 proposals
+      opened on 2026-11-19 had no review; the ten are not a sample of the
+      programme).
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      The proposal is public before review; reviews are public and signed and
+      do not determine the outcome. Medium: publication in the journal depends
+      on funding, which could also be read as a decision.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types: [review_report]
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Crossref holds 82,383 records of type report under prefix 10.55277
+          and no record of type peer-review or review relation (checked
+          November 2026), so reviews cannot be selected there; the terms of
+          service restrict automated processing of peer review content on the
+          site.
+    eligibility_events:
+      - "first public posting of a funding proposal on the platform plus at least one public review written by a human reviewer under the peer review programme"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.researchhub.com/journal"
+      - "https://www.researchhub.com/peer-review"
+      - "https://www.researchhub.com/researchhub-journal"
+      - "https://docs.researchhub.com/researchhub-foundation/programs-and-initiatives/researchhub-journal-rhj"
+      - "https://docs.researchhub.com/researchhub/product-features/peer-reviews"
+      - "https://blog.researchhub.foundation/funding/"
+      - "https://blog.researchhub.foundation/how-to-reform-science-funding/"
+      - "https://www.researchhub.com/tos"
+    verified_on: "2026-11-19"
+
+  - row_id: screenit
+    row_label: "ScreenIT (Automated Screening Working Group)"
+    organisation_id: screenit
+    organisation_name: "Automated Screening Working Group"
+    prc_role: review_service
+    status: dormant
+    launch_year: 2020
+    model_since: 2020
+    model_note: >-
+      Pipeline of automated screening tools (reporting of blinding and
+      randomisation, open data and code, limitations, bar graphs, colour maps,
+      trial registration numbers, retracted citations, disclosures) applied to
+      COVID-19 preprints; the group states that automated screening is not a
+      replacement for peer review. Reports of one semi-automated tool are
+      posted separately on PubPeer. The Sciety catalogue showed 24,814
+      evaluations and a list of 23,610 articles on 2026-11-19. The earliest
+      evaluation found in the group feed is dated 2020-05-06 and the latest
+      2022-06-05; 3 of 2,361 feed pages did not open, so an earlier evaluation
+      is not ruled out. Members of the group date the start of daily screening
+      to June 2020. The end year is the year of the latest evaluation on
+      Sciety: no statement of the group about a suspension was found, and
+      reports were also shared through Hypothesis. Exclusion under D-026 is
+      withdrawn: an automated, public, service-owned output satisfies
+      criterion 2. Shown separately and excluded from totals.
+    coverage_start_year: 2020
+    coverage_end_year: 2022
+    discipline_scope: life_sciences
+    country_of_operator: Germany
+    initiation_class: community_initiated
+    classification_confidence: high
+    classification_note: >-
+      The group screens preprints on its own initiative; reviews are requested
+      by non-authors.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      Screening reports refer to preprints hosted elsewhere; no decision is
+      taken (PReF: "Decision: None").
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: none
+    output_types: [review_report]
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: never
+    version_linked_review: unknown
+    review_to_object_relation: unknown
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: automated
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: screenit
+    extraction_selector:
+      none:
+        reason: >-
+          The group is present on Sciety (group slug screenit), but the
+          extraction of its evaluations is not connected: its presence in the
+          docmaps index is not tested. As an automated series the row is
+          excluded from totals in any case.
+    eligibility_events:
+      - "qualifying docmap evaluation output for an already-public preprint"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://sciety.org/groups/screenit"
+      - "https://sciety.org/groups/screenit/about"
+      - "https://sciety.org/groups"
+      - "https://sciety.org/articles/activity/10.5664/jcsm.10422"
+      - "https://sciety.org/articles/activity/10.1007/s11071-020-05946-3"
+      - "https://sciety.org/articles/activity/10.1001/jamanetworkopen.2020.11346"
+      - "https://pmc.ncbi.nlm.nih.gov/articles/PMC9620783/"
+      - "https://scicrunch.org/ASWG/about/COVIDPreprint"
+    verified_on: "2026-11-20"
+
+  - row_id: episciences_published_review_reports
+    row_label: "Episciences overlay journals with published review reports"
+    organisation_id: ccsd
+    organisation_name: "CCSD (CNRS, Inria, INRAE)"
+    prc_role: overlay_journal
+    status: active
+    launch_year: 2021
+    model_since: 2021
+    model_note: >-
+      Hand-verified list of journals (D-027 precedent): only journals whose
+      own pages require a preprint in an open archive before submission and
+      state that review reports are published, and for which at least one
+      published report was found, are counted. Verified 2026-11-19: Journal of
+      Theoretical, Computational and Applied Mechanics (JTCAM; earliest public
+      review file 2021-04-16) and Journal of Studies of Earth's Deep Interior
+      (jSEDI; earliest public review text 2025-07-25). Movement & Sport
+      Sciences - Science & Motricité announced its move to the platform on
+      2026-11-06 and had no article published there on 2026-11-19; it is a
+      candidate until an article accepted on the platform appears with its
+      reports. For 44 further journals of the platform the publication of
+      reports is not confirmed; they are outside the row. Compositionality
+      is a candidate until a commentary published with an accepted
+      article is found. The platform as a whole is an excluded
+      candidate (criterion 2). The organisation is the operator of the
+      platform; CCSD does not take editorial decisions, and the journals have
+      different owners (a scientific community for JTCAM, ENS Éditions for
+      jSEDI).
+    coverage_start_year: 2021
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: France
+    initiation_class: author_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Authors deposit the manuscript in an open archive and submit it to the
+      journal themselves.
+    prc_configuration: core_publish_first
+    configuration_confidence: low
+    configuration_note: >-
+      Overlay journals: the preprint is public before review; acceptance is an
+      editorial decision. Low: JTCAM, a public review file was confirmed for
+      41 of 60 articles published up to 2026-08-19, and all eight review
+      records created for articles published since 2026-04-13 show "No file";
+      the file appeared on the day of publication in some cases and up to 163
+      days later in others. jSEDI: the policy states that reviews are
+      published with the article, no article page links to a report, and the
+      original reviewer comments with the authors' replies were found for 2 of
+      10 articles in files that the authors deposited on Zenodo before acceptance; the date on which the policy took effect
+      is not established. The timing of disclosure therefore differs between
+      the two journals.
+    provisional: true
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types: [version_of_record, review_report]
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: true
+    reviewer_identity_disclosed: optional
+    version_linked_review: true
+    review_to_object_relation: none
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: binary
+    review_disclosure_timing: unknown
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Crossref carries a has-review relation for 38 of 64 JTCAM articles
+          and for no jSEDI article (checked November 2026); a further 10 JTCAM
+          articles link to a review record on the article page only, and the
+          jSEDI review texts sit in files that the authors deposited before acceptance.
+          The relation is therefore not a complete selector.
+        verified_journals:
+          - journal: "Journal of Theoretical, Computational and Applied Mechanics"
+            evidence_url: "https://zenodo.org/records/4696158"
+            verified_on: "2026-11-19"
+          - journal: "Journal of Studies of Earth's Deep Interior"
+            evidence_url: "https://zenodo.org/records/20084922"
+            verified_on: "2026-11-19"
+    eligibility_events:
+      - "published article of a verified journal whose preprint preceded submission and whose review reports are public"
+    counting_event: final_article
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://jtcam.episciences.org/page/submission"
+      - "https://jtcam.episciences.org/page/editorial-policy"
+      - "https://zenodo.org/records/4696158"
+      - "https://hal.science/hal-04199894/document"
+      - "https://jsedi.episciences.org/en/for-authors"
+      - "https://jsedi.episciences.org/en/about"
+      - "https://zenodo.org/records/16420567"
+      - "https://zenodo.org/records/20084922"
+      - "https://www.ccsd.cnrs.fr/en/publish-review-curate-prc/"
+    verified_on: "2026-11-19"
+
+  - row_id: the_scientific_review
+    row_label: "The Scientific Review"
+    organisation_id: the_scientific_review
+    organisation_name: "The Scientific Review"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2026
+    model_since: 2026
+    model_note: >-
+      Non-profit platform (ISSN 3143-8040) that describes itself as being in
+      beta. A submission receives a DOI and becomes public immediately;
+      review then stays open without a fixed end-state. First-time
+      submissions pass a brief editorial check before going live. Authors
+      may publish new versions. A formal contestation, filed and voted on by
+      users with standing in the discipline, can end in a new version, a
+      retraction or no change. The platform computes an Article Impact
+      Factor for each article and Impact Factors for authors and reviewers.
+      Works published elsewhere and imported by users can also be reviewed.
+    coverage_start_year: 2026
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: United States
+    initiation_class: author_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Works enter by author upload; anyone with a free account may review at
+      any time, without invitation. Medium: works published elsewhere and
+      imported by users can also be reviewed, a possible second entry route
+      whose share is not documented.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      The platform states that it replaces the accept/reject decision with
+      an open record; no decision follows review. Medium: first-time
+      submissions pass a brief editorial check although the lifecycle is
+      described as having no editorial gatekeeping.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types: [review_report]
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: false
+    review_to_object_relation: none
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Articles receive DOIs under prefix 10.67486, registered with
+          Crossref (12 records on 2026-11-20: ten journal articles, one
+          posted-content record and the journal record). Crossref holds no
+          peer-review records for the prefix and reviews have no DOI of
+          their own, so the qualifying condition (at least one substantive
+          review) cannot be read from Crossref. The platform has no separate
+          kind of entry for a review; its guide for reviewers says: "A
+          comment substantial enough to earn Notables counts as a
+          substantive review". The public catalogue listed eight works in 12
+          versions on 2026-11-29. The discussion panel of one version held
+          six comments and two replies: three comments, by two users who are
+          not among the authors of the work, carried the mark Notable, and
+          two comments, signed with the name of the first author, explained
+          the interface. That work is an article by four authors affiliated
+          with the operator. The other 11 panels showed no comments. The
+          platform's OAI-PMH endpoint is not a permitted counting source.
+    eligibility_events:
+      - "first public posting on the platform plus at least one qualifying public review (a substantive review as defined by the platform, visible to all readers)"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://thescientificreview.org/about"
+      - "https://thescientificreview.org/guide/author"
+      - "https://thescientificreview.org/guide/reviewer"
+      - "https://thescientificreview.org/guide/reader"
+      - "https://thescientificreview.org/how-tsr-differs"
+      - "https://thescientificreview.org/framework"
+      - "https://thescientificreview.org/community-standards/prc"
+      - "https://thescientificreview.org/search?status=published"
+      - "https://thescientificreview.org/article/art-b4a1e8a1/review"
+    verified_on: "2026-11-20"
+
+  - row_id: rio_voluntary_review
+    row_label: "Research Ideas and Outcomes (RIO) — article types open to post-publication review only"
+    organisation_id: pensoft
+    organisation_name: "Pensoft Publishers"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2015
+    model_since: null
+    model_note: >-
+      Journal for research ideas, proposals and other outputs of the research
+      cycle (ISSN 2367-7163). Sixteen article types (grant proposals, project
+      and workshop reports, data and software management plans, policy
+      briefs, conference abstracts, PhD theses and others) have no mandatory
+      peer review: they are published on the basis of a public
+      pre-submission review statement by the submitting researcher and an editorial
+      evaluation, and are open to post-publication review. Eight article
+      types (research and review articles, methods, data and software
+      descriptions and others) require pre-publication review and are
+      recorded separately as an excluded comparator (criterion 1). The
+      publisher announced on 2026-10-28 that the journal joined the PRC
+      Alliance and will have moved to a full publish-review-curate model by
+      mid-2027. The year from which the model applies is not established:
+      an archived copy of the About page of 2015-09-03 still asks for a
+      review to be attached at submission, and a copy of 2016-01-04 already
+      allows submission without one for some article types.
+    coverage_start_year: 2015
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: Bulgaria
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Works enter by author submission only; who writes the
+      post-publication reviews does not change the class.
+    prc_configuration: core_publish_first
+    configuration_confidence: low
+    configuration_note: >-
+      Under the rules of the journal, articles of these types are open to
+      post-publication review, with open, signed reviews; no decision
+      follows review and no summary curation output is issued. In 20
+      articles read on 2026-11-20 (not a random sample) no review or
+      comment dated after publication was found on the pages of the
+      journal: 14 articles had no reviews and 6 had ten reviews marked as
+      pre-submission or pre-publication; hence low. Before publication an editor evaluates the
+      manuscript and may accept, reject or return it; this is treated as
+      editorial screening, not as evaluation in the sense of criterion 1.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: none
+    output_types:
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: optional
+    version_linked_review: true
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: true
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Seven of ten reviews read on the pages of the journal show a DOI
+          of their own, but no Crossref peer-review record points to any of
+          the 613 articles of the journal (probe of 2026-11-20). The one
+          Crossref has-review relation found leads to a review hosted by
+          ScienceOpen, written three years after publication, which is not
+          shown on the page of the article in the journal and is not treated
+          as part of the process of the journal. Article types are not told
+          apart in the metadata.
+    eligibility_events:
+      - publication in the journal of an article type without mandatory pre-publication review plus at least one public review after publication
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - https://riojournal.com/about
+      - https://blog.pensoft.net/2026/10/28/research-ideas-and-outcomes-rio-journal-joins-the-publish-review-curate-alliance-as-a-founding-member/
+      - https://riojournal.com/article/93815/list/17/
+      - https://web.archive.org/web/20160104192031/http://riojournal.com:80/about
+    verified_on: "2026-11-20"
+
+  - row_id: replication_research
+    row_label: "Replication Research"
+    organisation_id: replication_research
+    organisation_name: "University of Münster (Münster Center for Open Science) with FORRT"
+    prc_role: overlay_journal
+    status: active
+    launch_year: 2025
+    model_since: 2025
+    model_note: >-
+      Diamond open-access, researcher-led journal (ISSN 3052-5977) for
+      reproductions, replications and conceptual articles. The site lists
+      manuscripts under review with their stage, a link to the preprint, a
+      link to write a review and, where available, a link to read the reviews;
+      reviews may be contributed through the journal system or PREreview.
+      Journal materials and open peer review reports are published in a Zenodo
+      community. The journal cooperates with PCI, PREreview and MetaROR and
+      describes itself as a forming member of the PRC Alliance. Submission
+      status shown on 2026-11-15: 23 in total, 4 published, 14 under review, 4
+      declined, 1 withdrawn.
+    coverage_start_year: 2025
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: Germany
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit manuscripts that are available as preprints; reviewers
+      are invited by the handling editor and others may join the review.
+    prc_configuration: hybrid_public_discussion
+    configuration_confidence: medium
+    configuration_note: >-
+      After each round the full reviews and the decision of the editor are
+      posted on PubPeer and linked from the journal site, before the final
+      decision (read for four manuscripts on 2026-11-20); under the
+      constitution a review report package is published in the Zenodo
+      community of the journal after the final decision to accept or reject. The Senior or Associate Editors make final
+      decisions on acceptance or rejection; already reviewed manuscripts may need fewer reviewers and a
+      PCI recommendation may replace the review stage; the reproducibility
+      check may be partly automated.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: true
+    reviewer_identity_disclosed: optional
+    version_linked_review: true
+    review_to_object_relation: unknown
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: binary
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Review reports are published in a Zenodo community; their
+          identifiers and the Crossref records of the journal are not yet
+          examined. A general-purpose repository shared with unrelated
+          depositors cannot be used as a DataCite selector (D-077).
+    eligibility_events:
+      - "published article that underwent the journal's public review workflow"
+    counting_event: final_article
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.replicationresearch.org"
+    verified_on: "2026-11-20"
+
+  - row_id: psicologica
+    row_label: "Psicológica"
+    organisation_id: sepex
+    organisation_name: "Spanish Society for Experimental Psychology (SEPEX) with the University of Valencia"
+    prc_role: overlay_journal
+    status: active
+    launch_year: 2022
+    model_since: 2022
+    model_note: >-
+      Journal of experimental psychology that has operated since January 2022
+      as a diamond open-access journal published exclusively on DIGITAL.CSIC, the institutional repository of
+      CSIC. After an initial screening every submitted manuscript is uploaded
+      to the repository as a preprint; signed reviews are uploaded as soon as
+      they are submitted and are linked to the manuscript. The policy of
+      the journal promises a DOI for each review; in the repository metadata
+      and among DataCite records of type PeerReview 20 of the 85 reviews
+      harvested in November 2026 carry one, the latest of them posted on
+      2023-03-31;
+      authors' responses are published as well. Manuscripts that are not
+      accepted, and their reviews, remain public in the repository. The
+      journal runs on the software of the repository's open peer review
+      module, which is a separate row of a different organisation: this row
+      counts manuscripts of the journal only.
+    coverage_start_year: 2022
+    coverage_end_year: null
+    discipline_scope: social_sciences
+    country_of_operator: Spain
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit to the journal; all manuscripts that pass the initial
+      screening are posted as preprints in the repository by the journal;
+      reviewers are invited by the handling editor.
+    prc_configuration: hybrid_public_discussion
+    configuration_confidence: medium
+    configuration_note: >-
+      Public, signed reviews are released during the review, before the
+      decision; reviewers do not recommend acceptance or rejection; the
+      decision is taken by an editor (named "Associate Editor" on the About
+      page and "Action Editor" on the page for authors).
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: unknown
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: binary
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Reviews are items of the DIGITAL.CSIC repository, which is outside
+          the two permitted counting sources. Of the 33 DataCite records of
+          type PeerReview found for the repository, 20 are reviews of this
+          journal and 13 are not, and 65 of the 85 reviews harvested from
+          the repository have no DOI in its metadata; DataCite therefore
+          does not select the reviews of the journal. They can be selected
+          by the repository collection of the reviewed manuscript; a
+          repository selector under D-077 would attach to this row.
+    eligibility_events:
+      - "published article that underwent the journal's public review workflow"
+    counting_event: final_article
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - https://psicologicajournal.com/about/
+      - https://psicologicajournal.com/for-authors/
+    verified_on: "2026-11-20"
+
+  - row_id: qed_science_the_one_percent
+    row_label: "QED Science — \"The 1%\" catalogue"
+    organisation_id: qed_science
+    organisation_name: "QED Science"
+    prc_role: curation_service
+    status: active
+    launch_year: 2026
+    model_since: 2026
+    model_note: >-
+      Catalogue of the top 574 of 57,455 bioRxiv preprints posted between May
+      2025 and April 2026, ranked by "QED Score", an AI-based metric of
+      originality and validity computed on anonymised manuscripts. Automated
+      evaluation: shown separately and excluded from class totals and from the
+      grand total. The pre-submission tool of the same operator is an excluded
+      candidate (criterion 2). On 2026-11-24 the selection mark and a one-sentence assessment were readable without login; the score and the full analysis required free registration.
+    coverage_start_year: 2026
+    coverage_end_year: null
+    discipline_scope: life_sciences
+    country_of_operator: Israel
+    initiation_class: community_initiated
+    classification_confidence: high
+    classification_note: >-
+      The service scored a near-complete year of bioRxiv preprints; no author
+      submission route applies to the catalogue.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      The service neither hosts the preprints nor takes publication decisions.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - assessment_statement
+      - highlight
+    public_review_reports: false
+    approval_status_public: true
+    summary_assessment: true
+    reviewer_identity_disclosed: never
+    version_linked_review: true
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: none
+    evaluation_mode: automated
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "preprint included in the public catalogue with its one-sentence assessment; the score is shown after free registration"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://the-one-percent.qedscience.com/"
+      - "https://www.qedscience.com/news/qed-science-launches-ai-infrastructure-for-scientific-validation"
+      - "https://www.qedscience.com/white-papers/qed-score-a-validated-ai-based-quality-metric"
+    verified_on: "2026-11-20"
+
+  - row_id: sinai_immunology_review_project
+    row_label: "Sinai Immunology Review Project"
+    organisation_id: sinai_immunology_review_project
+    organisation_name: >-
+      Precision Immunology Institute, Icahn School of Medicine at Mount Sinai
+    prc_role: review_service
+    status: dormant
+    launch_year: 2020
+    model_since: 2020
+    model_note: >-
+      Institutional project reviewing COVID-19 preprints (2020): preprints
+      ranked, reviews written by trainees and validated by faculty, posted
+      alongside the preprint and on the project site. 118 validated reviews of
+      1,772 ranked preprints by 2020-04-23 are reported in the project's own
+      article. Comments of the project on the preprint servers were matched
+      by text for two of three preprints checked on 2026-11-20 (dated
+      2020-03-30 and 2020-03-31). No closure statement was found; the end
+      year is that of the latest review found in the history of the project
+      repository. Successor: Preprint Club (separate row).
+    coverage_start_year: 2020
+    coverage_end_year: 2020
+    discipline_scope: life_sciences
+    country_of_operator: "United States"
+    initiation_class: community_initiated
+    classification_confidence: medium
+    classification_note: >-
+      The project selected and ranked already-public preprints; no author
+      submission route is described. Medium: the workflow is documented in the
+      project's own article and repository, not on a project website (domain
+      does not resolve).
+    prc_configuration: review_or_curation_service
+    configuration_confidence: medium
+    configuration_note: >-
+      Reviews of preprints hosted on bioRxiv and medRxiv; the project neither
+      hosted works nor took publication decisions.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: none
+    output_types:
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: unknown
+    reviewer_identity_disclosed: optional
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Sciety group or Crossref peer-review deposits known; reviews are
+          available as Markdown files in the project repository (licence not
+          read), which is not a permitted counting source.
+    eligibility_events:
+      - "public review of an already-public preprint released by the project"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.nature.com/articles/s41577-020-0319-0"
+      - "https://github.com/ismms-himc/covid-19_sinai_reviews"
+      - "https://observablehq.com/@ismms-himc/covid-19-sars-cov-2-preprints-from-medrxiv-and-biorxiv"
+    verified_on: "2026-11-20"
+
+  - row_id: preprint_club
+    row_label: "Preprint Club"
+    organisation_id: preprint_club
+    organisation_name: "Preprint Club (cross-institutional journal club)"
+    prc_role: review_service
+    status: active
+    launch_year: 2020
+    model_since: null
+    model_note: >-
+      Cross-institutional journal club reviewing immunology preprints.
+      According to an article by the club it was founded in late 2020 by
+      groups at Mount Sinai and Oxford, with Karolinska Institutet joining in
+      2021 and the University of Toronto in 2023. The page of the first hub
+      of the club states that it was founded in 2020, and the earliest
+      review found on the site is dated December 2020 (also kept in an
+      archived copy of June 2021), which sets the years of this row. The
+      current list on the site shows the latest 100 reviews only, starting
+      in May 2024; the series by year is not reconstructed. The site names
+      two hubs with nine participating institutions in six countries
+      (Austria, Canada, Germany, Sweden, United Kingdom, United States) and
+      no single operating legal entity, so the country of the operator is
+      recorded as unknown. Successor of the
+      Sinai Immunology Review Project but a separate organisation (two rows,
+      as for the ASAPbio series, D-022). Selected preprints are also
+      highlighted in two partner journals. The Journal Club pieces in
+      Genes & Immunity were read without login on 2026-11-24 and are a
+      second channel of this row; those in Nature Reviews Immunology are
+      available by subscription and are recorded as an excluded
+      candidate (nri_journal_club, D-101). The pieces are journal
+      publications and are not part of this series.
+    coverage_start_year: 2020
+    coverage_end_year: null
+    discipline_scope: life_sciences
+    country_of_operator: unknown
+    initiation_class: community_initiated
+    classification_confidence: high
+    classification_note: >-
+      The presenting member selects an already-public preprint; no author
+      submission route is described.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      Two preprints a week are scored on three scales from 1 to 5; the
+      scores are not shown with the reviews, and preprints above a
+      threshold are considered for a highlight in a partner journal. The
+      presenter is encouraged to write a review in a standardised format,
+      posted on the club website. Not every discussed preprint receives a
+      written review. The club neither hosts works nor takes publication
+      decisions.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: partner_journal
+    output_types:
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Reviews are posted on the club website without identifiers; no
+          Sciety group found.
+    eligibility_events:
+      - "public review of an already-public preprint posted on the club website"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.preprintclub.com/"
+      - "https://www.preprintclub.com/mission"
+      - "https://www.preprintclub.com/preprint-reviews"
+      - "https://www.preprintclub.com/team"
+      - "https://www.preprintclub.com/hub-1"
+      - "https://www.preprintclub.com/preprint-reviews/2020-dec-pan-aiamkitsumrit"
+      - "https://web.archive.org/web/20210616191836/https://www.preprintclub.com/2020-dec"
+    verified_on: "2026-11-20"
+
+  - row_id: discrete_analysis
+    row_label: "Discrete Analysis"
+    organisation_id: discrete_analysis
+    organisation_name: "Discrete Analysis"
+    prc_role: overlay_journal
+    status: active
+    launch_year: 2016
+    model_since: null
+    model_note: >-
+      arXiv overlay journal in mathematics. The article is posted on arXiv
+      before submission; the journal page of an accepted article carries an
+      editorial introduction and links to the arXiv version. The first
+      numbered article (2016:1) is dated 2016-02-28, which sets the years of
+      this row. Mathematics is recorded under physical_sciences, the closest
+      value of the vocabulary.
+    coverage_start_year: 2016
+    coverage_end_year: null
+    discipline_scope: physical_sciences
+    country_of_operator: unknown
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit their arXiv preprint to the journal.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      Row-specific ruling after D-016 and D-082: the preprint is public
+      before review and no public discussion precedes the decision.
+      Criterion 2 rests on the editorial introductions alone: they are
+      written by the editors and shown to the authors before posting;
+      referees' comments go to the authors and are not published. An
+      editorial introduction was found for the ten most recent articles and
+      for five articles of 2016 to 2026.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - assessment_statement
+    public_review_reports: false
+    approval_status_public: false
+    summary_assessment: true
+    reviewer_identity_disclosed: never
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: binary
+    review_disclosure_timing: none
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "published article whose arXiv preprint preceded submission and which carries a public editorial introduction"
+    counting_event: final_article
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://discreteanalysisjournal.com/for-authors"
+      - "https://discreteanalysisjournal.com/articles"
+      - "https://discreteanalysisjournal.com/post/252-discrete-analysis-contents-list"
+    verified_on: "2026-11-22"
+
+  - row_id: llmxive_reviewed_preprints
+    row_label: "llmXive — reviewed preprints"
+    organisation_id: llmxive
+    organisation_name: "llmXive"
+    prc_role: review_service
+    status: dormant
+    launch_year: 2026
+    model_since: null
+    model_note: >-
+      The reviewed-preprints section of llmXive only (D-090, item 7):
+      automated advisory reviews of arXiv preprints, submitted by any user
+      or taken daily from a public feed. The catalogue held 227 records on
+      2026-11-22, all from arXiv; the earliest intake date is 2026-07-01
+      (177 records) and the latest record is dated 2026-07-16. No closure is
+      announced, hence dormant. Automated evaluation: shown separately and
+      excluded from class totals and from the grand total (D-079).
+    coverage_start_year: 2026
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: unknown
+    initiation_class: community_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Any user, including an author, may submit a paper; a daily job submits
+      the most upvoted papers of a public feed.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      The service neither hosts the preprints nor takes publication decisions.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: none
+    output_types:
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: never
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: automated
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "automated review report posted in the reviewed-preprints section for an already-public arXiv preprint"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://context-lab.com/llmXive/"
+      - "https://context-lab.com/llmXive/#about"
+    verified_on: "2026-11-22"
+
+  - row_id: xsci
+    row_label: "XSci"
+    organisation_id: xsci
+    organisation_name: "XSci"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2026
+    model_since: null
+    model_note: >-
+      Platform that posts works under its own DOI prefix (10.66977,
+      registered with Crossref) and certifies them as Peer-Certified once
+      human reviewers endorse them. The earliest record of the public
+      catalogue is dated 2026-09-21 (10.66977/xsci.2609.0002), which sets
+      the years of this row. Crossref holds an earlier record under the
+      prefix, dated 2026-04-23, for which the platform shows no public
+      full text.
+    coverage_start_year: 2026
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: unknown
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors post their own work on the platform.
+    prc_configuration: approval_threshold
+    configuration_confidence: medium
+    configuration_note: >-
+      Public Peer-Certified status with the number of endorsing reviewers.
+      The party that commissions a review chooses whether the report is
+      disclosed; a human report was visible for four of the five works
+      read. AI reports are shown separately and do not lead to
+      certification; they are generated by tools of other providers,
+      among them xPeerd and Reviewer3, which are recorded as excluded
+      candidates (xpeerd, reviewer3). One such report, dated 2026-10-26,
+      was read without login on 2026-11-24. For the five works read the
+      first version was public before certification.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - reviewed_preprint
+      - review_report
+      - approval_status
+    public_review_reports: true
+    approval_status_public: true
+    summary_assessment: false
+    reviewer_identity_disclosed: unknown
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: unknown
+    editorial_decision_observed: none
+    review_disclosure_timing: unknown
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "first public posting of a work on the platform plus a public Peer-Certified status"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://xsci.com/policies/peer-review-policy"
+      - "https://xsci.com/browse"
+      - "https://xsci.com/preprint/doi/10.66977/xsci.2609.0002"
+      - "https://doi.org/ra/10.66977"
+      - "https://xsci.com/ai-paper-review"
+    verified_on: "2026-11-23"
+
+  - row_id: airaxiv
+    row_label: "AiraXiv"
+    organisation_id: airaxiv
+    organisation_name: "AiraXiv"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2025
+    model_since: null
+    model_note: >-
+      Platform that posts papers and shows an automated evaluation with a
+      score. The platform states that it debuted at an event of ICLR 2025;
+      the earliest record of the catalogue is 2505.0001, published on
+      2025-05-07, which sets the years of this row. The date of that record
+      is not necessarily the day of launch. Automated evaluation: shown
+      separately and excluded from class totals and from the grand total
+      (D-079).
+    coverage_start_year: 2025
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: unknown
+    initiation_class: author_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Authors post their own papers on the platform.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      The AI evaluation is not a publication decision: a paper scored 2.7
+      out of 10 stayed public, and one paper was public before its
+      evaluation. Whether the full text of the evaluation is shown to
+      readers is not established.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: none
+    output_types:
+      - assessment_statement
+    public_review_reports: unknown
+    approval_status_public: false
+    summary_assessment: true
+    reviewer_identity_disclosed: never
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: unknown
+    evaluation_mode: automated
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "first public posting of a paper on the platform plus a public automated evaluation"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://airaxiv.com/"
+      - "https://airaxiv.com/papers/terms-of-use/"
+      - "https://airaxiv.com/papers/view/2505.0001/"
+    verified_on: "2026-11-23"
+
+  - row_id: cadernos_de_linguistica
+    row_label: "Cadernos de Linguística"
+    organisation_id: abralin
+    organisation_name: "Associação Brasileira de Linguística (Abralin)"
+    prc_role: overlay_journal
+    status: active
+    launch_year: 2020
+    model_since: 2022
+    model_note: >-
+      Journal of the Brazilian linguistics association, founded in 2019 and
+      publishing since 2020. Since June 2022 a preprint with a DOI, on a
+      server that allows public comments, is required before submission; the
+      editors select preprints into the journal. Signed reviews of accepted
+      articles were already published before that date. Linguistics is
+      recorded under social_sciences, the closest value of the vocabulary.
+    coverage_start_year: 2020
+    coverage_end_year: null
+    discipline_scope: social_sciences
+    country_of_operator: "Brazil"
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit the manuscript and give the DOI of its preprint.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      The preprint is public before review. With an accepted article the
+      journal publishes the signed reviews and the authors' replies; a
+      declined manuscript stays public as a preprint, and its authors may
+      postpone the posting of the reviews. Crossref holds 189 peer-review
+      records of the journal (114 reviews, 75 authors' replies), related to
+      the journal article, not to the preprint.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: crossref_is_review_of
+    public_author_response: true
+    review_has_doi: true
+    editorial_decision_observed: binary
+    review_disclosure_timing: with_acceptance
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "published article whose preprint preceded submission and which carries public signed reviews"
+    counting_event: final_article
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://cadernos.abralin.org/index.php/cadernos/about"
+      - "https://cadernos.abralin.org/index.php/cadernos/about/submissions"
+      - "https://cadernos.abralin.org/index.php/cadernos/review"
+      - "https://cadernos.abralin.org/index.php/cadernos/announcement/view/23"
+    verified_on: "2026-11-23"
+
+  - row_id: orvium
+    row_label: "Orvium"
+    organisation_id: orvium
+    organisation_name: "Orvium Labs, S.L.U."
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2020
+    model_since: null
+    model_note: >-
+      Platform of communities (74 in the public catalogue) that host
+      preprints and reviews; each community sets its own rules, among them
+      journals and conferences. Public review reports were found in five
+      communities: Blockchain, The Evolving Scholar and its conference
+      BMD 2023 (both of TU Delft OPEN Publishing), Evidence-Based
+      Medicine at Unieuro and the conference STI 2023, most of the
+      reports in STI 2023 and in the two communities of TU Delft OPEN
+      Publishing. All communities of the catalogue are part of this row
+      and have no rows of their own. No date was found
+      for the start of open review on the platform; the earliest public
+      work with a review that was checked is dated 2020-12-27, which sets
+      the years of this row. The operator changed from Orvium OÜ (Estonia)
+      on 2026-08-26.
+    coverage_start_year: 2020
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: "Spain"
+    initiation_class: author_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Authors deposit a work in a community, which organises its review.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      In the communities read the deposit is public before review and the
+      reports are published with it after moderation. What follows the
+      review differs by community (a conference decides on presentation, a
+      journal on publication), and no platform-wide rule was found for a
+      declined work. Whether a reviewer is named is set by the community.
+    provisional: true
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: optional
+    version_linked_review: unknown
+    review_to_object_relation: crossref_is_review_of
+    public_author_response: unknown
+    review_has_doi: true
+    editorial_decision_observed: unknown
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "first public posting of a work in a community that publishes its review reports"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://orvium.io/"
+      - "https://help.orvium.io/legal/terms/"
+      - "https://dapp.orvium.io/api/v1/communities"
+      - "https://www.sti2023.org/instructions-for-reviewers/"
+      - "https://blog.orvium.io/the-evolving-scholar/"
+    verified_on: "2026-11-23"
+
+  - row_id: hydrosphere
+    row_label: "Hydrosphere"
+    organisation_id: tsinghua_university_press
+    organisation_name: "Tsinghua University Press"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2024
+    model_since: 2024
+    model_note: >-
+      Journal on the SciOpen platform. No founding date of the journal was
+      found; the earliest public versions are dated 2024-01-20, which sets
+      the years of this row. Sciences of the Earth's hydrosphere are
+      recorded under physical_sciences.
+    coverage_start_year: 2024
+    coverage_end_year: null
+    discipline_scope: physical_sciences
+    country_of_operator: "China"
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit; reviewers are invited after the work is published on
+      the journal site.
+    prc_configuration: approval_threshold
+    configuration_confidence: medium
+    configuration_note: >-
+      Each version of a work is public with a DOI; each review, checked by
+      the editors, receives a DOI and is published with the reviewer's name
+      and affiliation next to the version. Two reviews with the status
+      Commended lead to the version of record. Works, versions and reviews
+      stay available whatever the status; when no revision arrives the
+      editor decides. Crossref holds 44 peer-review records, each related
+      to a version of a work.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+      - approval_status
+    public_review_reports: true
+    approval_status_public: true
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: true
+    review_to_object_relation: crossref_is_review_of
+    public_author_response: unknown
+    review_has_doi: true
+    editorial_decision_observed: unknown
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "first public posting of version 1 of a work"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.sciopen.com/journal/3006-2160"
+      - "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1585522496964907009&issn=3006-2160"
+      - "https://api.crossref.org/works?filter=type:peer-review,prefix:10.26599&rows=0&facet=published:*"
+    verified_on: "2026-11-23"
+
+  - row_id: jnos
+    row_label: "JNOS (formerly Berlin Exchange Medicine)"
+    organisation_id: student_network_for_open_science
+    organisation_name: "Student Network for Open Science e. V."
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2022
+    model_since: null
+    model_note: >-
+      Student-run journal for medical topics, formerly Berlin Exchange
+      Medicine. The operator dates its first publications to January 2022
+      and its first online preprint to May 2022; the earliest review reports
+      found are dated 2023-02-26.
+    coverage_start_year: 2022
+    coverage_end_year: null
+    discipline_scope: life_sciences
+    country_of_operator: "Germany"
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit; the editors organise the review.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      Submissions are posted as preprints after an initial selection;
+      reports by named student reviewers are published next to the preprint
+      and to the final version, and an open editorial meeting decides on
+      final publication. No rule was found for the preprint and its reports
+      after a negative decision. Only two reports are registered with
+      Crossref as peer-review records; a report of 2025 is registered as a
+      journal article without a relation.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: unknown
+    public_author_response: true
+    review_has_doi: true
+    editorial_decision_observed: binary
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "first public posting of a preprint of the journal"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://s-nos.org/en/journal/"
+      - "https://s-nos.org/wp-content/uploads/2023/12/NOS-Issue-1_v1.1.pdf"
+      - "https://journal.medicine.berlinexchange.de/articles"
+      - "https://doi.org/10.56776/abbd964d.2aecbd19"
+    verified_on: "2026-11-23"
+
+  - row_id: mboc_preprint_highlights
+    row_label: "MBoC Preprint Highlights"
+    organisation_id: ascb
+    organisation_name: "American Society for Cell Biology (ASCB)"
+    prc_role: curation_service
+    status: dormant
+    launch_year: 2022
+    model_since: 2022
+    model_note: >-
+      Early-Career Editors of Molecular Biology of the Cell select bioRxiv
+      preprints and write a Significance Statement with badges. The journal
+      published 68 highlights from 2022-03-23 to 2023-05-30, each with a DOI
+      of its own; the society then moved them to posts on its website
+      without DOIs. At least 73 highlights were found, the latest dated one
+      of 2023-08-29; no closure is announced.
+    coverage_start_year: 2022
+    coverage_end_year: null
+    discipline_scope: life_sciences
+    country_of_operator: "United States"
+    initiation_class: community_initiated
+    classification_confidence: high
+    classification_note: >-
+      The editors choose the preprints; authors cannot submit a preprint
+      for a highlight.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      Short signed commentaries on preprints hosted elsewhere; the journal
+      states that they are not peer review and imply no publication of the
+      work in the journal. The highlights with a DOI are registered with
+      Crossref as journal articles without a relation to the preprint.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: none
+    curation_arrangement: platform_own
+    output_types:
+      - highlight
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: false
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: true
+    editorial_decision_observed: none
+    review_disclosure_timing: none
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "highlight of an already-public preprint"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.molbiolcell.org/curation-tools"
+      - "https://www.molbiolcell.org/doi/10.1091/mbc.E22-02-0035"
+      - "https://www.molbiolcell.org/doi/full/10.1091/mbc.E23-06-0208"
+      - "https://www.ascb.org/category/preprint-highlights/"
+    verified_on: "2026-11-23"
+
+  - row_id: journal_of_the_academy_of_public_health
+    row_label: "Journal of the Academy of Public Health"
+    organisation_id: real_clear_foundation
+    organisation_name: "Real Clear Foundation"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2025
+    model_since: 2025
+    model_note: >-
+      Journal launched on 2025-01-30. The order of posting and review
+      changed over time: the works of January to March 2025 appeared
+      together with their reviews, written before publication; the
+      research articles of September and December 2025 were posted first
+      and their reviews followed six to eleven months later. Two of nine
+      research articles and all three literature syntheses carry no public
+      review. Public health is recorded under life_sciences.
+    coverage_start_year: 2025
+    coverage_end_year: null
+    discipline_scope: life_sciences
+    country_of_operator: "United States"
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit; the journal invites the reviewers.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      Row-specific ruling of 2026-11-23, provisional. The journal allows a
+      work to be published before its reviews arrive; a manuscript with a
+      member of the Academy among its authors is published, other
+      manuscripts pass editorial and reviewer assessment first. Of the five
+      works with reviews published after the launch package, three were
+      public before their reviews; for two of the three the date of the
+      review is the Crossref date only. No page states whether an author is
+      a member, so reviews before posting cannot be ruled out for these
+      works. Reviews are signed or anonymous at the reviewer's choice and
+      receive DOIs; Crossref holds 17 peer-review records, two of them
+      closing statements of reviewers.
+    provisional: true
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: optional
+    version_linked_review: unknown
+    review_to_object_relation: crossref_is_review_of
+    public_author_response: true
+    review_has_doi: true
+    editorial_decision_observed: unknown
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No Crossref or Sciety selector verified in this pass.
+    eligibility_events:
+      - "first public posting of a work that later carries a public review"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://publichealth.realclearjournals.org/faq/"
+      - "https://publichealth.realclearjournals.org/reviewer-guidelines/"
+      - "https://publichealth.realclearjournals.org/research-articles/"
+      - "https://api.crossref.org/works?filter=type:peer-review,prefix:10.70542&rows=30&sort=published&order=asc"
+    verified_on: "2026-11-23"
+
+  - row_id: bioverlay
+    row_label: "biOverlay — editor-initiated reviews of life-science preprints"
+    organisation_id: bioverlay
+    organisation_name: "biOverlay (volunteer editorial team)"
+    prc_role: review_service
+    status: closed
+    launch_year: 2018
+    model_since: 2018
+    model_note: >-
+      Announced on 2018-02-21; the first set of reviews was posted on
+      2018-02-22. Volunteer associate editors chose works of interest, invited
+      referees and posted a summary by the editor together with the full
+      reports (three requested, at least two required). The site lists 16
+      evaluated works, 14 in 2018 and 2 in 2019; in all 16 the object sent for
+      review was a bioRxiv preprint, although the rules also allowed published
+      manuscripts. The last set of reviews is dated 2019-04-01; the managing
+      editors announced the closure of the experiment on 2020-01-23, and the
+      site with all reviews remained readable on 2026-11-23. No legal entity
+      is named on the site: the service was run by three managing editors and
+      a volunteer team, and part of its development was funded by a grant of
+      the Gordon and Betty Moore Foundation. Entered under D-100; the end year
+      is the year of the last result of evaluation (rule 4).
+    coverage_start_year: 2018
+    coverage_end_year: 2019
+    discipline_scope: life_sciences
+    country_of_operator: unknown
+    initiation_class: community_initiated
+    classification_confidence: high
+    classification_note: >-
+      Associate editors selected the works on their own initiative; the site
+      states that there is no way to submit work for review and that authors
+      do not know that a paper has been selected.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      Reviews and editor summaries refer to works hosted elsewhere; the
+      service published no papers and took no decision on acceptance.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - review_report
+      - assessment_statement
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: true
+    reviewer_identity_disclosed: optional
+    version_linked_review: false
+    review_to_object_relation: none
+    public_author_response: false
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          No DOIs for the reviews, no Crossref peer-review records for the 16
+          preprints and no Sciety group; the reviews are pages of the site of the
+          service, which is not a permitted counting source.
+    eligibility_events:
+      - "public set of reviews of an already-public preprint posted by the service"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.bioverlay.org/about/"
+      - "https://www.bioverlay.org/post/welcome/"
+      - "https://www.bioverlay.org/post/pancreatic-cancer-cell-atlas-feb-2018/"
+      - "https://www.bioverlay.org/post/2019-04-scrnaseq-data-network-inference/"
+      - "https://www.bioverlay.org/post/2020-01-experiment-summary/"
+    verified_on: "2026-11-23"
+
+  - row_id: the_winnower
+    row_label: "The Winnower — open post-publication review of works published on the platform"
+    organisation_id: the_winnower
+    organisation_name: "The Winnower"
+    prc_role: integrated_platform
+    status: closed
+    launch_year: 2014
+    model_since: 2014
+    model_note: >-
+      Officially launched on 2014-05-27 (announcement issued by The Winnower,
+      dateline Blacksburg, Va., which is the basis of the country recorded);
+      reviews under works are dated from May 2014. Authors uploaded finished
+      work, which was open to read and review by the community of the platform
+      immediately; after review the authors could revise the work before a
+      final paper was posted and given a DOI, and reviews stayed open for the
+      life of the paper. Three works read in snapshots of 2014-06-28 carry one
+      to three reviews by named users. The platform also invited journal clubs
+      to publish their reviews of works published elsewhere as separate items
+      with DOIs; the latest dated result of evaluation found is such a review
+      of 2016-07-29. Authorea announced the acquisition of The Winnower on
+      2016-11-10; the domain now redirects to Authorea, where the reviews
+      under one work read were not found. The date on which submissions
+      stopped is not established: Crossref lists works under the prefix
+      10.15200 with years up to 2020, and no record of the type peer-review.
+      The legal entity was not found. Entered under D-100; the end year is the
+      year of the last result of evaluation found (rule 4).
+    coverage_start_year: 2014
+    coverage_end_year: 2016
+    discipline_scope: multidisciplinary
+    country_of_operator: "United States"
+    initiation_class: author_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Authors uploaded their own work and so opened it to review; reviewers
+      were self-nominated registered users. A second route, invited journal
+      clubs publishing reviews of external works, is described in the model
+      note and not classified separately.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      The work was public on the platform before any review, and reviews
+      stayed open for the life of the paper; no decision on acceptance by
+      editors is described on the pages read. Requirements for reviewers were
+      not found.
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: none
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Reviews under the works carried no DOIs and are readable only in
+          archived snapshots; the 1601 Crossref records under the prefix 10.15200
+          are works and datasets, none of the type peer-review. No Sciety group.
+    eligibility_events:
+      - "first public posting of a work on the platform plus at least one public review under it"
+    counting_event: first_public_posting
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://www.prnewswire.com/news-releases/new-online-journal-the-winnower-looks-to-change-the-rules-for-scientific-publishing-260790151.html"
+      - "https://web.archive.org/web/20140628194956/https://thewinnower.com/papers/an-author-based-review-of-the-journal-of-open-research-software"
+      - "https://web.archive.org/web/20140628112648/https://thewinnower.com/papers/the-r-factor-a-measure-of-scientific-veracity"
+      - "https://www.prweb.com/releases/authorea_acquires_scientific_publisher_the_winnower/prweb13835438.htm"
+      - "https://zenodo.org/records/154647/files/OpenAIREs%20OPR%20Experiments%20report_final.pdf"
+      - "https://api.crossref.org/works/10.15200/winn.146976.62390"
+      - "https://api.crossref.org/works?filter=prefix:10.15200&rows=0&facet=published:*,type-name:*"
+      - "https://reimaginereview.asapbio.org/listing/the-winnower/"
+    verified_on: "2026-11-26"
+
+  - row_id: grassroots_journals
+    row_label: "Grassroots Journals — demonstration journal assessing published articles on homogenisation of climate station data"
+    organisation_id: grassroots_journals
+    organisation_name: "Grassroots Journals"
+    prc_role: review_service
+    status: closed
+    launch_year: 2018
+    model_since: 2018
+    model_note: >-
+      A model of field-specific journals that assess articles already
+      published in journals or on preprint servers and publish no articles
+      themselves. One journal was found, on the homogenisation of climate
+      station data, started by the creator of the model to demonstrate the
+      system; its assessment pages were posted in January 2018 on a blog
+      platform and moved to the domain of the project in August 2018. Editors
+      choose the articles and ask colleagues for reviews, anyone may add an
+      assessment or a comment, and at least two named editors are to write a
+      synthesis. At least five articles have assessment pages. Most of the
+      content is demonstration: two articles are stated to have one real and
+      two example assessments each, and one page is a self-review by the
+      creator of his own article, which is not counted as evidence. One
+      independent, named and dated review was found (2018-05-24), of the only
+      article stated to have two independent reviews; it is the latest dated
+      result found. No text of a synthesis was found in the copies read. The
+      project was run by one researcher, who died in 2022; no organisation is
+      named and no continuation was found. The journal was read in snapshots
+      of 2023 and its address did not open on 2026-11-24. Entered under D-100
+      on the strength of one review, hence provisional; the end year is the
+      year of the last result of evaluation found (rule 4).
+    coverage_start_year: 2018
+    coverage_end_year: 2018
+    discipline_scope: physical_sciences
+    country_of_operator: unknown
+    initiation_class: community_initiated
+    classification_confidence: medium
+    classification_note: >-
+      Editors select published articles and invite reviewers; articles are not
+      submitted. Authors may alert the editors to a new article in the
+      comments of a page, which is not described as a separate route producing
+      an evaluation, so the class stays community_initiated below high
+      confidence.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: low
+    configuration_note: >-
+      Assessments refer to works published elsewhere; the journal publishes no
+      articles and takes no decision on acceptance. Low: one independent
+      review was found, the other assessments are examples or a self-review,
+      and the synthesis by editors described on the site was not observed.
+    provisional: true
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: none
+    output_types:
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: unknown
+    reviewer_identity_disclosed: unknown
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: unknown
+    review_has_doi: false
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Assessments are pages and comments of the site of the journal without
+          DOIs, readable in part only in archived snapshots; no Crossref
+          peer-review records or Sciety group known.
+    eligibility_events:
+      - "public assessment of an already-published article posted by the journal"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://web.archive.org/web/20230610154746/https://grassroots.is/"
+      - "https://web.archive.org/web/20230325075715/https://homogenisation.grassroots.is/"
+      - "https://web.archive.org/web/20230602062615/https://homogenisation.grassroots.is/information-for-authors-reviewers-editors/"
+      - "https://homogenisation.wordpress.com/assessments/the-influence-of-station-density-on-climate-data-homogenization/"
+      - "https://homogenisation.wordpress.com/assessments/benchmarking-homogenization-algorithms-for-monthly-data/"
+      - "https://homogenisation.wordpress.com/sitemap.xml"
+      - "https://meetingorganizer.copernicus.org/EMS2018/EMS2018-711.pdf"
+      - "https://reimaginereview.asapbio.org/listing/grassroots-journals/"
+      - "https://skepticalscience.com/victor-venema-1971-2022.html"
+    verified_on: "2026-11-26"
+
+  - row_id: error
+    row_label: "ERROR — error reviews of published psychology papers"
+    organisation_id: university_of_bern
+    organisation_name: "Psychology of Digitalisation Lab, University of Bern"
+    prc_role: review_service
+    status: active
+    launch_year: 2024
+    model_since: 2024
+    model_note: >-
+      ERROR (Estimating the Reliability & Robustness of Research) describes
+      itself as a bug bounty program for science; the site was launched in
+      February 2024. Paid reviewers recruited by the project examine works
+      already published in journals of psychology and on preprint servers; the
+      report, the response of the authors and a decision with a recommendation
+      by a named recommender are posted on the site of the project and as a
+      preprint on a preprint server. On 2026-11-26 the site showed six
+      completed reviews and nine pending; its pages give the year 2024 for one
+      completed review and 2025 for five, of journal articles of 2014 to 2020,
+      and show no day or month; the list of pending reviews carries no dates.
+      Five of the six reports were verified in Crossref to carry a DOI under
+      the prefix of the preprint server (record type posted-content; no
+      relation to the work reviewed). Their posting dates there are
+      2024-05-17, 2025-01-07, 2025-01-20 and 2025-09-04, and for one report,
+      which the site gives as of 2025, 2026-03-05 (version 1) and 2026-03-06
+      (version 2); the latter is the latest date found for a result. For the
+      sixth report the site gives an address on the same server; no Crossref
+      record was found under two forms of its identifier, and whether a DOI
+      exists was not established. Entered under D-100 and D-101.
+    coverage_start_year: 2024
+    coverage_end_year: null
+    discipline_scope: social_sciences
+    country_of_operator: Switzerland
+    initiation_class: mixed
+    classification_confidence: medium
+    classification_note: >-
+      The project selects influential articles and contacts their authors; an
+      article is withdrawn from consideration if the authors decline.
+      Suggestions by third parties and self-nominations by authors are
+      accepted by contacting the project and self-nominations are expressly
+      encouraged. Both routes are described on the page for authors; the share
+      of each is not published.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      Reports, author responses and decisions refer to works published
+      elsewhere; the project publishes no papers. The decision grades the
+      errors found (minor, moderate or major) and may recommend a correction;
+      it is not a decision to accept or reject the work and is recorded as an
+      assessment statement.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - review_report
+      - assessment_statement
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: true
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: true
+    review_has_doi: true
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Reports are posted on a preprint server; the five DOIs verified under
+          its prefix 10.31234 are of the type posted-content, and their relation
+          field is empty or links only versions of the same report, so the reports
+          cannot be told from other records of the server by metadata. No Sciety
+          group known.
+    eligibility_events:
+      - "public error review of an already-published work posted by the project"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://error.reviews/"
+      - "https://error.reviews/about/"
+      - "https://error.reviews/contact/"
+      - "https://error.reviews/faq_authors/"
+      - "https://error.reviews/faq_reviewers/"
+      - "https://error.reviews/reviews-completed/"
+      - "https://error.reviews/reviews-pending/"
+      - "https://error.reviews/reviews/wessel-2018/"
+      - "https://error.reviews/reviews/lades-2020/"
+      - "https://error.reviews/reviews/fernbach-et-al-2019/"
+      - "https://api.crossref.org/works/10.31234/osf.io/8gtz2"
+      - "https://api.crossref.org/works/10.31234/osf.io/nqkvg_v1"
+      - "https://api.crossref.org/works/10.31234/osf.io/e3c7p"
+      - "https://api.crossref.org/works/10.31234/osf.io/a7jhu"
+      - "https://api.crossref.org/works/10.31234/osf.io/hxnum_v2"
+    verified_on: "2026-11-26"
+
+  - row_id: faculty_opinions
+    row_label: "Faculty Opinions (H1 Connect) — expert recommendations of published articles"
+    organisation_id: faculty_opinions_ltd
+    organisation_name: "Faculty Opinions Ltd (H1)"
+    prc_role: curation_service
+    status: dormant
+    launch_year: 2002
+    model_since: 2022
+    model_note: >-
+      A service of expert recommendations of published research in the life
+      sciences and medicine, launched in 2002 as Faculty of 1000 Biology,
+      combined with its medical counterpart into F1000 Prime in 2009,
+      separated from the F1000 group and renamed Faculty Opinions in 2020,
+      acquired by H1 in 2022 and renamed H1 Connect in July 2023; it is not
+      F1000Research. Specialty leads appoint experts; the experts choose
+      articles and post a signed, dated recommendation with a rating on a
+      scale of three grades (Good, Very Good, Exceptional), a commentary and
+      classifications; each recommendation has a DOI. The operator states that
+      preprints may be recommended and that a dissenting opinion has its own
+      DOI; neither was confirmed on a page. The operator states that since May
+      2022 all article recommendations are free to access for anyone who
+      registers (announcement of 2022-05-10); three recommendations, of 2007,
+      2019 and 2024, were read in full without an account on 2026-11-24.
+      Before that the service was offered by subscription with a free trial;
+      how much of a recommendation was open then was not established, and the
+      model is dated from 2022 (D-101). Two libraries report that
+      institutional subscriptions were discontinued on 2024-01-31. The fields
+      of this row describe the article recommendations. The evaluations of
+      clinical trials launched in 2023 are a second channel of this row: one,
+      of 2023-12-01, signed and with a rating of its own scale, was read
+      without an account, and no DOI of its own was found. Landmark
+      Evaluations, offered to institutional subscribers, were not read and are
+      recorded as an excluded candidate (h1_landmark_evaluations, D-101). The
+      latest recommendation is of 2024-02-16: Crossref holds no record under
+      the prefix 10.3410 created or published after that day (queried
+      2026-11-26). The home page of the service showed a section of article
+      recommendations on 2024-03-02 and no longer on 2024-04-02, when it
+      invited healthcare professionals to humanitarian medical work; the
+      recommendations are served from an archive address first captured on
+      2024-08-08, and their pages are marked as archived. No closure is
+      announced, hence dormant; the end year is the year of the last result of
+      evaluation found (rule 4). Crossref also holds recommendations dated
+      from July 2001, deposited in 2012, before the launch year stated by the
+      operator. Entered under D-100 and D-101.
+    coverage_start_year: 2022
+    coverage_end_year: 2024
+    discipline_scope: life_sciences
+    country_of_operator: "United Kingdom"
+    initiation_class: community_initiated
+    classification_confidence: high
+    classification_note: >-
+      Experts appointed by the service choose articles by their perceived
+      significance, with the help of associates; the pages of the operator
+      describe no submission of articles by authors. The catalogue card of
+      2019 names authors as those who request the review; this was not
+      confirmed.
+    prc_configuration: review_or_curation_service
+    configuration_confidence: high
+    configuration_note: >-
+      Recommendations refer to works published elsewhere, and the service
+      takes no decision on acceptance. Only research judged positively is
+      recommended, so the output is recorded as an assessment statement and a
+      highlight, not as a recommendation in the sense of a decision that
+      follows review. The Faculty Reviews journal of the same operator is not
+      the evaluated object of this row. Access without payment is dated from
+      May 2022 by the statements of the operator.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - assessment_statement
+      - highlight
+    public_review_reports: true
+    approval_status_public: true
+    summary_assessment: true
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: crossref_is_review_of
+    public_author_response: unknown
+    review_has_doi: true
+    editorial_decision_observed: none
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          Not counted in this release (register_only). Recommendations are
+          registered in Crossref under the prefix 10.3410 as records of the type
+          dataset, not peer-review: 247,177 such records, and 244,797 records of
+          the prefix carry the relation is-review-of (queried 2026-11-26). In a
+          sample of 73 records the date of the recommendation is the field
+          published-print, and the issued date, by which Crossref assigns the
+          year, is earlier in 64. A selector for a later release would use the
+          type dataset, the relation and the published-print date from 2022-05-10.
+          No Sciety group known.
+    eligibility_events:
+      - "public recommendation of an already-published article posted by the service"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://archive.connect.h1.co/"
+      - "https://archive.connect.h1.co/about/"
+      - "https://archive.connect.h1.co/faq"
+      - "https://archive.connect.h1.co/legal/"
+      - "https://archive.connect.h1.co/article/1089578"
+      - "https://archive.connect.h1.co/article/727835471"
+      - "https://archive.connect.h1.co/article/742832542"
+      - "https://archive.connect.h1.co/clinical-trial/742835316"
+      - "https://h1.com/press/faculty-opinions-makes-insights-and-article-recommendations-free-to-access/"
+      - "https://web.archive.org/web/20210415201848/https://facultyopinions.com/prime/home/"
+      - "https://web.archive.org/web/20240302080021/https://connect.h1.co/"
+      - "https://web.archive.org/web/20240402045614/https://connect.h1.co/"
+      - "https://libguides.fredhutch.org/az/faculty-opinions-formerly-f1000-prime"
+      - "https://guides.hsl.virginia.edu/blogs/mln/blog/Resource-Update-Faculty-Opinions-is-Now-H1-Connect"
+      - "https://api.crossref.org/works/10.3410/f.742832542.793601891"
+      - "https://api.crossref.org/works?filter=prefix:10.3410,type:dataset&sort=created&order=desc&rows=20"
+      - "https://api.crossref.org/works?filter=prefix:10.3410,relation.type:is-review-of&rows=0"
+      - "https://reimaginereview.asapbio.org/listing/facultyopinions/"
+    verified_on: "2026-11-26"
+
+  - row_id: joss
+    row_label: "Journal of Open Source Software (JOSS)"
+    organisation_id: open_journals
+    organisation_name: "Open Journals (fiscal sponsor: NumFOCUS)"
+    prc_role: overlay_journal
+    status: active
+    launch_year: 2016
+    model_since: 2016
+    model_note: >-
+      Journal of research software, the first journal of the Open Journals
+      collective, founded in 2016. A major contributor to the software submits
+      the software together with a short paper; both are reviewed. The paper
+      (paper.md with its bibliography and figures) must lie in a Git
+      repository together with the software, and the repository must be
+      readable without registration; no separate preprint is required. Under
+      the ruling on this row the paper in the open repository is the open
+      version of the work that precedes the evaluation (D-100, rule 1). The
+      rule that the repository must have been public for more than six months
+      is a current rule about the repository, not about the paper, and is not
+      carried back to 2016. In three works checked on 2026-11-23 (of 2016,
+      2021 and 2026) the paper was public in the repository before the first
+      substantive review: by one day, by about ten weeks and by about ten
+      months. The earliest substantive review found is of 2016-05-05 and the
+      first two articles are dated 2016-05-11, which sets the years of this
+      row. The catalogue of the journal held 3,810 published articles on
+      2026-11-23, each with reviewers and a review thread of its own; two of
+      them were later retracted. The number of submissions that received a
+      review and were then withdrawn or rejected is not established. The
+      operator is a volunteer-led collective without a physical office, and no
+      country of registration is stated. Its fiscal sponsor, NumFOCUS, is an
+      organisation of the United States whose postal address the journal
+      gives; the sponsorship dates from 2017, after the launch, and a sponsor
+      is not the operator, so the country of the operator is recorded as
+      unknown.
+    coverage_start_year: 2016
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: unknown
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit through the form of the journal; the editor invites the
+      reviewers. The journal does not select works on its own initiative.
+    prc_configuration: hybrid_public_discussion
+    configuration_confidence: medium
+    configuration_note: >-
+      The journal hosts no manuscript before acceptance, takes a decision and
+      publishes the accepted paper under its own DOI, which makes it an
+      overlay journal and not a review service. Reviews take place in public
+      issues of the review repository of the journal and are not anonymous,
+      while in progress and afterwards: checklists, comments, issues opened in
+      the repository of the software, replies of the authors and the editorial
+      decision. The editor accepts or rejects; reviews precede the decision
+      and stay public after a withdrawal (one case of 2016) and after a
+      rejection (one case of 2026), where the paper also remained readable in
+      the repository of the authors. The journal promises that the full review
+      record stays public; no such promise was found for the paper of a
+      submission that is not accepted. Medium: the open version is a file in a
+      code repository, not a preprint with an identifier and a date of
+      posting, and the evaluated object is the software as well as the paper.
+      Reviews have no DOI; the Crossref record of an article points to the
+      review thread by the relation has-review with a URI, and no record of
+      the type peer-review exists under the prefix 10.21105.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: unknown
+    review_to_object_relation: none
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: binary
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: joss_catalogue
+    register_status: quantified
+    data_status: machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      joss_catalogue:
+        catalogue_url: "https://joss.theoj.org/papers/published.json"
+        doi_regex: '^10\.21105/joss\.\d{5}$'
+        notes: >-
+          The catalogue of published papers of the journal lists every paper
+          with its DOI, its state and its date of publication; pages are read
+          from the first to two empty pages (3,810 records on 2026-11-23). The
+          number of journal-article records in Crossref under ISSN 2475-9066 is
+          read once as a lower bound of the number of records and enters no
+          count. The date of the first public review is on GitHub only and is
+          not read. No Sciety group known.
+    eligibility_events:
+      - "published article that underwent the journal's public review workflow"
+    counting_event: final_article
+    counting_event_date_field: published_at
+    evidence_url:
+      - "https://joss.theoj.org/about"
+      - "https://www.theoj.org/"
+      - "https://numfocus.org/project/open-journals"
+      - "https://joss.readthedocs.io/en/latest/submitting.html"
+      - "https://joss.readthedocs.io/en/latest/reviewer_guidelines.html"
+      - "https://joss.readthedocs.io/en/latest/editing.html"
+      - "https://joss.theoj.org/papers/published"
+      - "https://joss.theoj.org/papers/published.json?page=191"
+      - "https://joss.theoj.org/papers/10.21105/joss.00011"
+      - "https://github.com/openjournals/joss-reviews/issues/11"
+      - "https://github.com/diana-hep/carl/pull/52/files"
+      - "https://joss.theoj.org/papers/10.21105/joss.02975"
+      - "https://github.com/openjournals/joss-reviews/issues/2975"
+      - "https://github.com/ghislainv/forestatrisk/pull/21/files"
+      - "https://joss.theoj.org/papers/10.21105/joss.11111"
+      - "https://github.com/openjournals/joss-reviews/issues/11111"
+      - "https://github.com/Building-acoustics-TU-Eindhoven/acousticDE/pull/124"
+      - "https://github.com/openjournals/joss-reviews/issues/10"
+      - "https://github.com/openjournals/joss-reviews/issues/10405"
+      - "https://api.crossref.org/works/10.21105/joss.11111"
+      - "https://api.crossref.org/works?filter=prefix:10.21105,type:peer-review&rows=3"
+      - "https://api.crossref.org/journals/2475-9066/works?filter=type:journal-article&facet=published:*&rows=0"
+    verified_on: "2026-11-23"
+
+  - row_id: wikijournal
+    row_label: "WikiJournal (Medicine, Science, Humanities)"
+    organisation_id: wikijournal_user_group
+    organisation_name: "WikiJournal User Group"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2014
+    model_since: 2014
+    model_note: >-
+      Journals published on Wikiversity by a user group of the Wikimedia
+      movement: WikiJournal of Medicine (created on 2014-03-25 as Wikiversity
+      Journal of Medicine; the publisher was renamed WikiJournal on
+      2016-09-07), WikiJournal of Science (first regular issue 2018) and
+      WikiJournal of Humanities (first issue 2018). The group was recognised
+      in 2016, registered in Sweden in 2017 and in Connecticut, United States,
+      on 2020-06-22; the country is that of the current registration. A fourth
+      journal, of psychology, psychiatry and behavioural sciences, is listed
+      since 2023 with its first issue marked as upcoming and is not part of
+      this row. An author can submit in three ways: as a public preprint on
+      the preprint pages of the group, as a public Wikipedia article, or by
+      e-mail in confidence; the share of confidential submissions is not
+      established, hence provisional. A check of 2026-11-27 covered the 135
+      works that carry a dated public review; 134 could be measured. For 116
+      of them the page of the manuscript on Wikiversity was older than the
+      first review by a day or more and held, at the date of the review, at
+      least 5,000 bytes or at least half of its present text. Of the other 18,
+      the page of 4 was created after the date of the review, the page of 6 on
+      the same day, the page of 7 was older but held a stub, and 1 was a short
+      page of images. The check shows that a page existed and how large it
+      was, not what it said, and it covers only works whose review is public.
+      In four works checked on 2026-11-23 (accepted in 2014, 2019, 2020 and
+      2026) the manuscript was public on Wikiversity before the first public
+      review, by 15 days to six months; for a pilot of 2012 no public text
+      before the review was found. In the 29 issues of the three journals 113
+      works were listed on 2026-11-23; a dated review was found for 108 of
+      them, the others being two editorials and three volumes of conference
+      proceedings. The papers inside these volumes carry the mark of the site
+      for peer-reviewed pages, but no public report was found for a volume,
+      and they are not counted here; the humanities journal has listed
+      proceedings only since 2025. Counting preprints as well, 135 works carry
+      a dated review, the earliest of 2013 and the latest of 2026-11-21. Until
+      2017-01-04 the medical journal did not require two independent
+      reviewers. Entered under D-100 and D-101.
+    coverage_start_year: 2014
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: "United States"
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors submit to a journal of their choice; members of the editorial
+      board invite external reviewers. Editors may also invite a submission.
+      Comments of other users of the wiki supplement the invited reviews and
+      are not counted as reviews.
+    prc_configuration: hybrid_public_discussion
+    configuration_confidence: low
+    configuration_note: >-
+      Row-specific ruling of 2026-11-26, provisional. Reviews are posted on
+      the discussion page of the manuscript under an open licence, with the
+      date and the reviewed version; authors reply on the same page; reviewers
+      recommend acceptance, revision or rejection and the editorial board
+      decides. Reviewers are named unless they ask to remain anonymous.
+      Reviews are public before the decision and stay public after a
+      rejection: of two declined submissions read, one kept its full text and
+      two reviews, the other its review and the decision but not its text, and
+      authors may delete a declined draft. Low: a confidential route exists,
+      on which the work is not public before its review, and its share is not
+      documented: among the works with a public review, 18 of 134 had no
+      substantial public page a day or more before the review (check of
+      2026-11-27), and a submission declined in confidence leaves no public
+      trace. Reviews have no DOI and no Crossref record of the type
+      peer-review exists under the prefix 10.15347; accepted articles receive
+      a DOI.
+    provisional: true
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: optional
+    version_linked_review: true
+    review_to_object_relation: none
+    public_author_response: true
+    review_has_doi: false
+    editorial_decision_observed: binary
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: wikiversity
+    register_status: quantified
+    data_status: machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      wikiversity:
+        api_url: "https://en.wikiversity.org/w/api.php"
+        review_template: "Template:Review"
+        journals:
+          - "WikiJournal of Medicine"
+          - "WikiJournal of Science"
+          - "WikiJournal of Humanities"
+        excluded_page_prefixes:
+          - "WikiJournal Preprints"
+          - "WikiJournal User Group"
+        doi_prefix: "10.15347"
+        doi_regex: '^10\.15347/wj[a-z]/\d{4}\.\d{3}(?:\.\d+)?$'
+        notes: >-
+          The works of the row are the pages of the three journals whose
+          discussion page uses the review template (138 such pages on
+          2026-11-29, 108 of them under the three journals). Pages of
+          preprints and of the user group are excluded; a page under any
+          other prefix stops the stage. The DOI of a work is read from the
+          Wikidata item named by its page, and its date from the Crossref
+          journal-article record of that DOI; of several DOIs the record
+          with the more precise date is taken, then the earlier one. The
+          record states only the year for 79 of the 108 works. A work
+          without an item, without a DOI of the journals or without a dated
+          record is listed with its state and is not counted. Crossref holds
+          120 journal-article records under the prefix 10.15347
+          (2026-11-29), among them second DOIs of listed works,
+          translations and editorials (probe of 2026-11-28), and no
+          peer-review records; a record that no listed work names enters no
+          count. The date of the review is not read. No Sciety group known.
+    eligibility_events:
+      - "published article of one of the three journals that carries a public review on its discussion page"
+    counting_event: final_article
+    counting_event_date_field: issued
+    evidence_url:
+      - "https://meta.wikimedia.org/wiki/WikiJournal_User_Group"
+      - "https://en.wikiversity.org/wiki/WikiJournal_User_Group"
+      - "https://en.wikiversity.org/wiki/WikiJournal_User_Group/Peer_reviewers"
+      - "https://en.wikiversity.org/wiki/WikiJournal_User_Group/Editorial_guidelines"
+      - "https://en.wikiversity.org/wiki/WikiJournal_User_Group/Publishing"
+      - "https://en.wikiversity.org/wiki/WikiJournal_Preprints"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/About#History"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Submission"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Science/Submission"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Humanities/Submission"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_PPB/Volume_1_Issue_1"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Allogeneic_component_to_overcome_rejection_in_interspecific_pregnancy"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Humanities/Hilda_Rix_Nicholas"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Viewer_interaction_with_YouTube_videos_about_hysterectomy_recovery"
+      - "https://en.wikiversity.org/wiki/WikiJournal_of_Science/Pentagram_map"
+      - "https://en.wikiversity.org/wiki/Talk:WikiJournal_Preprints/Kinematics_of_the_cuboctahedron"
+      - "https://en.wikiversity.org/wiki/Talk:WikiJournal_Preprints/Surface_tension"
+      - "https://en.wikiversity.org/wiki/Talk:WikiJournal_Preprints/Induced_stem_cells"
+      - "https://en.wikiversity.org/wiki/Category:Article_preprints_declined_for_publication_by_a_WikiJournal"
+      - "https://en.wikiversity.org/wiki/Talk:WikiJournal_of_Science/Bioclogging"
+      - "https://api.crossref.org/works?filter=prefix:10.15347,type:peer-review&rows=3"
+      - "https://en.wikiversity.org/w/api.php?action=query&format=json&formatversion=2&list=embeddedin&eititle=Template%3AReview&einamespace=1&eilimit=500&eifilterredir=nonredirects"
+      - "https://api.crossref.org/works?filter=prefix:10.15347,type:journal-article&rows=0"
+    verified_on: "2026-11-23"
+
+  - row_id: ucl_open_environment
+    row_label: "UCL Open Environment"
+    organisation_id: ucl_press
+    organisation_name: "UCL Press"
+    prc_role: integrated_platform
+    status: active
+    launch_year: 2019
+    model_since: 2019
+    model_note: >-
+      A submission is posted as a preprint with a DOI after an assessment
+      by an editor ("approved for peer review by the editorial board"); this
+      is editorial screening before posting (D-088, D-095). Signed reviews
+      are public on the page of the preprint before the editorial decision,
+      and a preprint declined after review stays public. The journal moved
+      from ScienceOpen to its present platform on 2024-02-05. Until then
+      reviews were registered with Crossref as records of ScienceOpen that
+      name the preprint as their target; 80 of the 144 works counted on
+      2026-11-22 have such a review and none posted in 2024 or later. On
+      the present platform a review carries no DOI of its own and no reply
+      of authors was found for preprints of 2024 and later.
+      `review_has_doi`, `review_to_object_relation` and
+      `public_author_response` rest on the works of 2019 to 2023.
+    coverage_start_year: 2019
+    coverage_end_year: null
+    discipline_scope: multidisciplinary
+    country_of_operator: "United Kingdom"
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: null
+    prc_configuration: hybrid_public_discussion
+    configuration_confidence: high
+    configuration_note: null
+    provisional: false
+    publish_arrangement: platform_own
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types: [reviewed_preprint, version_of_record, review_report]
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: always
+    version_linked_review: true
+    review_to_object_relation: crossref_is_review_of
+    public_author_response: true
+    review_has_doi: true
+    editorial_decision_observed: binary
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: crossref
+    register_status: quantified
+    data_status: machine_readable
+    doi_prefix: "10.14324"
+    doi_pattern: "^10\\.14324/(?:111\\.444/\\d{6}|ucloepreprints\\.\\d+)\\.v\\d+$"
+    doi_version_pattern: "^(10\\.14324/(?:111\\.444/\\d{6}|ucloepreprints\\.\\d+))\\.v\\d+$"
+    sciety_group_slug: null
+    extraction_selector:
+      crossref:
+        prefix: "10.14324"
+        record_types: [posted-content]
+        doi_regex: "^10\\.14324/(?:111\\.444/\\d{6}|ucloepreprints\\.\\d+)\\.v\\d+$"
+        sample_work_doi: "10.14324/ucloepreprints.300.v1"
+        notes: >-
+          Preprints of the journal under two DOI forms (D-095). Articles
+          and reviews under the same prefix do not match doi_regex. No review
+          is required for counting.
+    eligibility_events:
+      - first public posting of the preprint
+    counting_event: first_public_posting
+    counting_event_date_field: "posted -> issued"
+    evidence_url:
+      - "https://journals.uclpress.co.uk/ucloe/site/how-it-works/"
+      - "https://journals.uclpress.co.uk/ucloe/site/journal-policies/"
+      - "https://journals.uclpress.co.uk/ucloe/site/about/"
+    verified_on: "2026-11-29"
+
+  - row_id: qualitative_criminology
+    row_label: "Qualitative Criminology — open review of submissions posted on CrimRxiv (2021–2022)"
+    organisation_id: qualitative_criminology
+    organisation_name: "Journal of Qualitative Criminal Justice & Criminology"
+    prc_role: overlay_journal
+    status: closed
+    launch_year: 2013
+    model_since: 2021
+    model_note: >-
+      Journal published since 2013 (ISSN 2766-6972), named on the SWOSU
+      Digital Commons site as the official journal of the Southwestern
+      Association of Criminal Justice; its articles are registered with
+      Crossref by Knowledge Futures. The row covers one arrangement of the
+      journal, now closed. An editorial of 2021-05-26 announced that papers
+      would from then on be submitted through CrimRxiv, the open archive for
+      criminology. Archived copies of the pages of the journal show the
+      arrangement: submission started on the collection of the journal on
+      CrimRxiv, where a preprint was shared and submitted for review
+      (2021-09-24, 2021-10-24); reviews were published on CrimRxiv with
+      DOIs (2021-10-15, 2022-05-28). On 2022-05-28 the journal announced that
+      it was not receiving submissions because of a change of editor, and on
+      2022-08-11 its page asked for submission by e-mail to the editor. The
+      pages of the journal read on 2026-11-30 describe submission by e-mail
+      and reviews published on the site of the journal; they do not say that
+      a paper is public before review, and that later arrangement is not part
+      of this row. Of 26 works with reviews dated after 2021-05-26 in the
+      review collection of CrimRxiv, 18 have a preprint dated before the
+      first review, and for 13 of these an article of the journal was found;
+      for 8 works no preprint date was established, and no work has a review
+      dated before its preprint. The list of reviews is incomplete: the page
+      shows 100 entries and one review was found outside it. The latest
+      reviews in the collection of the journal are dated 2022-05-24. The end
+      year is the year of the last result of evaluation found (D-100, rule
+      4). The collection page of the journal on CrimRxiv no longer exists,
+      the pages of the reviews do not name the journal, and the article pages
+      read carry no links to the reviews, so the tie between a review and the
+      journal rests on the archived copies. Reviews of articles published
+      before the editorial (April and May 2021) were written on manuscripts
+      for which no preprint was found and are outside this row.
+    coverage_start_year: 2021
+    coverage_end_year: 2022
+    discipline_scope: social_sciences
+    country_of_operator: "United States"
+    initiation_class: author_initiated
+    classification_confidence: high
+    classification_note: >-
+      Authors shared a preprint on CrimRxiv and submitted it to the
+      journal for review, proposing ten possible referees; the editorial team
+      obtained up to three referees. The editorial also speaks of open
+      participation in review by the wider community; whether any review
+      came from a person not invited by the journal was not established.
+    prc_configuration: core_publish_first
+    configuration_confidence: medium
+    configuration_note: >-
+      The preprint was public on an archive run by another organisation
+      before review, reviews were published there while the paper was under
+      consideration, and the journal took a decision on publication (a paper
+      with two votes against publication was not accepted) and published the
+      accepted article on its own site. Recorded like the other overlay
+      journals with a decision. Medium: the arrangement is read from archived
+      copies, and a public statement of the decision or a reply of the
+      authors was not found.
+    provisional: false
+    publish_arrangement: external_preprint_server
+    review_arrangement: platform_own
+    curation_arrangement: platform_own
+    output_types:
+      - version_of_record
+      - review_report
+    public_review_reports: true
+    approval_status_public: false
+    summary_assessment: false
+    reviewer_identity_disclosed: optional
+    version_linked_review: unknown
+    review_to_object_relation: unknown
+    public_author_response: unknown
+    review_has_doi: true
+    editorial_decision_observed: binary
+    review_disclosure_timing: during_review
+    evaluation_mode: human
+    data_source: none
+    register_status: register_only
+    data_status: not_machine_readable
+    doi_prefix: null
+    doi_pattern: null
+    doi_version_pattern: null
+    sciety_group_slug: null
+    extraction_selector:
+      none:
+        reason: >-
+          The reviews carry DOIs of CrimRxiv under the prefix of Knowledge
+          Futures, shared with other communities, and nothing in a record
+          names the journal. Most are registered with Crossref as journal
+          articles; only the reviews of 2022 that were found there have the
+          type peer-review. A review belongs to this row only by the archived
+          collection page of the journal, which is not a source of the
+          pipeline. No Sciety group.
+    eligibility_events:
+      - "public review, posted on CrimRxiv, of a preprint submitted to the journal through its CrimRxiv collection"
+    counting_event: earliest_qualifying_evaluation
+    counting_event_date_field: "not applicable (register_only)"
+    evidence_url:
+      - "https://qualitativecriminology.pubpub.org/pub/open-review-at-qc"
+      - "https://web.archive.org/web/20210924010719/https://www.qualitativecriminology.com/how-to-submit"
+      - "https://web.archive.org/web/20211015211039/https://www.qualitativecriminology.com/how-we-review"
+      - "https://web.archive.org/web/20211024033641/https://www.crimrxiv.com/qc"
+      - "https://web.archive.org/web/20220528052250/https://www.qualitativecriminology.com/how-to-submit"
+      - "https://web.archive.org/web/20220811215336/https://www.qualitativecriminology.com/how-to-submit"
+      - "https://web.archive.org/web/20220930225345/https://www.crimrxiv.com/qc"
+      - "https://www.crimrxiv.com/reviews-plus-comments"
+      - "https://www.crimrxiv.com/pub/8jfu5zbb"
+      - "https://qualitativecriminology.pubpub.org/how-we-review"
+      - "https://dc.swosu.edu/qc/"
+    verified_on: "2026-11-30"

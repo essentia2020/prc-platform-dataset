@@ -11,14 +11,17 @@ Stage order (fixed; later stages consume the outputs of earlier ones):
     1. extract_crossref_works        -> data/raw/crossref/works/…, data/interim/crossref_works__<row_id>.csv
     2. extract_crossref_peer_reviews -> data/raw/crossref/peer_reviews/…, data/interim/crossref_peer_reviews__<row_id>.csv
     3. extract_sciety_evaluations    -> data/raw/sciety/…, data/interim/sciety_evaluations__<group>.csv
-    4. normalise                     -> data/interim/*__normalised.csv (only when src/normalise exists)
-    5. analyse                       -> data/processed/*.csv, reports/tables/*.csv|md
-    6. report                        -> reports/figures/*.png|svg, reports/CHECKSUMS.txt
+    4. extract_joss_catalogue        -> data/raw/joss_catalogue/…, data/interim/joss_catalogue_works__<row_id>.csv
+    5. extract_wikiversity_reviewed  -> data/raw/wikiversity/…, data/interim/wikiversity_works__<row_id>.csv
+    6. normalise                     -> data/processed/records_<row_id>.csv, normalisation_summary.json
+    7. analyse                       -> data/processed/works_included.csv, reports/tables/*.csv|md
+    8. openalex_diagnostics          -> rows in data/processed/data_quality_log.csv, data/raw/openalex/…
+    9. report                        -> reports/figures/*.png|svg, reports/CHECKSUMS.txt
 
 Each stage is a module exposing ``run(run_config, sources_config, platforms,
 logger)``.  Every stage is mandatory: a missing module makes the stage fail
-loudly with ``NotImplementedError``; nothing is skipped silently.  Stage 5
-reads the record-level files written by Stage 4, so ``normalise`` must run
+loudly with ``NotImplementedError``; nothing is skipped silently.  Stage 7
+reads the record-level files written by Stage 6, so ``normalise`` must run
 (or have run for the same ``run_id``) before ``analyse``.
 """
 
@@ -38,6 +41,10 @@ STAGES: Sequence[tuple[str, str, bool]] = (
     ("extract_crossref_works", "src.extract.crossref_works", False),
     ("extract_crossref_peer_reviews", "src.extract.crossref_peer_reviews", False),
     ("extract_sciety_evaluations", "src.extract.sciety_evaluations", False),
+    # Requests nothing while no register row is counted from the catalogue.
+    ("extract_joss_catalogue", "src.extract.joss_catalogue", False),
+    # Requests nothing while no register row is counted from Wikiversity.
+    ("extract_wikiversity_reviewed", "src.extract.wikiversity_reviewed", False),
     ("normalise", "src.normalise.clean_and_normalise", False),
     ("analyse", "src.analyse.build_aggregates", False),
     # D-066: diagnostic rows in data_quality_log.csv only; needs PRC_OPENALEX_API_KEY.

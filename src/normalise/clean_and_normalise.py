@@ -7,7 +7,9 @@ Input: the per-row interim files written by the extraction stages
 Output: one record-level file per register row with at least one complete
 primary scope, following docs/data_dictionary.md §5.1.  Each line is one of
 
-* ``work_record``          — a Crossref work (posted-content / journal-article);
+* ``work_record``          — a Crossref work (posted-content / journal-article) or a
+                             record of a catalogue of published papers
+                             (``joss_catalogue_works__<row_id>.csv``);
 * ``evaluation_record``    — one evaluation (Crossref peer-review DOI or Sciety
                              DocMap evaluation output);
 * ``evaluation_relation``  — one (evaluation, reviewed work) pair.  Every
@@ -39,6 +41,9 @@ Rules implemented here (and nowhere else):
   ``evaluation_record_types``) arrive through the peer-review interim and are
   evaluation records here; their ``source_record_type`` is the Crossref type.
 
+The stage stops before writing anything when a row with complete extraction
+has no interim file for one of its primary sources (wrong interim root).
+
 Rows whose primary scopes are not complete get no records file (an existing
 file from an earlier run is removed) and are listed in the stage summary so
 that the analysis stage can blank their cells (§9.4, §9.7).
@@ -60,7 +65,10 @@ from ..common.identifiers import IdentifierError, bare_doi, canonical_doi, canon
 from ..common.interim import read_csv, resolve_interim_root, write_csv
 from ..common.manifest import DEFAULT_MANIFEST_ROOT
 from ..common.run_state import RowState, load_row_states
-from ..extract.selectors import sciety_scopes
+from ..extract.selectors import JOSS_SOURCE, WIKIVERSITY_SOURCE, sciety_scopes
+
+WIKIVERSITY_MATCHED = "matched"   # state of a listed work with a dated Crossref record (wikiversity_reviewed)
+CROSSREF_REVIEW_TYPE = "peer-review"
 
 DEFAULT_PROCESSED_ROOT = Path("data/processed")
 
@@ -76,9 +84,14 @@ RECORD_COLUMNS = [
     "identifier_flag", "retrieved_at_utc", "walk_id", "page",
 ]
 WORK_TYPES = ("posted-content", "journal-article")
-WITHDRAWN_RE = re.compile(r"^\s*WITHDRAWN\s*$", re.IGNORECASE)
+WITHDRAWN_RE = re.compile(r"^\s*(?:WITHDRAWN\s*$|\[Withdrawn\])", re.IGNORECASE)
+# D-076: a separate correction, corrigendum, erratum, retraction or
+# expression-of-concern notice deposited as journal-article.
+NOTICE_RE = re.compile(r"^\s*(?:Correction|Corrigendum|Erratum|Retraction(?:\s+notice)?|Expression\s+of\s+concern)"
+                       r"(?::|\s+(?:to|for)\b)", re.IGNORECASE)
+NOTICE_RECORD_TYPE = "journal-article"
 RECORD_FLAGS = ("", "withdrawn", "placeholder_target", "malformed_target", "self_reference_target",
-                "later_version", "missing_target")
+                "later_version", "missing_target", "correction_notice")
 
 
 class NormalisationError(RuntimeError):
@@ -138,11 +151,20 @@ def _blank_record(row_id: str, entity: str, source: str) -> dict[str, str]:
 
 
 # -------------------------------------------------------------- Crossref works
+def _has_journal_output(row: Mapping[str, Any]) -> bool:
+    """D-076 applies to rows whose ``output_types`` include ``version_of_record``."""
+    value = row.get("output_types") or []
+    if isinstance(value, str):
+        value = re.split(r"[;,]", value)
+    return "version_of_record" in {str(v).strip() for v in value}
+
+
 def work_records(row: Mapping[str, Any], interim_rows: list[Mapping[str, str]],
                  pairs: PairIndexes | None = None) -> list[dict[str, str]]:
     row_id = str(row["row_id"])
     pattern = row.get("doi_version_pattern") or None
     chain = _date_field_chain(row.get("counting_event_date_field"), ("posted", "issued"))
+    journal_output = _has_journal_output(row)
     out: list[dict[str, str]] = []
     for r in interim_rows:
         if r.get("type") not in WORK_TYPES:
@@ -171,6 +193,9 @@ def work_records(row: Mapping[str, Any], interim_rows: list[Mapping[str, str]],
         )
         if WITHDRAWN_RE.match(r.get("title", "") or ""):
             rec["record_flag"] = "withdrawn"
+        elif (journal_output and r.get("type") == NOTICE_RECORD_TYPE
+              and NOTICE_RE.match(r.get("title", "") or "")):
+            rec["record_flag"] = "correction_notice"
         out.append(rec)
     # later_version flag: informational — a work with several version records
     # keeps every record; the earliest-dated one carries the counting event.
@@ -331,12 +356,144 @@ def sciety_records(row: Mapping[str, Any], interim_rows: list[Mapping[str, str]]
 
 
 # ------------------------------------------------------------------- driver
+def joss_records(row: Mapping[str, Any], interim_rows: list[Mapping[str, str]],
+                 pairs: PairIndexes | None = None) -> list[dict[str, str]]:
+    """Work records of a row counted from a catalogue of published papers.
+
+    One line per catalogue record: the event is the publication, dated by
+    ``published_at`` (UTC calendar day).  The catalogue lists a paper once,
+    so there are no version records.  The ``state`` of a record (for example
+    a paper retracted after publication) stays in the interim file and in
+    the ``catalogue_check`` of the run manifest: a retracted paper was
+    published and remains a work record without a flag.
+
+    D-076 applies as it does to a Crossref row with a journal output: a
+    record whose title is that of a separate notice is flagged
+    ``correction_notice``.  A catalogue record has no Crossref type, so the
+    title alone decides.
+    """
+    row_id = str(row["row_id"])
+    journal_output = _has_journal_output(row)
+    out: list[dict[str, str]] = []
+    for r in interim_rows:
+        doi = normalise_doi(r["doi"])
+        asserted = normalise_doi(r.get("doi_original") or r["doi"])
+        canonical, basis = canonical_work_doi(row, doi, pairs)
+        rec = _blank_record(row_id, "work_record", JOSS_SOURCE)
+        rec.update(_parse(r.get("published_at", "")))
+        rec.update(
+            source_record_id=asserted, source_record_type="catalogue_record",
+            work_id=_doi_id(asserted), canonical_work_id=_doi_id(canonical), work_doi=canonical,
+            correspondence_basis=basis, identifier_flag=r.get("doi_flag", ""), event_kind="final_article",
+            title=r.get("title", "") or "",
+            retrieved_at_utc=r.get("retrieved_at_utc", ""), walk_id=r.get("walk_id", ""), page=r.get("page", ""),
+        )
+        if journal_output and NOTICE_RE.match(r.get("title", "") or ""):
+            rec["record_flag"] = "correction_notice"
+        out.append(rec)
+    return out
+
+
+def wikiversity_records(row: Mapping[str, Any], interim_rows: list[Mapping[str, str]],
+                        pairs: PairIndexes | None = None) -> list[dict[str, str]]:
+    """Work records of a row counted from Wikiversity.
+
+    One line per listed work whose state is ``matched``: the event is the
+    publication, dated by ``issued`` of the Crossref record of the DOI the
+    Wikidata item of the page names, at the precision of that record (a year
+    for most works).  A listed work in any other state has no dated record;
+    it stays in the interim file and in the ``wikiversity_check`` of the run
+    manifest, and no line is written for it.
+
+    D-076 applies as it does to a Crossref row with a journal output: a
+    record whose title is that of a separate notice is flagged
+    ``correction_notice``.
+    """
+    row_id = str(row["row_id"])
+    journal_output = _has_journal_output(row)
+    out: list[dict[str, str]] = []
+    for r in interim_rows:
+        if r.get("state") != WIKIVERSITY_MATCHED:
+            continue
+        doi = normalise_doi(r["doi"])
+        asserted = normalise_doi(r.get("doi_original") or r["doi"])
+        canonical, basis = canonical_work_doi(row, doi, pairs)
+        rec = _blank_record(row_id, "work_record", WIKIVERSITY_SOURCE)
+        rec.update(_parse(r.get("issued", "")))
+        rec.update(
+            source_record_id=asserted, source_record_type="listed_work",
+            work_id=_doi_id(asserted), canonical_work_id=_doi_id(canonical), work_doi=canonical,
+            correspondence_basis=basis, identifier_flag=r.get("doi_flag", ""), event_kind="final_article",
+            issued=r.get("issued", "") or "", title=r.get("title", "") or "",
+            retrieved_at_utc=r.get("retrieved_at_utc", ""), walk_id=r.get("walk_id", ""), page=r.get("page", ""),
+        )
+        if journal_output and NOTICE_RE.match(r.get("title", "") or ""):
+            rec["record_flag"] = "correction_notice"
+        out.append(rec)
+    return out
+
+
 def _sciety_files(row: Mapping[str, Any], interim_root: Path) -> list[Path]:
     return [interim_root / f"sciety_evaluations__{s.group_slug}.csv" for s in sciety_scopes([row])]
 
 
 def _read_if_exists(path: Path) -> list[Mapping[str, str]]:
     return list(read_csv(path)) if path.exists() else []
+
+
+def _primary_interim_files(row: Mapping[str, Any], state: RowState, interim_root: Path) -> list[list[Path]]:
+    """Interim files read by ``build_row_records``, one group per primary source of the row."""
+    row_id = str(row["row_id"])
+    selector = row.get("extraction_selector") or {}
+    selector = selector if isinstance(selector, Mapping) else {}
+    groups: list[list[Path]] = []
+    crossref = selector.get("crossref") or {}
+    if crossref.get("role", "primary") != "cross_check" \
+            and any(k.startswith("crossref/") for k in state.primary_scopes):
+        works = interim_root / f"crossref_works__{row_id}.csv"
+        reviews = interim_root / f"crossref_peer_reviews__{row_id}.csv"
+        record_types = [str(t) for t in crossref.get("record_types") or []]
+        if not record_types:
+            groups.append([works, reviews])     # the selector does not say which stage writes a file
+        else:
+            # each Crossref stage writes a file for every row it serves, with or without records
+            if any(t != CROSSREF_REVIEW_TYPE for t in record_types):
+                groups.append([works])
+            if CROSSREF_REVIEW_TYPE in record_types or crossref.get("evaluation_record_types"):
+                groups.append([reviews])
+    if (selector.get("sciety") or {}).get("role", "primary") != "cross_check" \
+            and any(k.startswith("sciety/") for k in state.primary_scopes):
+        groups.append(_sciety_files(row, interim_root))
+    if any(k.startswith(f"{JOSS_SOURCE}/") for k in state.primary_scopes):
+        groups.append([interim_root / f"joss_catalogue_works__{row_id}.csv"])
+    if any(k.startswith(f"{WIKIVERSITY_SOURCE}/") for k in state.primary_scopes):
+        groups.append([interim_root / f"wikiversity_works__{row_id}.csv"])
+    return groups
+
+
+def missing_interim_sources(platforms: list[Mapping[str, Any]], states: Mapping[str, RowState],
+                            interim_root: Path) -> dict[str, list[str]]:
+    """Rows with complete extraction for which an interim file of a primary source is absent.
+
+    The manifest says such a row was collected, yet a file that the collection
+    writes for it is not under ``interim_root``. Reading on would write a
+    records file without the works or without the reviews of the row, so the
+    stage stops instead. For Crossref the works file and the peer-review file
+    are required separately, each when ``record_types`` of the selector calls
+    for it; the Sciety groups of a row are reported only when the file of
+    every group is absent.
+    """
+    missing: dict[str, list[str]] = {}
+    for row in platforms:
+        row_id = str(row["row_id"])
+        state = states.get(row_id)
+        if state is None or not state.primary_scopes or state.extraction_status != "complete":
+            continue
+        names = [p.name for group in _primary_interim_files(row, state, interim_root)
+                 if group and not any(p.exists() for p in group) for p in group]
+        if names:
+            missing[row_id] = names
+    return missing
 
 
 def _cross_source_dois(row: Mapping[str, Any], state: RowState, interim_root: Path) -> tuple[set[str], set[str]]:
@@ -382,6 +539,12 @@ def build_row_records(row: Mapping[str, Any], state: RowState, interim_root: Pat
     if sciety_role != "cross_check" and any(k.startswith("sciety/") for k in state.primary_scopes):
         for path in _sciety_files(row, interim_root):
             records.extend(sciety_records(row, _read_if_exists(path), crossref_dois))
+    if any(k.startswith(f"{JOSS_SOURCE}/") for k in state.primary_scopes):
+        catalogue = _read_if_exists(interim_root / f"joss_catalogue_works__{row_id}.csv")
+        records.extend(joss_records(row, catalogue, pairs))
+    if any(k.startswith(f"{WIKIVERSITY_SOURCE}/") for k in state.primary_scopes):
+        listed = _read_if_exists(interim_root / f"wikiversity_works__{row_id}.csv")
+        records.extend(wikiversity_records(row, listed, pairs))
     for rec in records:
         if rec["record_flag"] not in RECORD_FLAGS:
             raise NormalisationError(f"{row_id}: unknown record_flag {rec['record_flag']!r}")
@@ -418,6 +581,13 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
     processed_root = Path(processed_root or DEFAULT_PROCESSED_ROOT)
     processed_root.mkdir(parents=True, exist_ok=True)
     _, states = load_row_states(manifest_root, run_config.run_id, platforms)
+    missing = missing_interim_sources(platforms, states, Path(interim_root))
+    if missing:
+        logger.event("normalise_interim_missing", interim_root=str(interim_root), rows=missing)
+        shown = "; ".join(f"{row_id}: {', '.join(names)}" for row_id, names in sorted(missing.items())[:5])
+        raise NormalisationError(
+            f"{len(missing)} row(s) with complete extraction lack an interim file under {interim_root} "
+            f"({shown}). Nothing was written. Check PRC_INTERIM_ROOT.")
     pairs = build_pair_indexes(platforms, states, interim_root)
     summary: dict[str, Any] = {"run_id": run_config.run_id, "rows": {}, "preprint_pairs": pairs.summary()}
     for index in pairs.indexes:

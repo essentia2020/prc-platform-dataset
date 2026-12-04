@@ -1,22 +1,27 @@
-# Limitations — PRC Platform Dataset 1.5.0
+# Limitations — PRC Platform Dataset 1.6.0
 
 ## Source coverage
 
-Notices deposited as `journal-article` are counted as works in 1.5.0:
-the measurement at `9269f60` identifies 30 such works across F1000Research
-(2/12,315; 0.016240%), Wellcome Open Research (1/4,067; 0.024588%),
-SciPost (23/4,096; 0.561523%) and JMIRx Med (4/151; 2.649007%), recorded
-in DQ-021 through DQ-024. The case-insensitive title-prefix screen
-`^(Correction|Corrigendum|Erratum|Retraction)\b` was joined to included,
-in-range canonical works, deduplicated by row and canonical id, and
-inspected title by title: 51 candidates comprise 30 notices and 21 ordinary
-research works. A delimiter-qualified pattern with a journal-article-only
-guard avoids the observed Copernicus false positive but remains a heuristic;
-Crossref `update-to` / `relation` coverage has not yet been measured on the
-stored walks. D-076 approves identification in principle but defers
-implementation to the next minor release, pending a metadata-first
-assessment with the title pattern as fallback; these counts are unchanged
-at the release freeze.
+Notices deposited as `journal-article` (corrections, corrigenda, errata,
+retraction notices, expressions of concern) are identified by title and
+record type and excluded from the work count (D-076). On the works counted
+in run_20261201_01 the rule selects 30 notices: SciPost 23, JMIRx Med 4,
+F1000Research 2 and Wellcome Open Research 1 (DQ-021 through DQ-024);
+`register_summary.csv` reports the number per row in
+`n_correction_notice_works`. The rule is a heuristic. It rests on the
+title-by-title inspection of 51 candidates (30 notices and 21 ordinary
+research works) and applies only to the 28 counted rows with a journal
+output: to `journal-article` records of the 26 rows counted from Crossref
+(two of them also from Sciety) and, by title alone, to the records of
+`joss` and `wikijournal` (D-104, D-105). The restriction to these rows
+avoids the observed Copernicus false positive. The rule was written when
+there were 25 such rows; the three added since have no notice. A notice
+whose title follows none of the listed forms stays
+counted. Crossref update metadata could not replace the rule: the stored
+walks do not hold `update-to`, and a diagnostic query of 2026-11-21 found
+25 of the 30 notices registered as updates (none of the four JMIRx Med
+notices, nor the Wellcome Open Research notice). Works marked as retracted
+in the title stay counted (20 works, DQ-025).
 
 - **Crossref** covers only platforms that deposit DOIs and, for reviews,
   only those depositing `peer-review` records with `is-review-of`
@@ -34,8 +39,11 @@ at the release freeze.
   and preLights activity) is missing. The docmaps index additionally covers
   only the groups Sciety has enabled for docmaps, group by group (eleven
   groups in the index of 2026-10-28). Register rows whose only selector is a
-  Sciety group absent from the index (Review Commons and PeerRef in run_20261027_01; 
-  PeerRef alone in run_20261102_01) publish no count: `source_not_covering` (D-058), never a
+  Sciety group absent from the index (Review Commons and PeerRef in
+  run_20261027_01; PeerRef alone in run_20261102_01; no row in
+  run_20261201_01, where PeerRef is counted from its Crossref
+  `peer-review` records, D-106) publish no count: `source_not_covering`
+  (D-058), never a
   zero, although their Sciety group pages list evaluations. The Unjournal
   (D-063), MetaROR (D-064, superseding D-025) and Review Commons (D-065)
   left this set: their evaluations are Crossref `peer-review` records with
@@ -43,8 +51,11 @@ at the release freeze.
   under the PubPub prefix 10.21428 with the community stem `d28e8e57`;
   Review Commons under the EMBO prefix 10.15252 with the stem `rc.`), so
   Crossref is the primary source and the absent Sciety group is kept as a
-  cross-check only (D-037). PeerRef remains the only row in the set.
+  cross-check only (D-037). PeerRef left the set last (D-106); no row
+  remains in it.
 - **SciPost** is observed through final published works, not every submission.
+  Three journals registered under its DOI prefix do not match the selector
+  of the row and are outside it (D-097).
   **Copernicus** instead counts discussion-preprint entry into public
   discussion (D-015), so rejected discussion preprints are not categorically
   invisible. Journal-level verification is complete (D-027), but EGUsphere
@@ -60,7 +71,7 @@ at the release freeze.
   than by a change in attribution quality.
   JMIRx Med retains final-article counting despite its `core_publish_first`
   classification ruling; Access Microbiology counts preprint posting, with 
-  its coverage start re-derived from every complete run (2022 in `run_20261102_01`; D-017).
+  its coverage start re-derived from every complete run (2022 in `run_20261201_01`; D-017).
 - **Two rows count only works with a posted-content record (D-060).** eLife
   deposits Reviewed Preprints as `posted-content` and the version of record
   of the same stem as `journal-article`; the prefix also carries the
@@ -94,13 +105,14 @@ at the release freeze.
 
 ### Pending external requests
 
-As of 2026-11-02, sciety/sciety#4254 is the only open request about source
+As of 2026-12-02, sciety/sciety#4254 is the only open request about source
 coverage. No outcome is claimed for that request.
 
 - sciety/sciety#4254 (opened 2026-10-31): PeerRef into the Sciety docmaps
   index and, if no obstacle, MetaROR, Review Commons and The Unjournal for
-  the cross-check scopes. The Sciety docmaps allow-list is the only machine
-  route for PeerRef; a direct request to PeerRef follows if Sciety declines.
+  the cross-check scopes. Since D-106 PeerRef is counted from its Crossref
+  `peer-review` records, so the request concerns its cross-check scope as
+  well and no count waits for the answer.
 
 ### Answered external requests
 
@@ -125,6 +137,24 @@ coverage. No outcome is claimed for that request.
   carry the recommendation date, not the preprint posting date. Incomplete
   dates are treated as intervals; events whose interval contains the cutoff
   are retained but not counted.
+- Two rows are dated from other fields. JOSS is dated by `published_at`
+  of the catalogue of the journal, taken as a UTC date (D-104).
+  WikiJournal is dated by the Crossref `issued` date of the DOI stated in
+  the Wikidata item of the work (D-105). In the collection of 2026-11-29
+  that date is a year only for 79 of the 108 works, so the row supports
+  counts by year and nothing finer. For most works the date of
+  publication is the date of acceptance: of 43 works whose page states a
+  date of acceptance to the day, the date of publication in Wikidata
+  equals it in 34 and is one day later in 5 (probe of 2026-11-28; the
+  comparison uses the Wikidata date because it is to the day). The year
+  of Wikidata and of Crossref differs in one work, counted in 2022 with
+  Crossref (Wikidata: 2018).
+- The sources of run_20261201_01 were read on one day, 2026-12-01 (UTC),
+  two months after the cutoff of 2026-09-30. The run manifest states the
+  start of every walk, and the header of every table states the time of
+  the last walk of a counting source (2026-12-01T09:14:36Z). The records
+  carry the corrections of metadata made up to that day; a run on
+  another day can return other records for the same cutoff.
 - The cutoff year is a partial year (`year_to_date`) unless the cutoff is
   31 December; a lower value in that year is never evidence of decline.
 - Crossref cursor walks over tens of pages can skip records between cursor
@@ -141,13 +171,17 @@ coverage. No outcome is claimed for that request.
 
 Register coverage is systematic and includes verified services without
 machine-readable records; quantitative coverage is restricted to rows with
-reproducible selectors in Crossref or Sciety. Counts therefore describe the
+reproducible selectors in Crossref or Sciety or, for two rows, in the
+catalogue or list of the service itself (`joss`, D-104; `wikijournal`,
+D-105). Counts therefore describe the
 machine-readable part of the PRC landscape, not the whole of it. In numbers
-(register of this release and `register_summary.csv` of run_20261102_01):
-45 observation series of 27 organisations; 42 quantified and 3
-register-only series; 45 series in the published run, 42 quantified, 41
-with a value in `unique_works_to_cutoff`; `jmirx_bio` (D-072) joins the
-run after the local walk of its ISSN scope.
+(register of this release and `register_summary.csv` of run_20261201_01):
+75 observation series of 57 organisations; 45 quantified and 30
+register-only series; all 75 series in the summary of the run, and each
+of the 45 quantified series with a value in `unique_works_to_cutoff`.
+Five series are documented by a decision of their own: `jmirx_bio`
+(D-072), `joss` (D-104), `ucl_open_environment` (D-095), `wikijournal`
+(D-105) and `peerref` (D-106).
 
 - The series mix longstanding discussion journals (Copernicus since 2001,
   F1000Research since 2013) with evaluation services launched after 2019.
@@ -192,13 +226,15 @@ and D-058). The cell is published as a lower bound and names the rows:
 
 - `lower_bound_rows` — members with `data_status partial_coverage`
   (`prelights`, `prereview`, `qeios_hosted_works`, `qeios_external_works`,
-  `the_unjournal` from D-063) or a `partial_known_scope` cell (the EGUsphere
-  attribution of `copernicus_interactive_public_peer_review`) are counted;
-  their series are lower bounds, so the group cell is one.
+  `the_unjournal` from D-063, `peerref` from D-106) or a
+  `partial_known_scope` cell (the EGUsphere attribution of
+  `copernicus_interactive_public_peer_review`) are counted; their series
+  are lower bounds, so the group cell is one.
 - `excluded_rows` — quantified Sciety rows whose group is absent from the
-  run's docmaps index snapshot (`peerref`; D-058) are not counted
-  (`the_unjournal` was in this set until D-063, `metaror` until D-064 and
-  `review_commons` until D-065 made Crossref their primary source). The row keeps
+  run's docmaps index snapshot (D-058) are not counted. No row is in this
+  set in run_20261201_01: `the_unjournal` was in it until D-063, `metaror`
+  until D-064, `review_commons` until D-065 and `peerref` until D-106 made
+  Crossref their primary source. A row in the set keeps
   `register_status quantified`, its own cells stay `not_observable` with
   the D-058 note, and the group cell is published without it.
 
@@ -213,25 +249,88 @@ there, with `partial_year = true` in both cases.
 
 ## Platforms and services not covered quantitatively
 
-Verification of the candidates below is recorded in
-`config/excluded_candidates.yaml` (`verification_status`, `reason`); the
-list is completed before the release freeze.
+Two groups of services have no count.
 
-| Candidate | Why not covered |
-|---|---|
-| ScreenIT | automated screening, not peer evaluation (D-026 exclusion) |
-| GigaScience, GigaByte, PeerJ | conventional pre-publication review with published reports; comparators |
-| ScienceOpen | register-only row `scienceopen_reviews` (D-028): criteria met, no selector in the permitted sources yet |
-| EMBO Press / Early Evidence Base | aggregator of reviewed preprints produced by other services; would duplicate register rows |
-| PubPeer | unstructured post-publication comments; no machine-readable evaluation records |
-| ResearchHub | excluded on criterion 3 (D-028): the platform's own pages describe two different workflows on the verification date |
-| hypothes.is-only journal clubs | heterogeneous, no operator-level documentation, no machine-readable records |
-| Episciences overlay journals | not verifiable in this pass (documentation site unreachable); expected to fail criterion 1 or 2 |
-| Peeriodicals | register-only row `peeriodicals` (D-028): operational, public reviews and decisions, no identifiers in the permitted sources |
-| Octopus | register-only row `octopus` (D-028): publish-first with optional open reviews; DataCite is admitted through a row-declared repository selector (D-077) and the counting rule is set (D-078), but the extraction is not implemented |
-| Researchers.One | about page not reachable at verification; not verifiable |
-| Sinai Immunology Review Project | project domain no longer resolves; not verifiable |
-| bioRxiv / medRxiv comment sections | reader comments, not service-attributable evaluation outputs |
+**Register rows without a count.** 30 of the 75 rows are `register_only`:
+the service meets the three inclusion criteria, but no selector in a
+source admitted for counting is in use for it. The rows are listed in the
+table of the README; `extraction_selector` of each row in
+`config/platforms.yaml` states the reason. Among them are services
+recorded as excluded or not verifiable on 2026-10-20 and read again in
+November: ScreenIT (`screenit`, an automated output; D-079, D-081),
+ResearchHub (`researchhub_funding_proposals`; D-089), the Sinai
+Immunology Review Project (`sinai_immunology_review_project`; D-081) and
+the journals hosted on Episciences that publish their review reports
+(`episciences_published_review_reports`; D-082). ScienceOpen
+(`scienceopen_reviews`), Peeriodicals (`peeriodicals`) and Octopus
+(`octopus`) have been such rows since D-028. The row
+`qualitative_criminology` describes an arrangement of 2021 and 2022 that
+is closed; it is read from archived copies of the pages of the journal.
+
+**Candidates outside the register.** `config/excluded_candidates.yaml`
+holds 51 records; each states the criterion that is not met, the reason
+and the pages read. The table gives their state on 2026-11-30. Criterion
+1 is not met by 8 records, 6 of them comparators (conventional review
+before publication with published reports); criterion 2 is not met by 27
+and could not be verified for 10; criterion 3 could not be verified for
+2. Four records are pending: three journals whose announced public
+reports or commentaries were not yet observed, and one pilot of open
+review whose continuation is not stated. Each of them names the event at
+which it is reassessed.
+
+| Candidate | Record | Kind (`candidate_type`) | Outcome |
+|---|---|---|---|
+| GigaScience | `gigascience` | `journal_open_review` | comparator; criterion 1 not met |
+| GigaByte | `gigabyte` | `journal_open_review` | comparator; criterion 1 not met |
+| PeerJ | `peerj` | `journal_transparent_review` | comparator; criterion 1 not met |
+| Research Ideas and Outcomes (RIO): article types with mandatory pre-publication review | `research_ideas_and_outcomes` | `journal_open_review` | comparator; criterion 1 not met |
+| Peerage of Science | `peerage_of_science` | `journal_independent_review_service` | comparator; criterion 1 not met |
+| EMBO Press journals | `embo_press` | `journal_transparent_review` | comparator; criterion 1 not met |
+| Iberomyrmex (bulletin of the Iberian Association of Myrmecology) | `iberomyrmex` | `journal_open_review` | criterion 1 not met |
+| EMBO Press — Early Evidence Base | `embo_early_evidence_base` | `aggregator_of_reviewed_preprints` | criterion 2 not met |
+| PubPeer | `pubpeer` | `post_publication_commenting` | criterion 2 not met |
+| Hypothesis (annotation tool) and journal clubs built on it | `hypothesis_journal_clubs` | `annotation_journal_clubs` | criterion 2 not met |
+| Episciences (platform of overlay journals) | `episciences` | `overlay_journal_platform` | criterion 2 not met |
+| bioRxiv / medRxiv comment sections | `preprint_server_comments` | `preprint_comments` | criterion 2 not met |
+| Researchers.One | `researchers_one` | `publish_first_platform` | criterion 2 not met |
+| openRxiv | `openrxiv` | `preprint_server_operator` | criterion 2 not met |
+| Open Scholar | `openscholar` | `advocacy_and_development_group` | criterion 2 not met |
+| Openlab Ecuador | `openlab_ecuador` | `open_innovation_organisation` | criterion 2 not met |
+| QED Science: tool for pre-submission review | `qed_science_author_tool` | `automated_review_tool` | criterion 2 not met |
+| LIBRE | `libre` | `author_led_open_review_platform` | criterion 2 could not be verified |
+| CoScience (formerly Self-Journal of Science) | `coscience` | `publish_first_platform` | criterion 3 could not be verified |
+| Knowledge Commons | `knowledge_commons` | `scholarly_network_repository` | criterion 2 not met |
+| NEP (New Economics Papers), RePEc | `repec_nep` | `announcement_service` | criterion 2 not met |
+| SciPinion | `scipinion` | `commissioned_expert_panel_service` | criterion 1 not met |
+| Rogue Scholar | `rogue_scholar` | `blog_archive` | criterion 2 not met |
+| Publons (Web of Science Researcher Profiles) | `publons` | `reviewer_recognition_service` | criterion 2 not met |
+| fteval Journal for Research and Technology Policy Evaluation (open peer review pilot) | `fteval` | `pending_assessment` | pending; reassessed at `open_review_continued_after_pilot` |
+| JXPrag (Journal of Experimental Pragmatics) | `jxprag` | `pending_assessment` | pending; reassessed at `first_public_report_visible` |
+| Movement & Sport Sciences - Science & Motricité | `movement_sport_sciences` | `pending_assessment` | pending; reassessed at `first_public_report_visible` |
+| Compositionality | `compositionality` | `pending_assessment` | pending; reassessed at `first_public_commentary_visible` |
+| protocols.io | `protocols_io` | `protocol_repository` | criterion 2 could not be verified |
+| In Review | `in_review` | `review_tracking_service` | criterion 2 not met |
+| International Registered Report Identifier (IRRID) | `irrid` | `identifier_scheme` | criterion 2 could not be verified |
+| Research Square | `research_square` | `preprint_comments` | criterion 2 not met |
+| PeerLibrary | `peerlibrary` | `annotation_tool` | criterion 2 could not be verified |
+| JMIR Karma Credits | `jmir_karma_credits` | `reviewer_recognition_service` | criterion 2 not met |
+| Blockchain for Peer Review | `blockchain_for_peer_review` | `review_record_infrastructure` | criterion 2 not met |
+| bims: Biomed News | `bims_biomed_news` | `announcement_service` | criterion 2 not met |
+| Axios Review | `axios_review` | `journal_independent_review_service` | criterion 2 not met |
+| Science Open Reviewed (SciOR) | `science_open_reviewed` | `author_led_open_review_platform` | criterion 2 could not be verified |
+| Red Team Market | `red_team_market` | `commissioned_expert_panel_service` | criterion 2 could not be verified |
+| CrowdPeer | `crowdpeer` | `crowd_review_platform` | criterion 2 could not be verified |
+| SciBase | `scibase` | `crowd_review_platform` | criterion 2 could not be verified |
+| reffit | `reffit` | `crowd_review_platform` | criterion 2 could not be verified |
+| Plaudit | `plaudit` | `endorsement_tool` | criterion 2 not met |
+| SciRate | `scirate` | `preprint_voting_service` | criterion 2 not met |
+| Nature Reviews Immunology: Journal Club / Preprint watch | `nri_journal_club` | `journal_section` | criterion 2 not met |
+| xPeerd | `xpeerd` | `automated_review_tool` | criterion 2 not met |
+| Reviewer3 | `reviewer3` | `automated_review_tool` | criterion 2 not met |
+| Hugging Face Daily Papers | `huggingface_daily_papers` | `preprint_voting_service` | criterion 2 not met |
+| Landmark Evaluations (Faculty Opinions / H1 Connect) | `h1_landmark_evaluations` | `subscription_content` | criterion 2 could not be verified |
+| CrimRxiv (Reviews and Comments) | `crimrxiv_reviews` | `preprint_comments` | criterion 2 not met |
+| La Biblia de la IA - The Bible of AI (Recommendations) | `bible_of_ai_recommendations` | `post_publication_commenting` | criterion 3 could not be verified |
 
 ## Classification
 
@@ -254,20 +353,19 @@ list is completed before the release freeze.
   residual works share one OpenAlex work id and reports the number in the
   data-quality log without pairing them. Since D-071 cleared the VeriXiv
   flag, the deduplicated tables count a paired work once, on the row of
-  its earliest counting event (in the published tables of
-  run_20261102_01, produced while the flag was set, the paired works sit
-  on the Gates Open Research row; the local re-run moves them).
-- Cross-row preprint and version pairs other than VeriXiv / Gates Open
-  Research are not paired (D-068). In run_20261102_01, 105 distinct
+  its earliest counting event.
+- Cross-row preprint and version pairs are counted once in the
+  deduplicated tables (D-092); before that decision only VeriXiv / Gates
+  Open Research pairs were (D-068). In run_20261201_01, 106 distinct
   canonical-identifier pairs are linked by `has-preprint` and/or
   `is-version-of` relations deposited on work records of different
-  register rows (87 pairs by `has-preprint`, 104 by `is-version-of`; the
-  two sets overlap). Deduplication works on canonical work identifiers, so
-  each side is a separate work in the deduplicated group tables and the
-  all-rows series is overstated by at most 105 works over 2017–2026; row
-  series are unaffected. The pairs by row combination (107 row-specific
-  occurrences, because two identifier pairs appear in two row
-  combinations):
+  register rows (87 pairs by both relations, 17 by `is-version-of` only
+  and 2 by `has-preprint` only). A pair is counted on the row of its
+  earliest counting event, in 2020–2026; `cross_platform_overlap.csv`
+  names the other identifier in `paired_work_id`. Row series are
+  unaffected, so the row series of the two sides still count the pair
+  twice between them. The pairs by row combination (108 row-specific
+  occurrences, because two pairs span three rows):
 
   | Row A | Row B | Pairs |
   |---|---|---|
@@ -283,11 +381,11 @@ list is completed before the release freeze.
   | qeios_external_works | elife_reviewed_preprints | 1 |
   | ncrc | wellcome_open_research | 1 |
   | rapid_reviews_infectious_diseases | wellcome_open_research | 1 |
+  | jmirx_med | peerref | 1 |
 
-  The relations are correspondence candidates, not a ruling that every
-  version or preprint assertion warrants a merge; the preset row DQ-019
-  records the count and the generalised pairing is listed under Future
-  work.
+  The merge rests on the relations as they are deposited: a relation
+  deposited in error would merge two different works, and a pair that
+  neither record asserts stays two works.
 - OpenAlex is a diagnostic source (D-041, D-066). The volume check
   compares each quantified Crossref row's included works with OpenAlex by
   DOI and, where a source id is configured, with the source's own yearly
@@ -300,7 +398,8 @@ list is completed before the release freeze.
   versioned and merged records is expected: Access Microbiology and 
   eLife reviewed preprints are counted on versioned DOIs, and OpenAlex 
   answers a Copernicus discussion-paper DOI with the record of the merged 
-  final article (run_20261102_01: 57 219 of 67 054).
+  final article (run_20261201_01: 58 393 of 67 135 included works are
+  answered under a different primary DOI).
 - Seven venues on the F1000 infrastructure entered the register as
   provisional rows (flags cleared by D-071 on 2026-11-05) after run_20261026_01 found their works and reviews in
   the complete 10.12688 / 10.21956 walks (D-052): Stosunki Międzynarodowe –
@@ -334,6 +433,17 @@ problems) are logged in `data/processed/data_quality_log.csv` with their
 effect on counts and the handling applied; the log is summarised here at the
 release freeze.
 
+- **WikiJournal: what is counted.** The row counts works of three
+  journals whose discussion page on Wikiversity carries the review
+  template (108 on 2026-11-29). Editorials and volumes of conference
+  proceedings carry none and are not counted. Crossref holds 120
+  `journal-article` records under the prefix of the publisher; the 10
+  that no listed work names enter no count (the probe of 2026-11-28
+  found further DOIs of listed works, translations and editorials among
+  such records). The row is provisional (D-103, D-105): the share of
+  works submitted in confidence is not established, so the row publishes
+  its own series (107 works to the cutoff) and stays outside the tables
+  by class, by configuration and for all rows.
 - **Placeholder review targets (MetaROR).** Reviews of a preprint whose
   DOI is registered with DataCite (arXiv, OSF) cannot carry a Crossref
   `is-review-of` relation to that DOI, so MetaROR points them at its own
@@ -379,3 +489,7 @@ release freeze.
   keeps both lines with an `asserted_by` column; normalisation collapses
   them to one relation per (review, target), so relation line counts in the
   interim are roughly twice the number of unique pairs.
+- **`has-part` relations in eLife records.** eLife work records retrieved
+  for this run carry Crossref `has-part` relations. They are kept as
+  deposited in `relation_json` of the records file; no extraction,
+  pairing, deduplication or counting rule names this relation type.

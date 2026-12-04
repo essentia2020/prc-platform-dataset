@@ -23,6 +23,8 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CROSSREF = FIXTURES / "crossref"
 SCIETY = FIXTURES / "sciety"
+JOSS = FIXTURES / "joss"
+WIKIVERSITY = FIXTURES / "wikiversity"
 
 EMPTY_CROSSREF = json.dumps({"status": "ok", "message-type": "work-list",
                              "message": {"items": [], "next-cursor": None, "total-results": 0}}).encode()
@@ -89,10 +91,18 @@ class FixtureTransport:
                     raise response
                 return response
         parts = urlsplit(url)
+        if parts.netloc == "en.wikiversity.org":
+            return 200, {}, self._wikiversity(parse_qs(parts.query))
+        if parts.netloc == "www.wikidata.org":
+            return 200, {}, self._wikidata(parse_qs(parts.query))
+        if parts.netloc == "api.crossref.org" and "filter=prefix:10.15347," in url:
+            return 200, {}, self._wikiversity_crossref(parse_qs(parts.query))
         if parts.netloc == "api.crossref.org":
             return 200, {}, self._crossref(parse_qs(parts.query))
         if parts.netloc == "sciety.org":
             return 200, {}, self._sciety(parse_qs(parts.query))
+        if parts.netloc == "joss.theoj.org":
+            return 200, {}, self._joss(parse_qs(parts.query))
         return 404, {}, b"{}"
 
     @staticmethod
@@ -117,6 +127,39 @@ class FixtureTransport:
         return json.dumps({"status": "ok", "message": {"items": part,
                           "total-results": len(items),
                           "next-cursor": f"CURSOR-{tag}-{page + 1}" if part else None}}).encode()
+
+    @staticmethod
+    def _wikiversity(query: dict[str, list[str]]) -> bytes:
+        """List of review pages (one page, no continuation) or the item ids of the requested titles."""
+        if query.get("list") == ["embeddedin"]:
+            return (WIKIVERSITY / "review_pages.json").read_bytes()
+        known = {p["title"]: p for p in json.loads((WIKIVERSITY / "item_ids.json").read_bytes())["pages"]}
+        titles = query.get("titles", [""])[0].split("|")
+        pages = [known.get(t, {"title": t, "missing": True}) for t in titles if t]
+        return json.dumps({"batchcomplete": True, "query": {"pages": pages}}).encode()
+
+    @staticmethod
+    def _wikidata(query: dict[str, list[str]]) -> bytes:
+        known = json.loads((WIKIVERSITY / "statements.json").read_bytes())["entities"]
+        ids = [i for i in query.get("ids", [""])[0].split("|") if i]
+        return json.dumps({"entities": {i: known.get(i, {"id": i, "missing": ""}) for i in ids},
+                           "success": 1}).encode()
+
+    @staticmethod
+    def _wikiversity_crossref(query: dict[str, list[str]]) -> bytes:
+        """Journal articles under the prefix of the journals: one page with every record of the fixture."""
+        payload = json.loads((WIKIVERSITY / "crossref_journal_articles.json").read_bytes())
+        first = unquote(query.get("cursor", ["*"])[0]) == "*"
+        return json.dumps({"status": "ok", "message": {
+            "items": payload["items"] if first else [], "total-results": payload["total-results"],
+            "next-cursor": "CURSOR-WJ-2" if first else None}}).encode()
+
+    @staticmethod
+    def _joss(query: dict[str, list[str]]) -> bytes:
+        """Catalogue of published papers: one fixture per page, an empty list beyond the last."""
+        page = query.get("page", [""])[0]
+        path = JOSS / f"published__page{page}.json"
+        return path.read_bytes() if page.isdigit() and path.exists() else b"[]"
 
     @staticmethod
     def _sciety(query: dict[str, list[str]]) -> bytes:
@@ -209,7 +252,8 @@ def _copy_preset_dq_rows(source: Path, target: Path) -> None:
 def run_full_pipeline(tmp_path: Path, transport=None, cutoff: str = "2026-09-30", expect_incomplete: bool = False,
                       with_figures: bool = True) -> PipelineOutputs:
     import shutil
-    from src.extract import crossref_peer_reviews, crossref_works, sciety_evaluations
+    from src.extract import (crossref_peer_reviews, crossref_works, joss_catalogue, sciety_evaluations,
+                             wikiversity_reviewed)
     from src.extract.crossref_common import ExtractionIncomplete
     from src.normalise import clean_and_normalise
     from src.analyse import build_aggregates
@@ -217,7 +261,7 @@ def run_full_pipeline(tmp_path: Path, transport=None, cutoff: str = "2026-09-30"
     run_config, sources, platforms, logger, roots = run_context(tmp_path, cutoff)
     transport = transport or FixtureTransport()
     error: Exception | None = None
-    for module in (crossref_works, crossref_peer_reviews, sciety_evaluations):
+    for module in (crossref_works, crossref_peer_reviews, sciety_evaluations, joss_catalogue, wikiversity_reviewed):
         try:
             module.run(run_config, sources, platforms, logger, transport=transport, sleeper=lambda _: None, **roots)
         except ExtractionIncomplete as exc:

@@ -1,11 +1,12 @@
-# PRC Platform Dataset 1.5.0
+# PRC Platform Dataset 1.6.0
 
 An open, reproducible dataset of research works flowing through
 Publish–Review–Curate (PRC) platforms. Platforms are classified on two
 independent axes — **who initiates the evaluation** and **workflow
 configuration** — and described by a register of evidence fields. Counts are
-derived from the Crossref REST API and Sciety docmaps and are organised as
-observation series per register row and year.
+derived from the Crossref REST API and Sciety docmaps and, for two rows,
+from the JOSS catalogue and from Wikiversity with Wikidata; they are
+organised as observation series per register row and year.
 
 ## Purpose
 
@@ -13,7 +14,7 @@ The dataset answers five questions: how many unique research works per year
 flow through each machine-readable PRC platform; how volumes compare between
 author-initiated, community-initiated and mixed evaluation; how they compare
 between workflow configurations; which PRC services are verifiable but not
-quantifiable from the two sources; and which transparency features each
+quantifiable from the sources read; and which transparency features each
 platform exhibits. See `docs/analysis_plan.md`.
 
 ## Start here for reuse
@@ -29,6 +30,10 @@ platform exhibits. See `docs/analysis_plan.md`.
   within group; `docs/analysis_plan.md` for the unit-of-analysis rule).
 - What does each column mean, and how was a work counted or excluded?
   `docs/data_dictionary.md` (§5.2 for `works_included.csv`, §6 for tables).
+- Which columns, types and controlled values does a table have, in
+  machine-readable form? `datapackage.json` (register tables, analytical
+  tables and data-quality log; `tests/test_datapackage.py` compares it
+  with the files).
 - Which rules were decided and why, and what is known to be wrong or
   limited? `docs/decisions.md` (D-001 onwards), `docs/limitations.md` and
   `data/processed/data_quality_log.csv`.
@@ -80,16 +85,21 @@ responses never increase counts. Gates Open Research and VeriXiv share
 between them is reported, not an error. Only the two Qeios series are required
 to be disjoint.
 
-Counts of the register itself (from `config/platforms.yaml`): 45
-observation series of 27 organisations; 42 series have `register_status =
-quantified` and 3 are `register_only`. The published run
-`run_20261102_01` (`reports/tables/register_summary.csv`, data baseline
-9affb3c) covers all 45 series, 42 quantified, of which 41 carry a value in
-`unique_works_to_cutoff` (PeerRef is quantified but blank: its only source
-does not cover the row, `source_not_covering` in
-`data/processed/data_quality_log.csv`). The `jmirx_bio` series (D-072) was
-walked by ISSN scope within the same run: 14 unique works to the cutoff
-(38 excluded), years 2023-2026, `extraction_status = complete`.
+Counts of the register itself (from `config/platforms.yaml`): 75
+observation series of 57 organisations; 45 series have `register_status =
+quantified` and 30 are `register_only`. Run `run_20261201_01`
+(`reports/tables/register_summary.csv`) covers all 75 series, and each of
+the 45 quantified series carries a value in `unique_works_to_cutoff`; no
+series is `source_not_covering` in this run. The values sum to 115,480.
+The all-rows deduplicated series holds 115,125 works: the 107 works of
+`wikijournal` enter no group, and 248 counts fall away because a work is
+counted in more than one series
+(`reports/tables/cross_platform_overlap.csv`). Five series are documented
+by a decision of their own: `jmirx_bio` is walked by ISSN scope (D-072),
+`joss` is read from the catalogue of the journal (D-104),
+`ucl_open_environment` from Crossref (D-095), `wikijournal` from
+Wikiversity, Wikidata and Crossref (D-105) and `peerref` from its Crossref
+`peer-review` records (D-106; 11 works).
 "Platform" in this README means a service
 described by one or more rows, never a count; counts are stated per
 series, per organisation or per numeric series as above.
@@ -103,7 +113,10 @@ Decisions clear that flag. VeriXiv (deposit confirmed in run_20261026_01,
 D-051) and the seven F1000-infrastructure venues added after that run
 (D-052) were provisional until their first flattening; D-071 cleared the
 eight flags on 2026-11-05 after the venues' own workflow pages were
-re-read, so no row is provisional in this release. Candidates audited
+re-read. Five rows carry the flag by later row-specific rulings and are
+marked in the table: `episciences_published_review_reports`, `orvium`,
+`journal_of_the_academy_of_public_health`, `grassroots_journals` and
+`wikijournal`. Candidates audited
 but not included are in `config/excluded_candidates.yaml`.
 
 | Row (`row_id`) | Organisation | Axis 1 (confidence) | Axis 2 (confidence) | Source | Counting event | Coverage | Data status |
@@ -113,7 +126,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `wellcome_open_research` | F1000 Research Ltd for Wellcome | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2016–cutoff | machine_readable |
 | `gates_open_research` | F1000 Research Ltd for the Gates Foundation | `author_initiated` (high) | `approval_threshold` (medium) | crossref | first_public_posting | 2017–2024 | machine_readable |
 | `verixiv` | F1000 Research Ltd for the Gates Foundation | `author_initiated` (high) | `approval_threshold` (medium) | crossref | first_public_posting | 2024–cutoff | machine_readable |
-| `open_research_europe` | F1000 Research Ltd for the European Commission | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
+| `open_research_europe` | CERN for the funders of Open Research Europe (since 2026-11-02; F1000 Research Ltd for the European Commission before) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
 | `hrb_open_research` | F1000 Research Ltd for the Health Research Board (Ireland) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2018–cutoff | machine_readable |
 | `stosunki_miedzynarodowe` | F1000 Research Ltd for the University of Warsaw (Faculty of Political Science and International Studies) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
 | `nuclear_science_technology_open_research` | F1000 Research Ltd for the American Nuclear Society | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2023–cutoff | machine_readable |
@@ -136,8 +149,8 @@ but not included are in `config/excluded_candidates.yaml`.
 | `jmirx_bio` | JMIR Publications | `mixed` (medium) | `core_publish_first` (medium) | crossref | final_article | 2023–cutoff | machine_readable |
 | `access_microbiology` | Microbiology Society | `author_initiated` (high) | `hybrid_public_discussion` (medium) | both | first_public_posting | run-derived–cutoff | machine_readable |
 | `review_commons` | Review Commons (EMBO and ASAPbio) | `author_initiated` (high) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2020–cutoff | machine_readable |
-| `peerref` | PeerRef | `author_initiated` (high) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2022–cutoff | partial_coverage |
-| `biophysics_colab` | Science Colab | `mixed` (low) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
+| `peerref` | PeerRef | `author_initiated` (high) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2022–cutoff | partial_coverage |
+| `biophysics_colab` | Science Colab | `mixed` (low) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
 | `qeios_hosted_works` | Qeios Ltd | `author_initiated` (medium) | `approval_threshold` (medium) | crossref | first_public_posting | 2019–cutoff | partial_coverage |
 | `qeios_external_works` | Qeios Ltd | `community_initiated` (medium) | `review_or_curation_service` (high) | crossref | earliest_qualifying_evaluation | 2020–cutoff | partial_coverage |
 | `prereview` | PREreview (fiscally sponsored by Code for Science & Society) | `community_initiated` (medium) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2019–cutoff | partial_coverage |
@@ -153,6 +166,36 @@ but not included are in `config/excluded_candidates.yaml`.
 | `scienceopen_reviews` | ScienceOpen GmbH | `mixed` (medium) | `review_or_curation_service` (medium) | none | earliest_qualifying_evaluation | 2014–cutoff | not_machine_readable |
 | `octopus` | Octopus Publishing CIC with Jisc | `author_initiated` (high) | `core_publish_first` (medium) | none | first_public_posting | 2022–cutoff | not_machine_readable |
 | `peeriodicals` | The PubPeer Foundation | `community_initiated` (medium) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2018–cutoff | not_machine_readable |
+| `digital_csic_review_module` | Spanish National Research Council (CSIC) | `author_initiated` (high) | `core_publish_first` (medium) | none | earliest_qualifying_evaluation | 2016–2018 | not_machine_readable |
+| `researchhub_funding_proposals` | ResearchHub Foundation with ResearchHub, Inc. | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `screenit` | Automated Screening Working Group | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2020–2022 | not_machine_readable |
+| `episciences_published_review_reports` | CCSD (CNRS, Inria, INRAE) | `author_initiated` (medium) | `core_publish_first` (low) (provisional) | none | final_article | 2021–cutoff | not_machine_readable |
+| `the_scientific_review` | The Scientific Review | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
+| `rio_voluntary_review` | Pensoft Publishers | `author_initiated` (high) | `core_publish_first` (low) | none | first_public_posting | 2015–cutoff | not_machine_readable |
+| `replication_research` | University of Münster (Münster Center for Open Science) with FORRT | `author_initiated` (high) | `hybrid_public_discussion` (medium) | none | final_article | 2025–cutoff | not_machine_readable |
+| `psicologica` | Spanish Society for Experimental Psychology (SEPEX) with the University of Valencia | `author_initiated` (high) | `hybrid_public_discussion` (medium) | none | final_article | 2022–cutoff | not_machine_readable |
+| `qed_science_the_one_percent` | QED Science | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
+| `sinai_immunology_review_project` | Precision Immunology Institute, Icahn School of Medicine at Mount Sinai | `community_initiated` (medium) | `review_or_curation_service` (medium) | none | earliest_qualifying_evaluation | 2020–2020 | not_machine_readable |
+| `preprint_club` | Preprint Club (cross-institutional journal club) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2020–cutoff | not_machine_readable |
+| `discrete_analysis` | Discrete Analysis | `author_initiated` (high) | `core_publish_first` (medium) | none | final_article | 2016–cutoff | not_machine_readable |
+| `llmxive_reviewed_preprints` | llmXive | `community_initiated` (medium) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
+| `xsci` | XSci | `author_initiated` (high) | `approval_threshold` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
+| `airaxiv` | AiraXiv | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `cadernos_de_linguistica` | Associação Brasileira de Linguística (Abralin) | `author_initiated` (high) | `core_publish_first` (medium) | none | final_article | 2020–cutoff | not_machine_readable |
+| `orvium` | Orvium Labs, S.L.U. | `author_initiated` (medium) | `core_publish_first` (medium) (provisional) | none | first_public_posting | 2020–cutoff | not_machine_readable |
+| `hydrosphere` | Tsinghua University Press | `author_initiated` (high) | `approval_threshold` (medium) | none | first_public_posting | 2024–cutoff | not_machine_readable |
+| `jnos` | Student Network for Open Science e. V. | `author_initiated` (high) | `core_publish_first` (medium) | none | first_public_posting | 2022–cutoff | not_machine_readable |
+| `mboc_preprint_highlights` | American Society for Cell Biology (ASCB) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2022–cutoff | not_machine_readable |
+| `journal_of_the_academy_of_public_health` | Real Clear Foundation | `author_initiated` (high) | `core_publish_first` (medium) (provisional) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `bioverlay` | biOverlay (volunteer editorial team) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2018–2019 | not_machine_readable |
+| `the_winnower` | The Winnower | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2014–2016 | not_machine_readable |
+| `grassroots_journals` | Grassroots Journals | `community_initiated` (medium) | `review_or_curation_service` (low) (provisional) | none | earliest_qualifying_evaluation | 2018–2018 | not_machine_readable |
+| `error` | Psychology of Digitalisation Lab, University of Bern | `mixed` (medium) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2024–cutoff | not_machine_readable |
+| `faculty_opinions` | Faculty Opinions Ltd (H1) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2022–2024 | not_machine_readable |
+| `joss` | Open Journals (fiscal sponsor: NumFOCUS) | `author_initiated` (high) | `hybrid_public_discussion` (medium) | joss_catalogue | final_article | 2016–cutoff | machine_readable |
+| `wikijournal` | WikiJournal User Group | `author_initiated` (high) | `hybrid_public_discussion` (low) (provisional) | wikiversity | final_article | 2014–cutoff | machine_readable |
+| `ucl_open_environment` | UCL Press | `author_initiated` (high) | `hybrid_public_discussion` (high) | crossref | first_public_posting | 2019–cutoff | machine_readable |
+| `qualitative_criminology` | Journal of Qualitative Criminal Justice & Criminology | `author_initiated` (high) | `core_publish_first` (medium) | none | earliest_qualifying_evaluation | 2021–2022 | not_machine_readable |
 
 Coverage "cutoff" means an open series ending at `analysis_cutoff_date`
 (`config/run.yaml`). `partial_coverage` and `defunct` explain why a row's
@@ -163,9 +206,13 @@ its complete scopes is a selector defect and publishes no count
 discussion preprints of 29 hand-verified journals (D-027); EGUsphere-era
 preprints count only when attributed to a verified journal, so that part of
 the series is a lower bound. Access Microbiology has a run-derived start
-rather than an assumed 2023 boundary. The three `register_only` rows with
-`data_source: none` (ScienceOpen, Octopus, Peeriodicals; D-028) satisfy the
-inclusion criteria but have no selector in the two permitted sources. A
+rather than an assumed 2023 boundary. The 30 `register_only` rows have
+`data_source: none`: they satisfy the inclusion criteria, but no selector
+in a source admitted for counting is in use for them. Those sources are
+Crossref, Sciety and, for a row that names it, the catalogue or list of
+the service itself (`joss`, D-104; `wikijournal`, D-105). `wikijournal`
+is counted but provisional: it publishes its own series and stays outside
+the group tables. A
 quantified Sciety row whose group is absent from the docmaps index
 retrieved by the same run publishes no count either (`source_not_covering`,
 D-058): the index lists only groups enabled for docmaps by Sciety; the
@@ -175,8 +222,11 @@ The approved cutoff is 2026-09-30; 2026 is `year_to_date`.
 ## How to run
 
 Requirements: Python 3.10 or later and the packages in `requirements.txt`
-(`pip install -r requirements.txt`). Set `run_id`, `analysis_cutoff_date` and
-`mailto` in `config/run.yaml` before each run; the environment variable
+(`pip install -r requirements.txt`). `requirements-lock.txt` pins every
+package of the environment in which the test suite was run (Python 3.14.3
+on Windows; `pip install -r requirements-lock.txt`). Set `run_id`,
+`analysis_cutoff_date` and `mailto` in `config/run.yaml` before each run;
+the environment variable
 `PRC_MAILTO`, when set, overrides the configured `mailto` without editing
 the tracked file.
 
@@ -206,10 +256,12 @@ Stage order, fixed in `src/run_pipeline.py`:
 1. `extract_crossref_works` — one cursor walk per `works__<prefix>__<type>` or `works__issn_<issn>__<type>` scope (journal-article, posted-content) → `data/raw/crossref/<scope>/…`, split per row by DOI regex into `data/interim/crossref_works__<row_id>.csv`
 2. `extract_crossref_peer_reviews` — one walk per `works__<prefix>__peer-review` scope over every declared review prefix (10.21956, 10.5256, 10.68336, 10.3310, …) plus the declared evaluation-record scopes (PCI: `works__10.24072__journal-article`) → `data/interim/crossref_peer_reviews__<row_id>.csv` (one line per review DOI, `is-review-of` target and `asserted_by`) and `crossref_peer_reviews__unattributed__<prefix>.csv`
 3. `extract_sciety_evaluations` — one walk of the unfiltered index per run (`index`, scope `index__all`, the coverage probe of D-058) and one paginated walk per group (`index?publisheraccount=<group page URL>`) → `data/raw/sciety/evaluations__<group_slug>/…`, `data/interim/sciety_evaluations__<group_slug>.csv`; `index_coverage` per group in the run manifest; publisher-account mismatch hard-fails normalisation
-4. `normalise` — `src/normalise/clean_and_normalise.py`: record-level layer `data/processed/records_<row_id>.csv` (work, evaluation and relation lines; canonical identifiers; evaluation identity; source-precision dates) plus `normalisation_summary.json`; rows with a blocked scope get no file
-5. `analyse` — `src/analyse/build_aggregates.py`: work-level decisions `data/processed/works_included.csv`, `analysis_manifest.json`, run counts in `data_quality_log.csv`, every table in `reports/tables/*.csv|md`
-6. `openalex_diagnostics` — `src/extract/openalex_diagnostics.py` (D-041, D-066): resolves the included works of every quantified Crossref row in OpenAlex by DOI (batches of at most 100) and, where a source id is configured, retrieves the source's yearly counts; tests the residual Gates Open Research / VeriXiv works (no Crossref relation from either side) for a shared OpenAlex work id. Output: `openalex_volume_check` and `openalex_pair_signal` rows in `data_quality_log.csv`, raw responses under `data/raw/openalex/…`, a summary under `openalex_diagnostics` in the run manifest. Nothing from OpenAlex enters a record file, `works_included.csv`, a table or a figure; a failed or capped walk yields no row and blocks nothing. Requires `PRC_OPENALEX_API_KEY` (never read from a tracked file, never written to a sidecar); per-run request cap in `config/sources.yaml`. Run it again after any re-run of `analyse` (complete walks are reused without requests)
-7. `report` — `src/report/make_reports.py`: Figures 1–8 in `reports/figures/*.png|svg` (matplotlib, Agg backend) and `reports/CHECKSUMS.txt` over processed files, tables and figures. Figures 2, 3, 6 and 8 draw group cells that are lower bounds with a dotted hatch; each such figure is a lower bound and excludes the rows named in the table footnotes and in its own footer (D-061). Figure 8 stacks the all-rows total by the register row of each work's earliest counting event, merging rows below 1,000 works over the whole period into `Other`
+4. `extract_joss_catalogue` — for a register row counted from the catalogue of published papers of JOSS (D-104): one page-numbered walk, read until two empty pages and checked by reading the first page again → `data/raw/joss_catalogue/…`, `data/interim/joss_catalogue_works__<row_id>.csv`; requests nothing when no row is counted from the catalogue
+5. `extract_wikiversity_reviewed` — for a register row counted from Wikiversity (D-105): the discussion pages that use the review template, the Wikidata item and statements of every article page and the Crossref journal articles under the DOI prefix of the journals → `data/raw/wikiversity/…`, `data/interim/wikiversity_works__<row_id>.csv`; requests nothing when no row is counted from Wikiversity
+6. `normalise` — `src/normalise/clean_and_normalise.py`: record-level layer `data/processed/records_<row_id>.csv` (work, evaluation and relation lines; canonical identifiers; evaluation identity; source-precision dates) plus `normalisation_summary.json`; rows with a blocked scope get no file
+7. `analyse` — `src/analyse/build_aggregates.py`: work-level decisions `data/processed/works_included.csv`, `analysis_manifest.json`, run counts in `data_quality_log.csv`, every table in `reports/tables/*.csv|md`
+8. `openalex_diagnostics` — `src/extract/openalex_diagnostics.py` (D-041, D-066): resolves the included works of every quantified Crossref row in OpenAlex by DOI (batches of at most 100) and, where a source id is configured, retrieves the source's yearly counts; tests the residual Gates Open Research / VeriXiv works (no Crossref relation from either side) for a shared OpenAlex work id. Output: `openalex_volume_check` and `openalex_pair_signal` rows in `data_quality_log.csv`, raw responses under `data/raw/openalex/…`, a summary under `openalex_diagnostics` in the run manifest. Nothing from OpenAlex enters a record file, `works_included.csv`, a table or a figure; a failed or capped walk yields no row and blocks nothing. Requires `PRC_OPENALEX_API_KEY` (never read from a tracked file, never written to a sidecar); per-run request cap in `config/sources.yaml`. Run it again after any re-run of `analyse` (complete walks are reused without requests)
+9. `report` — `src/report/make_reports.py`: Figures 1–8 in `reports/figures/*.png|svg` (matplotlib, Agg backend) and `reports/CHECKSUMS.txt` over processed files, tables and figures. Figures 2, 3, 6 and 8 draw group cells that are lower bounds with a dotted hatch; each such figure is a lower bound and excludes the rows named in the table footnotes and in its own footer (D-061). Figure 8 stacks the all-rows total by the register row of each work's earliest counting event, merging rows below 1,000 works over the whole period into `Other`
 
 Extraction is idempotent: raw HTTP responses are immutable
 (`data/raw/<source>/<scope>/<run_id>/<walk_id>/page_<n>/attempt_<k>.*`; the
@@ -242,7 +294,7 @@ totals sum to both probes.
 Sciety follows continuation links
 until exhaustion, independently of Crossref's total check (D-034).
 
-Stages 4, 5 and 7 read only local files (interim CSVs, run manifest, register).
+Stages 6, 7 and 9 read only local files (interim CSVs, run manifest, register).
 They derive each row's technical state from the run manifest: a row is
 analysed only when every primary scope has a selected complete walk;
 cross-check scopes never block a row but are required for
@@ -271,8 +323,9 @@ A first-public-posting row whose eligibility event names `posted-content`
 (eLife Reviewed Preprints, Access Microbiology) admits a work only through a
 posted-content record; journal-article-only stems are excluded as
 `no_posting_record`, and `register_summary.csv` counts the eligible range
-only (`n_works_outside_eligible_range`; D-060). ResearchHub is
-scheduled for reassessment when the documentation stabilises, before release freeze (D-033).
+only (`n_works_outside_eligible_range`; D-060). ResearchHub was
+reassessed (D-089) and is in the register as the row
+`researchhub_funding_proposals` (`not_machine_readable`).
 
 ## Repository layout
 
@@ -282,25 +335,35 @@ config/      platforms.yaml|csv, excluded_candidates.yaml|csv, classification_sc
 docs/        analysis_plan.md, data_dictionary.md, decisions.md, limitations.md,
              register_construction.md (how the candidate list was assembled),
              zenodo_description.md (description text for the archive record),
+             search_log.csv and candidate_log.csv (the search for register
+             candidates and its outcomes),
              reviews/ (responses to the external review and the internal
              pre-submission review, 2026-11-05)
 src/         run_pipeline.py; common/ (config, register, identifiers, log, dates,
              http, raw_store, manifest, walk, interim, eligibility, aggregates,
-             correspondence, preprint_pairs),
+             correspondence, preprint_pairs, cross_row_pairs, run_state,
+             windows, windowed_walk),
              extract/ (selectors, crossref_common, crossref_works,
-             crossref_peer_reviews, sciety_evaluations, openalex_diagnostics),
+             crossref_peer_reviews, sciety_evaluations, joss_catalogue,
+             wikiversity_reviewed, openalex_diagnostics),
              normalise/, analyse/, report/
 tools/       audit_text.py (repository text audit), check_register_prefixes.py
              (owner-prefix and member check of the register against Crossref),
              check_walk_shape.py (post-run cursor-walk shape check against the
              walk manifests and the local raw store; Sciety index coverage),
-             append_dq_rows.py (inserts preset rows into the data-quality log)
+             append_dq_rows.py (inserts preset rows into the data-quality log),
+             build_release_archive.py (builds the release archive and its
+             checksums), check_f1000_early_years.py, datacite_probe.py and
+             datacite_offline_check.py (checks cited in docs/decisions.md)
 tests/       pytest suite and fixtures
 data/        raw/ (outside Git), interim/ (outside Git), processed/, manifests/
              (walk manifests per run; probes/ with one-off probe outputs cited
              in docs/decisions.md)
 reports/     tables/, figures/, CHECKSUMS.txt
 logs/        extraction_<run_id>.jsonl (outside Git)
+(root)       README.md, CITATION.cff, LICENSE, LICENSE-DATA, datapackage.json
+             (machine-readable schema of the CSV tables), pyproject.toml,
+             requirements.txt, requirements-lock.txt
 ```
 
 ## Data availability
@@ -308,67 +371,53 @@ logs/        extraction_<run_id>.jsonl (outside Git)
 The repository tracks configuration, documentation, the data-quality log,
 the page manifests, the published tables and figures and `reports/CHECKSUMS.txt`
 (D-056). Harvested records are not tracked: for each run they are deposited
-as a release archive. Release 1.5.0 deposits the S13-validated snapshot of
-`run_20261102_01` (data baseline 9affb3c) as
-`prc-platform-dataset_run_20261102_01_v1.5.0.zip` (102,104,909 bytes): 636
-payload files — `data/interim/*` (97 CSV files plus `.gitkeep`),
+as a release archive. Release 1.6.0 deposits the S13-validated snapshot of
+`run_20261201_01` as `prc-platform-dataset_run_20261201_01_v1.6.0.zip`:
+the interim files `data/interim/*`, the record files
 `data/processed/records_*.csv`, `works_included.csv`,
-`normalisation_summary.json`, `analysis_manifest.json` (45 files) and a copy
-of `data/manifests/run_20261102_01/` (493 files) — plus `SHA256SUMS.txt`
-with the digest of each file (637 ZIP members). The same sums and the sum of
-the archive itself are in
-`reports/release_archive_run_20261102_01_v1.5.0.sha256`. Archive SHA-256:
-`da814ac04d985971bf1e6e77191cd3e84d60a5659a38a0bed04fac1e9aa01dbe`.
+`normalisation_summary.json`, `analysis_manifest.json` and a copy of
+`data/manifests/run_20261201_01/`, plus `SHA256SUMS.txt` with the digest
+of each file. The data-quality log is kept in the repository only.
 Zenodo DOI of this archive:
-[10.5281/zenodo.24015301](https://doi.org/10.5281/zenodo.24015301)
+[10.5281/zenodo.24815426](https://doi.org/10.5281/zenodo.24815426)
 (reserved; resolves once the record is published); all versions of the
 dataset: [10.5281/zenodo.23812672](https://doi.org/10.5281/zenodo.23812672).
-The archive was built by `tools/build_release_archive.py` against the S13
-evidence of 9affb3c: snapshot and evidence hashes checked before and after
-the build, the ZIP re-extracted and every payload hash verified.
+The archive is built by `tools/build_release_archive.py` against the S13
+evidence of the data baseline: snapshot and evidence hashes are checked
+before and after the build, the ZIP is re-extracted and every payload hash
+is verified.
 
-The archive deposited on 2026-11-02 for the same run
-(`prc-platform-dataset_run_20261102_01.zip`, 631 files, SHA-256
-`a1783244b25b202ac1f824a7f454ec31f96631569746270f41dfb55a291bf627`,
-[10.5281/zenodo.23891928](https://doi.org/10.5281/zenodo.23891928); deposit
-recorded in 4a9c1d4, documented code baseline d0b4806) is superseded by
-this one and remains unchanged. The archive of the preceding run,
-`run_20261027_01`, remains available under
-[10.5281/zenodo.23812673](https://doi.org/10.5281/zenodo.23812673).
-
-Between the two archives of `run_20261102_01`, 605 files are identical, 5
-are added and 26 changed; none is removed. Added:
-`crossref_works__jmirx_bio.csv`, `records_jmirx_bio.csv` and the three
-JMIRx Bio page manifests (D-072). Changed: `crossref_works__f1000research.csv`
-and `records_f1000research.csv` (+545 records in the early DOI form, +422
-canonical works, D-067); `crossref_works__jmirx_med.csv` and
-`records_jmirx_med.csv` (companion flags, same line count, D-050 note of
-2026-11-05); nineteen record files that lose 118,448 duplicated relation
-lines (D-074; the eighteen F1000-infrastructure rows and Copernicus);
-`works_included.csv` (+474 lines); the run manifest and the two processed
-JSON summaries (D-066, D-071, D-072). The three header-only carryovers from
-`run_20261027_01` — `crossref_peer_reviews__jmirx_med.csv`,
-`crossref_peer_reviews__unattributed__10.2196.csv` and
-`crossref_works__rapid_reviews_infectious_diseases.csv` — contain no data
-records and have no output binding in the selected `run_20261102_01` replay
-(D-050 removes the JMIR peer-review scope; RRID uses Sciety as primary and
-Crossref peer-review records as a cross-check); they are retained
-unchanged and verified by digest rather than rebuilt. The 1.5.0 archive
-uses `/` member names, a fixed member timestamp and sorted members; the
-2026-11-02 archive used backslash member names.
+The archives of the preceding runs remain available and unchanged:
+`run_20261102_01` under
+[10.5281/zenodo.24015301](https://doi.org/10.5281/zenodo.24015301) (its
+first deposit, of 2026-11-02, under
+[10.5281/zenodo.23891928](https://doi.org/10.5281/zenodo.23891928)) and
+`run_20261027_01` under
+[10.5281/zenodo.23812673](https://doi.org/10.5281/zenodo.23812673). How
+the two archives of `run_20261102_01` differ is recorded in the note of
+2026-11-06 to D-056 in `docs/decisions.md`.
 
 ## Licensing
 
 - `LICENSE` — MIT License; applies to the code in `src/`, `tools/` and
-  `tests/`.
+  `tests/`, to the scripts kept under `data/probes/` and to
+  `pyproject.toml`, `requirements.txt` and `requirements-lock.txt`.
 - `LICENSE-DATA` — Creative Commons Attribution 4.0 International (CC BY 4.0);
-  applies to `config/`, `data/processed/`, `reports/` and `docs/`.
+  applies to `config/`, `data/processed/`, `data/manifests/`, `reports/`
+  and `docs/`, to the probe outputs under `data/probes/` and to
+  `README.md`, `CITATION.cff` and `datapackage.json`.
+- The probe outputs under `data/probes/` hold metadata read from the
+  sources that each probe names; CC BY 4.0 applies to the compilation,
+  not to the source metadata as such.
 - Raw HTTP responses under `data/raw/` are not part of the repository; when
   shared, they carry the source terms recorded in `config/sources.yaml`
-  (Crossref REST API, Sciety).
+  (Crossref REST API, Sciety, JOSS catalogue, Wikiversity, Wikidata,
+  OpenAlex).
 - The interim and record files in the release archive are derived from
-  Crossref metadata (CC0 / no restriction, per `config/sources.yaml`) and
-  from Sciety docmap identifiers, dates and URLs; CC BY 4.0 applies to the
+  Crossref metadata (CC0 / no restriction, per `config/sources.yaml`),
+  from Sciety docmap identifiers, dates and URLs, from JOSS catalogue
+  entries (DOI, title, dates, state) and from Wikiversity page titles,
+  Wikidata item ids and DOIs; CC BY 4.0 applies to the
   compilation and to the derived fields, not to the source metadata as
   such (`docs/zenodo_description.md` carries the same statement for the
   archive record).
@@ -380,8 +429,8 @@ Citation metadata is in `CITATION.cff`. Source code and documentation:
 archive of each run is on Zenodo (see Data availability). The dataset is a supplement to the seminar presentation listed there under
 `references` (`isSupplementTo`; seminar page with the recording:
 <https://www.universiteitleiden.nl/en/events/2026/09/crossing-the-chasm-the-publish-review-curate-model-and-the-future-of-peer-review>);
-the dataset DOI 10.5281/zenodo.24015301 and the publication date
-2026-11-07 of the 1.5.0 archive are recorded in `CITATION.cff`.
+the dataset DOI 10.5281/zenodo.24815426 and the publication date
+2026-12-04 of the 1.6.0 archive are recorded in `CITATION.cff`.
 
 ## Authorship and tooling
 
@@ -417,19 +466,18 @@ discussion for individually verified journals. Full statement:
 2. Verification of the extracted counts directly with the platforms
    (per-platform data confirmation).
 3. OpenAlex as a diagnostic source (D-066). Two of the three permitted
-   uses ran in `run_20261102_01` as the `openalex_diagnostics` stage: the
-   per-row volume check (32 rows resolved by counting-record DOI, one
-   `openalex_volume_check` row each; 31 before the JMIRx Bio scope was
-   walked, D-072) and the Gates Open Research–VeriXiv
-   pair signal on the D-041 residual (one `openalex_pair_signal` row; 0
-   shared OpenAlex work ids); both leave rows in the data-quality log only. Still
-   open: source-level yearly counts (`openalex.source_ids` is empty in
-   1.5.0, as in the 2026-11-02 deposit — deferred because the OpenAlex source of a merged Copernicus
-   record is the final article, D-066 follow-up 2), and the topic, country
-   and citation enrichment for the article, which is done outside the
-   release pipeline on the CWTS OpenAlex dump and will be recorded by one
-   preset data-quality row naming the snapshot. OpenAlex never enters a
-   record file, table or figure.
+   uses run as the `openalex_diagnostics` stage: the per-row volume check
+   (rows resolved by counting-record DOI, one `openalex_volume_check` row
+   each) and the Gates Open Research–VeriXiv pair signal on the D-041
+   residual (one `openalex_pair_signal` row). `run_20261201_01` left 35
+   rows of the first kind and one of the second; both leave rows in the
+   data-quality log only. Still open: source-level yearly counts (deferred
+   because the OpenAlex source of a merged Copernicus record is the final
+   article, D-066 follow-up 2), and the topic, country and citation
+   enrichment for the article, which is done outside the release pipeline
+   on the CWTS OpenAlex dump and will be recorded by one preset
+   data-quality row naming the snapshot. OpenAlex never enters a record
+   file, table or figure.
 4. Extension of the platform register with additional attributes describing
    outputs and review-transparency features of each platform.
 5. Review of the Gates Open Research / VeriXiv pairs after the first
@@ -443,10 +491,11 @@ discussion for individually verified journals. Full statement:
 6. Access Microbiology coverage start: resolved by `run_20261102_01` 
   (D-017, D-060); the start is re-derived from every complete run, and a run 
   without qualifying events would return the row to `unknown_scope`.
-7. Generalised preprint–article pairing: extend D-041 to `has-preprint`
-   on eLife Reviewed Preprint records (and the matching `is-version-of`
-   assertions) so that the 105 cross-row pairs of DQ-019 are counted once
-   in the deduplicated tables (D-068).
+7. Generalised preprint–article pairing: implemented (D-092). The 106
+   cross-row pairs of `run_20261201_01` (104 of them with a work of eLife
+   Reviewed Preprints) are counted once in the deduplicated tables; each
+   pair has one line in `cross_platform_overlap.csv`, with the other
+   identifier in `paired_work_id`. Row series are unchanged.
 8. Three indicator families instead of one group sum: public posting,
    public evaluation and curation outputs measured separately per series,
    so that group comparisons no longer add posting, evaluation and

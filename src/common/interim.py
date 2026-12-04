@@ -27,6 +27,18 @@ SCIETY_EVALUATION_COLUMNS = [
     "evaluation_url", "evaluation_doi", "evaluation_date", "evaluation_type", "retrieved_at_utc",
     "platform_id", "walk_id", "page", "accepted_attempt",
 ]
+# One line per record of the catalogue of published papers; dates are UTC calendar days.
+JOSS_WORK_COLUMNS = [
+    "doi", "doi_original", "title", "state", "submitted_at", "published_at", "retrieved_at_utc",
+    "platform_id", "walk_id", "page", "accepted_attempt", "doi_flag",
+]
+# One line per reviewed work of the journals of a row counted from Wikiversity.  ``dois`` holds every DOI
+# stated by the Wikidata item; ``doi`` and ``issued`` come from the Crossref record chosen among them, and
+# ``issued`` keeps the precision of that record (YYYY, YYYY-MM or YYYY-MM-DD).  Only ``state`` = matched is counted.
+WIKIVERSITY_WORK_COLUMNS = [
+    "page_title", "journal", "item_id", "dois", "doi", "doi_original", "title", "state", "issued",
+    "retrieved_at_utc", "platform_id", "walk_id", "page", "accepted_attempt", "doi_flag",
+]
 
 
 def resolve_interim_root(explicit: str | os.PathLike[str] | None = None) -> Path:

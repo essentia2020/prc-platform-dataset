@@ -19,14 +19,15 @@ def test_register_only_rows_are_blank_in_every_table(pipeline_outputs):
 
 
 def test_provisional_row_is_excluded_from_headline_tables(pipeline_outputs, tmp_path):
-    # No register row is provisional since D-071; the gate is exercised on a copy of the register.
+    # Some register_only rows are provisional (D-082 and later row rulings); the gate is exercised on a copy with a quantified row flagged.
     from copy import deepcopy
     from src.analyse import build_aggregates
     from src.common.config import load_sources_config
     from src.common.log import JsonlLogger
     from src.common.interim import read_csv
     out = pipeline_outputs
-    assert not [str(p["row_id"]) for p in out.platforms if p.get("provisional")]
+    assert [str(p["row_id"]) for p in out.platforms if p.get("provisional")] == ["episciences_published_review_reports", "orvium", "journal_of_the_academy_of_public_health",
+                                                                                 "grassroots_journals", "wikijournal"]
     platforms = deepcopy(out.platforms)
     next(r for r in platforms if r["row_id"] == "verixiv")["provisional"] = True
     logger = JsonlLogger(out.run_config.run_id, log_dir=tmp_path / "logs")

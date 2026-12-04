@@ -19,24 +19,7 @@
 
 excluded_candidates:
 
-  - candidate_id: screenit
-    candidate_name: "ScreenIT (Automated Screening Working Group)"
-    operator: "Automated Screening Working Group"
-    candidate_type: automated_screening_pipeline
-    failed_criterion: 2
-    comparator: false
-    verification_status: verified
-    reason: >-
-      Outputs are reports of an automated screening pipeline (tool-based
-      checks for reporting and transparency problems) applied to COVID-19
-      preprints; the group page describes tools and a pipeline, not human
-      peer evaluation or curation. Activity visible on Sciety is dated 2020.
-      Exclusion as automated screening rather than peer evaluation is
-      approved in D-026.
-    machine_readable_source: sciety
-    evidence_url:
-      - https://sciety.org/groups/screenit
-    verified_on: "2026-10-20"
+  # ---- Conventional pre-publication-review venues kept as comparators, and other candidates failing criterion 1 ----
 
   - candidate_id: gigascience
     candidate_name: "GigaScience"
@@ -46,15 +29,17 @@ excluded_candidates:
     comparator: true
     verification_status: verified
     reason: >-
-      Journal with open (signed, published) peer review conducted before the
-      acceptance decision; the publicly available report follows and does not
-      precede the editorial decision. Posting of reviews to preprints via
-      Sciety does not change the pre-publication sequence of the journal
-      workflow. Kept as a comparator.
+      Journal with single-anonymised peer review (reviewer identities are not
+      disclosed to the submitting researchers) conducted before the acceptance
+      decision; the review reports are published only with the accepted
+      article and posting a preprint is optional. Posting of reviews to
+      preprints via Sciety does not change the pre-publication sequence of the
+      journal workflow. Kept as a comparator.
     machine_readable_source: sciety
     evidence_url:
       - https://sciety.org/groups/gigascience/about
-    verified_on: "2026-10-20"
+      - https://academic.oup.com/gigascience/pages/editorial_policies_and_reporting_standards
+    verified_on: "2026-11-20"
 
   - candidate_id: gigabyte
     candidate_name: "GigaByte"
@@ -64,34 +49,140 @@ excluded_candidates:
     comparator: true
     verification_status: verified
     reason: >-
-      Data-journal with open, non-anonymous peer review before acceptance;
-      reviewer names and reports are published with the accepted article.
-      Review precedes and gates publication, so the journal fails the
-      publish-first criterion. Kept as a comparator.
-    machine_readable_source: crossref
+      Journal with open, non-anonymous peer review before acceptance. The
+      journal promotes a "release then review" model and states that it
+      mandates the use of preprint servers, but allows the details of a
+      preprint to be provided to the editors "at the latest during peer
+      review"; reviewer names and reports are published with the accepted
+      article as its pre-publication history. In 20 articles read on
+      2026-11-20 a preprint was named for every article; its first version
+      preceded submission in 3 articles, followed submission in 14 and could
+      not be dated in 3. Review precedes and gates publication in the journal.
+      Kept as a comparator.
+    machine_readable_source: sciety
     evidence_url:
+      - https://gigabytejournal.com/editorial-policies
+      - https://gigabytejournal.com/information-for-authors
       - https://gigabytejournal.com/reviewer-information
-    verified_on: "2026-10-20"
+    verified_on: "2026-11-20"
 
   - candidate_id: peerj
     candidate_name: "PeerJ"
-    operator: "PeerJ Inc."
+    operator: "PeerJ (part of Taylor & Francis Group)"
     candidate_type: journal_transparent_review
     failed_criterion: 1
     comparator: true
     verification_status: verified
     reason: >-
-      Conventional pre-publication review with optional publication of the
-      review history alongside the accepted article (transparent review).
-      PeerJ Preprints stopped accepting submissions at the end of 2019. The
-      evaluation does not follow a publish-first sequence. Kept as a
-      comparator.
-    machine_readable_source: sciety
+      Conventional pre-publication review with publication of the review
+      history alongside the accepted article. Two descriptions of that
+      publication were found: the group page on Sciety presents it as the
+      choice of the authors, taken for more than 80% of articles (read
+      2026-11-15), and the PeerJ site states that all reviewer reports,
+      decision letters and author responses are published alongside the
+      article (read 2026-11-20). Reviews receive DOIs. PeerJ Preprints stopped
+      accepting submissions at the end of 2019. The evaluation does not follow
+      a publish-first sequence. Kept as a comparator.
+    machine_readable_source: both
     evidence_url:
       - https://sciety.org/groups/peerj/about
-    verified_on: "2026-10-20"
+      - https://peerj.com/benefits/review-history-and-peer-review/
+    verified_on: "2026-11-20"
 
-  # ---- Candidates named in the limitations list; assessed under D-028 ----
+  - candidate_id: research_ideas_and_outcomes
+    candidate_name: "Research Ideas and Outcomes (RIO): article types with mandatory pre-publication review"
+    operator: "Pensoft Publishers"
+    candidate_type: journal_open_review
+    failed_criterion: 1
+    comparator: true
+    verification_status: verified
+    reason: >-
+      Eight article types of the journal (research and review articles,
+      methods, data and software descriptions and others) are not published
+      without two positive reviews or the endorsement of a journal editor;
+      posting a preprint is the choice of the submitting researcher. The
+      article types published without mandatory pre-publication review are a
+      register row (rio_voluntary_review). Kept as a comparator.
+    machine_readable_source: none
+    evidence_url:
+      - https://publish-review-curate.org/members/
+      - https://riojournal.com/about
+    verified_on: "2026-11-20"
+
+  - candidate_id: peerage_of_science
+    candidate_name: "Peerage of Science"
+    operator: "Peerage of Science"
+    candidate_type: journal_independent_review_service
+    failed_criterion: 1
+    comparator: true
+    verification_status: verified
+    reason: >-
+      Journal-independent review service, no longer operating. Archived copies
+      of the service's own site (FAQ and examples of reviews captured on
+      2017-01-13, "How it works" captured on 2017-01-12) describe closed
+      review of unpublished manuscripts under a non-disclosure agreement. The
+      live site did not open on 2026-11-15. Kept as a comparator.
+    machine_readable_source: none
+    evidence_url:
+      - https://web.archive.org/web/20170113014336/https://www.peerageofscience.org/faq/
+      - https://web.archive.org/web/20170113093920/https://www.peerageofscience.org/review/review-examples/
+      - https://web.archive.org/web/20170112212115/https://www.peerageofscience.org/how-it-works/
+    verified_on: "2026-11-16"
+
+  - candidate_id: embo_press
+    reassess_by: reviewed_preprint_flow_examined
+    candidate_name: "EMBO Press journals"
+    operator: "EMBO Press"
+    candidate_type: journal_transparent_review
+    failed_criterion: 1
+    comparator: true
+    verification_status: verified
+    reason: >-
+      Four journals with transparent peer review: the review process file with
+      the referee reports, the replies of the authors and the editorial
+      decisions is published with the accepted article. Posting a preprint is
+      encouraged, not required. In ten articles of 2023-2025 selected because
+      a preprint preceded submission, eight review process files held reports
+      commissioned by the journal, one a transfer from Review Commons and one
+      a transfer from another journal. Reviews transferred from Review Commons
+      are counted in the Review Commons row. Not examined: the journals also
+      invite the submitting researchers to request that the reports be posted
+      on the preprint before revision or publication ("validated reviewer
+      reports"); the size of that flow is unknown, and it would be assessed as
+      a separate candidate. Kept as a comparator.
+    machine_readable_source: none
+    evidence_url:
+      - https://link.springer.com/partners/embo-press/editorial-policies
+      - https://www.embopress.org/transparent-process
+      - https://static-content.springer.com/esm/art%3A10.1038%2Fs44320-024-00021-0/MediaObjects/44320_2024_21_MOESM13_ESM.pdf
+    verified_on: "2026-11-20"
+
+  - candidate_id: iberomyrmex
+    candidate_name: "Iberomyrmex (bulletin of the Iberian Association of Myrmecology)"
+    operator: "Asociación Ibérica de Mirmecología"
+    candidate_type: journal_open_review
+    failed_criterion: 1
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Annual bulletin whose open reviews are deposited in the review
+      collection of the DIGITAL.CSIC repository. The four reviews found
+      (September to December 2025) are attached to publisher's versions of
+      published articles; no preprint posted before review was found. Open
+      review is voluntary according to the web instructions for authors and
+      required for original articles according to the PDF instructions. On
+      2026-11-19 a review existed for 4 of the 13 items of the journal
+      collection and for neither of the two most recent items. Reassess if
+      reviews appear for articles of the 2026 volume or if a preprint posted
+      before review is found.
+    machine_readable_source: none
+    evidence_url:
+      - https://iberomyrmex.mirmiberica.org/en
+      - https://iberomyrmex.mirmiberica.org/en/author-instructions
+      - https://digital.csic.es/handle/10261/400813
+    verified_on: "2026-11-19"
+
+  # ---- Candidates without a public evaluation or curation output of their own (criterion 2) ----
 
   - candidate_id: embo_early_evidence_base
     candidate_name: "EMBO Press — Early Evidence Base"
@@ -101,14 +192,19 @@ excluded_candidates:
     comparator: false
     verification_status: verified
     reason: >-
-      Aggregates reviewed preprints and their DocMaps from other services
-      (for example Review Commons) and does not itself produce evaluation or
+      Aggregates reviewed preprints and their DocMaps from other services (for
+      example Review Commons) and does not itself produce evaluation or
       curation outputs attributable to it; counting it would duplicate rows
-      already in the register (D-028).
+      already in the register (D-028). It is used as a diagnostic source only
+      (D-065): on 2026-11-20 its filter for PeerRef showed 31 reviewed
+      preprints with evaluation dates from 2021-10-27 to 2023-07-11. No terms
+      of use for the aggregated data were found on the pages read.
     machine_readable_source: none
     evidence_url:
       - https://eeb.embo.org/about
-    verified_on: "2026-10-20"
+      - https://eeb.embo.org/refereed-preprints?reviewedBy=peer%20ref
+    verified_on: "2026-11-20"
+
   - candidate_id: pubpeer
     candidate_name: "PubPeer"
     operator: "The PubPeer Foundation"
@@ -117,246 +213,1038 @@ excluded_candidates:
     comparator: false
     verification_status: verified
     reason: >-
-      Post-publication commenting platform ("the online journal club")
-      whose content is created by its users; the about page describes no
-      structured review or curation output attributable to the service, no
-      DOIs for comments and no Crossref or Sciety record. The same
+      Post-publication commenting platform whose content is created by its
+      users. The FAQ states that "PubPeer does not review comments
+      scientifically"; moderation checks conformity with the guidelines, and
+      no structured review or curation output is issued in the name of the
+      service. Reviews that other services post on PubPeer as part of their
+      own process are counted in the rows of those services. The same
       operator's Peeriodicals service, which does publish solicited reviews
       and editorial decisions, is a register row (D-028).
     machine_readable_source: none
     evidence_url:
       - https://pubpeer.com/static/about
-    verified_on: "2026-10-20"
-  - candidate_id: researchhub
-    reassess_by: documentation_stabilised_before_release_freeze
-    candidate_name: "ResearchHub / ResearchHub Journal"
-    operator: "ResearchHub Foundation"
-    candidate_type: incentivised_peer_review_marketplace
-    failed_criterion: 3
+      - https://pubpeer.com/static/faq
+    verified_on: "2026-11-20"
+
+  - candidate_id: hypothesis_journal_clubs
+    candidate_name: "Hypothesis (annotation tool) and journal clubs built on it"
+    operator: "Hypothesis"
+    candidate_type: annotation_journal_clubs
+    failed_criterion: 2
     comparator: false
     verification_status: verified
     reason: >-
-      The platform's own pages describe two different workflows on the
-      verification date: one journal page states that every submission is
-      immediately available as a preprint and that unblinded, paid reviews
-      are published before a version of record; the current journal page
-      and the peer-review page describe a registered-reports journal whose
-      paid public reviews address funding proposals before data collection.
-      The evaluated object (a proposal, not a public research work) and the
-      sequence cannot be classified consistently from the platform's own
-      documentation, so criterion 3 fails in this pass (D-028). Re-assess
-      when the documentation stabilises.
-    machine_readable_source: none
-    evidence_url:
-      - https://www.researchhub.com/researchhub-journal
-      - https://www.researchhub.com/journal
-      - https://www.researchhub.com/peer-review
-    verified_on: "2026-10-20"
-  - candidate_id: hypothesis_journal_clubs
-    candidate_name: "hypothes.is-based preprint journal clubs"
-    operator: "various"
-    candidate_type: annotation_journal_clubs
-    failed_criterion: null
-    comparator: false
-    verification_status: not_verifiable
-    reason: >-
-      Heterogeneous set of journal clubs annotating preprints with
-      hypothes.is; no single operator, no service-level documentation and no
-      machine-readable record in Crossref or Sciety outside groups already
-      in the register. Not verifiable as a platform.
+      Annotation tool. It issues no evaluations in its own name, and its site
+      names journal clubs only as one use of the tool ("personal note taking,
+      pre- and post-publication discussion, journal clubs"). A journal club
+      with an operator of its own and a described process is assessed as a
+      separate candidate; Preprint Club is a register row.
     machine_readable_source: none
     evidence_url:
       - https://web.hypothes.is/
-    verified_on: "2026-10-20"
+      - https://web.hypothes.is/research/
+    verified_on: "2026-11-20"
 
   - candidate_id: episciences
-    candidate_name: "Episciences overlay journals"
+    candidate_name: "Episciences (platform of overlay journals)"
     operator: "CCSD (CNRS, Inria, INRAE)"
     candidate_type: overlay_journal_platform
-    failed_criterion: null
+    failed_criterion: 2
     comparator: false
-    verification_status: not_verifiable
+    verification_status: verified
     reason: >-
-      Overlay journals on preprint repositories. The platform's about page
-      retrieved in this pass does not describe the review sequence, and the
-      documentation site did not respond on the verification date. Expected
-      to fail criterion 1 or 2 (confidential review before overlay
-      acceptance, reports not published) but this is not verified on the
-      platform's own pages; re-check in a later pass.
+      Platform of overlay journals. A preprint in an open repository is
+      deposited before submission and evaluation, so the publish-first
+      sequence holds at platform level; publication of the review reports is
+      left to each journal ("Each overlay journal can choose to make the
+      expert reports accessible"), so a public evaluation output is not
+      guaranteed at platform level. Journals that publish their reports are
+      counted in the register row episciences_published_review_reports.
     machine_readable_source: none
     evidence_url:
-      - https://www.episciences.org/en/about/
-    verified_on: "2026-10-20"
-  - candidate_id: researchers_one
-    candidate_name: "Researchers.One"
-    operator: "Researchers.One"
-    candidate_type: publish_first_platform
-    failed_criterion: 3
-    comparator: false
-    verification_status: not_verifiable
-    reason: >-
-      The about page returned a 404 error at verification; the workflow
-      cannot be verified on the platform's own website.
-    machine_readable_source: none
-    evidence_url:
-      - https://researchers.one/about
-    verified_on: "2026-10-20"
+      - https://www.episciences.org/publishing-model/
+      - https://www.ccsd.cnrs.fr/en/episciences-en/
+      - https://doc.episciences.org/
+    verified_on: "2026-11-20"
 
-  - candidate_id: sinai_immunology_review_project
-    candidate_name: "Sinai Immunology Review Project"
-    operator: "Icahn School of Medicine at Mount Sinai"
-    candidate_type: community_preprint_review
-    failed_criterion: 3
-    comparator: false
-    verification_status: not_verifiable
-    reason: >-
-      Community review of COVID-19 immunology preprints (2020). The project
-      domain did not resolve on the verification date, so the workflow
-      cannot be verified on the project's own website; no Sciety group or
-      Crossref peer-review deposits are known.
-    machine_readable_source: none
-    evidence_url:
-      - https://www.sinai-immunology-review-project.org/
-    verified_on: "2026-10-20"
   - candidate_id: preprint_server_comments
     candidate_name: "bioRxiv / medRxiv comment sections"
-    operator: "Cold Spring Harbor Laboratory"
+    operator: "openRxiv (founded by Cold Spring Harbor Laboratory)"
     candidate_type: preprint_comments
     failed_criterion: 2
     comparator: false
     verification_status: verified
     reason: >-
-      Unstructured reader comments on preprint servers are not evaluation or
-      curation outputs attributable to a service and are not exposed as
-      Crossref peer-review records or Sciety evaluations.
+      Comments are written by readers through Disqus. The servers allow
+      preprint reviews to be submitted as comments (without the names of the
+      journal, the reviewer and the editor) but do not commission, approve or
+      issue them in their own name; moderation (24 to 48 hours) applies rules
+      of conduct and is not an evaluation of the work. Reviews of journals and
+      review services shown in the "Reviews and Context" panel are outputs of
+      those organisations and are counted in their rows; reviews of an
+      organised project posted as comments are counted in the row of that
+      project (Sinai Immunology Review Project). The operator is a separate
+      record (openrxiv).
     machine_readable_source: none
     evidence_url:
       - https://www.biorxiv.org/about/FAQ
-    verified_on: "2026-10-20"
+      - https://www.medrxiv.org/about/FAQ
+    verified_on: "2026-11-20"
 
-  # ---- Pending candidates from the PRC Alliance members list (D-072) ----
-  # Member organisations of the Alliance (Implementers group) without a match
-  # by organisation name in either register file on 2026-11-05 and whose
-  # own site may describe an evaluation workflow. Not assessed against
-  # criteria 1-3 in this release; candidate_type and operator are
-  # placeholders (the member name) until the assessment.
+  - candidate_id: researchers_one
+    candidate_name: "Researchers.One"
+    operator: "Researchers.One"
+    candidate_type: publish_first_platform
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Articles are "immediately made publicly available for download and
+      review", so the publish-first sequence holds. Review in the description
+      of the service is public comment in the "Conversations" section below
+      the article, open to any registered user; no structure, requirements for
+      reviewers, identifiers or assessment issued in the name of the service
+      are described. On 2026-11-16 the comments under two articles read were
+      not reviews (two articles only; the share of articles with substantive
+      reviews was not measured). The terms also mention submission "for public
+      or traditional/private review". Reassess if journals or communities on
+      the platform issue decisions or selections in their own name: that would
+      be a separate candidate.
+    machine_readable_source: none
+    evidence_url:
+      - https://researchers.one/faqs
+      - https://researchers.one/terms
+    verified_on: "2026-11-16"
+
   - candidate_id: openrxiv
     candidate_name: "openRxiv"
     operator: "openRxiv"
-    candidate_type: pending_assessment
-    failed_criterion: null
+    candidate_type: preprint_server_operator
+    failed_criterion: 2
     comparator: false
-    verification_status: pending
+    verification_status: verified
     reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
+      Non-profit operator of the preprint servers bioRxiv and medRxiv. It
+      hosts preprints and displays reviews issued by journals and review
+      services, which are outputs of those organisations and are counted in
+      their rows; it issues no evaluation or curation output in its own name.
+      Reader comments on the two servers are a separate record
+      (preprint_server_comments).
+    machine_readable_source: none
     evidence_url:
       - https://publish-review-curate.org/members/
       - https://openrxiv.org/
-    verified_on: "2026-11-05"
-  - candidate_id: research_ideas_and_outcomes
-    candidate_name: "Research Ideas and Outcomes (RIO)"
-    operator: "Research Ideas and Outcomes (RIO)"
-    candidate_type: pending_assessment
-    failed_criterion: null
-    comparator: false
-    verification_status: pending
-    reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
-    evidence_url:
-      - https://publish-review-curate.org/members/
-      - https://riojournal.com/
-    verified_on: "2026-11-05"
-  - candidate_id: replication_research
-    candidate_name: "Replication Research"
-    operator: "Replication Research"
-    candidate_type: pending_assessment
-    failed_criterion: null
-    comparator: false
-    verification_status: pending
-    reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
-    evidence_url:
-      - https://publish-review-curate.org/members/
-      - https://www.replicationresearch.org
-    verified_on: "2026-11-05"
-  - candidate_id: the_scientific_review
-    candidate_name: "The Scientific Review"
-    operator: "The Scientific Review"
-    candidate_type: pending_assessment
-    failed_criterion: null
-    comparator: false
-    verification_status: pending
-    reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
-    evidence_url:
-      - https://publish-review-curate.org/members/
-      - https://thescientificreview.org/community-standards/prc
-    verified_on: "2026-11-05"
-  - candidate_id: knowledge_commons
-    candidate_name: "Knowledge Commons"
-    operator: "Knowledge Commons"
-    candidate_type: pending_assessment
-    failed_criterion: null
-    comparator: false
-    verification_status: pending
-    reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
-    evidence_url:
-      - https://publish-review-curate.org/members/
-      - https://hcommons.org/
-    verified_on: "2026-11-05"
+    verified_on: "2026-11-20"
+
   - candidate_id: openscholar
-    candidate_name: "OpenScholar"
-    operator: "OpenScholar"
-    candidate_type: pending_assessment
-    failed_criterion: null
+    candidate_name: "Open Scholar"
+    operator: "Open Scholar"
+    candidate_type: advocacy_and_development_group
+    failed_criterion: 2
     comparator: false
-    verification_status: pending
+    verification_status: verified
     reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
+      Independent group of academics that published the Independent Peer
+      Review Manifesto (2013). According to an announcement of the society
+      that publishes the journal Psicologica, it coordinated the open peer
+      review module of DIGITAL.CSIC and the model of that journal, but it
+      issues no evaluations in its own name. The module and the journal are
+      register rows; its LIBRE project is a separate record (libre).
+    machine_readable_source: none
     evidence_url:
       - https://publish-review-curate.org/members/
       - https://openscholar.info/manifesto/
-    verified_on: "2026-11-05"
-  - candidate_id: digital_csic
-    candidate_name: "DIGITAL.CSIC"
-    operator: "DIGITAL.CSIC"
-    candidate_type: pending_assessment
-    failed_criterion: null
-    comparator: false
-    verification_status: pending
-    reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
-    evidence_url:
-      - https://publish-review-curate.org/members/
-      - https://digital.csic.es/
-    verified_on: "2026-11-05"
+    verified_on: "2026-11-20"
+
   - candidate_id: openlab_ecuador
     candidate_name: "Openlab Ecuador"
-    operator: "Openlab Ecuador"
-    candidate_type: pending_assessment
-    failed_criterion: null
+    operator: "Fundación Openlab Ecuador"
+    candidate_type: open_innovation_organisation
+    failed_criterion: 2
     comparator: false
-    verification_status: pending
+    verification_status: verified
     reason: >-
-      identified from the PRC Alliance members list on 2026-11-05;
-      assessment deferred to the next release
-    machine_readable_source: unknown
+      Foundation for open innovation, open science and digital culture
+      (workshops, hackathons, training). The home page read on 2026-11-20
+      describes no evaluation of research works and no evaluation or curation
+      output.
+    machine_readable_source: none
     evidence_url:
       - https://publish-review-curate.org/members/
       - https://openlab.ec/
-    verified_on: "2026-11-05"
+    verified_on: "2026-11-20"
+
+  - candidate_id: qed_science_author_tool
+    candidate_name: "QED Science: tool for pre-submission review"
+    operator: "QED Science"
+    candidate_type: automated_review_tool
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Automated tool that reviews a manuscript or a proposal uploaded by
+      its owner. The operator describes it as "a private, pre-submission
+      tool": reports stay inside the account unless the owner downloads or
+      shares them, so no public evaluation output exists. The public catalogue
+      of the same operator is a register row (qed_science_the_one_percent).
+    machine_readable_source: none
+    evidence_url:
+      - https://www.qedscience.com/
+    verified_on: "2026-11-20"
+
+  # ---- Candidates that cannot be verified on their own pages ----
+
+  - candidate_id: libre
+    candidate_name: "LIBRE"
+    operator: "Open Scholar"
+    candidate_type: author_led_open_review_platform
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Platform for open peer review led by the submitting researcher,
+      announced by Open Scholar and no longer operating. The page of the
+      operator and an archived copy of the prototype (captured on 2014-07-06)
+      describe reviewing and DOIs for reviews, but no published review for
+      which a work, a date and an address can be named was found on the pages
+      read on 2026-11-20; the catalogue of articles is not preserved at the
+      address checked. Criterion 2 is therefore not confirmed; this does not
+      establish that no reviews existed.
+    machine_readable_source: none
+    evidence_url:
+      - https://openscholar.info/projects/libre/
+      - https://web.archive.org/web/20140706192824/http://www.lib-res.org/
+    verified_on: "2026-11-20"
+
+  - candidate_id: coscience
+    reassess_by: article_pages_with_reviews_read
+    candidate_name: "CoScience (formerly Self-Journal of Science)"
+    operator: "CoScience"
+    candidate_type: publish_first_platform
+    failed_criterion: 3
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      The home page read on 2026-11-16 presents the service and lists of
+      "self-journals" and articles but does not describe the review process. A
+      description exists in an article by the founder hosted on the platform,
+      which calls the platform a prototype; reviews under articles were not
+      examined. Reassess when two or three article pages with reviews and vote
+      counts are read.
+    machine_readable_source: none
+    evidence_url:
+      - https://www.sjscience.org/
+    verified_on: "2026-11-16"
+
+  # ---- Pending candidates, not assessed against criteria 1-3 in this release ----
+
+  - candidate_id: knowledge_commons
+    candidate_name: "Knowledge Commons"
+    operator: "Knowledge Commons"
+    candidate_type: scholarly_network_repository
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Open repository (KCWorks) of a scholarly network: any account holder
+      may deposit a work, and the administrators of a collection approve
+      works before they appear in it. The pages read on 2026-11-21 describe
+      no public evaluation or curation output for a work; approval into a
+      collection is admission, not an evaluation available to readers.
+    machine_readable_source: none
+    evidence_url:
+      - https://publish-review-curate.org/members/
+      - https://hcommons.org/
+      - https://support.hcommons.org/guides/kcworks/what-is-kcworks/
+    verified_on: "2026-11-21"
+
+  - candidate_id: repec_nep
+    candidate_name: "NEP (New Economics Papers), RePEc"
+    operator: "RePEc, a project of the Open Library Society"
+    candidate_type: announcement_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Announcement service of RePEc: subject editors filter new additions to
+      RePEc into edited reports by field, sent by e-mail and RSS and archived
+      on IDEAS. The pages read on 2026-11-23 show the selection of a working
+      paper into a report and no evaluation text for an individual paper;
+      selection into a report does not meet the conditions of criterion 2
+      (D-085). Recorded because the Open Library Society (RePEc) is listed
+      among the implementers of the PRC Alliance; no statement was found
+      that NEP is the only service of RePEc meant by that listing.
+    machine_readable_source: none
+    evidence_url:
+      - https://publish-review-curate.org/members/
+      - https://society.openlib.org/
+      - https://nep.repec.org/index.html
+      - https://ideas.repec.org/n/
+    verified_on: "2026-11-23"
+
+  - candidate_id: scipinion
+    candidate_name: "SciPinion"
+    operator: "SciPinion, LLC"
+    candidate_type: commissioned_expert_panel_service
+    failed_criterion: 1
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Commercial service that convenes expert panels for a sponsor. The
+      material given to a panel need not be a public work: the service names
+      reports, manuscripts, data summaries and raw data supplied by the
+      sponsor. Posting the results of a panel is an option at the sponsor's
+      discretion, so the evaluation is not public as a rule either. Four
+      panel pages are registered with Crossref as peer-review records
+      (prefix 10.63565), one DOI per panel; they review published papers or
+      the panel's own materials. Read on 2026-11-23.
+    machine_readable_source: none
+    evidence_url:
+      - https://scipinion.com/our-approach/
+      - https://scipinion.com/solutions/
+      - https://scipinion.com/wp-content/uploads/2021/10/SciPinion-Best-Practices-Product-Stewardship-in-the-Consumer-Products-Industry.pdf
+      - https://app.scipinion.com/scipis?results=true
+      - "https://api.crossref.org/works?filter=type:peer-review,prefix:10.63565&rows=0&facet=published:*"
+    verified_on: "2026-11-23"
+
+  - candidate_id: rogue_scholar
+    candidate_name: "Rogue Scholar"
+    operator: "Front Matter"
+    candidate_type: blog_archive
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Archive of scholarly blogs: an accepted blog is archived post by post
+      with a DOI, metadata and full-text search. The service assesses the
+      application of a blog, not its posts, and describes no evaluation of
+      an archived post. Some posts are reviews of preprints or critiques of
+      published papers written by the bloggers; the five posts checked are
+      registered with Crossref as posted-content (blog), and the prefix
+      10.59350 holds no peer-review record. An evaluation in a post is not
+      tied to a process of the service (D-085). Read on 2026-11-23.
+    machine_readable_source: none
+    evidence_url:
+      - https://rogue-scholar.org/overview
+      - https://rogue-scholar.org/faq
+      - https://docs.rogue-scholar.org/guidelines
+      - "https://api.crossref.org/works?filter=type:peer-review,prefix:10.59350&rows=0&facet=published:*"
+    verified_on: "2026-11-23"
+
+  - candidate_id: publons
+    candidate_name: "Publons (Web of Science Researcher Profiles)"
+    operator: "Clarivate"
+    candidate_type: reviewer_recognition_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Record of reviewing and editorial work in researcher profiles: the
+      entries are added by the reviewer or passed on by a partner journal,
+      and the review itself belongs to the process of that journal, not of
+      the service (D-085). One category is an exception in form: a Community
+      review is written by a reader on the platform and is public once
+      created, and the help pages still describe how to create one. The 352
+      peer-review records of prefix 10.14322 in Crossref are dated 2012 to
+      2020, the latest 2020-11-24; no later flow of such reviews was found.
+      Read on 2026-11-23.
+    machine_readable_source: none
+    evidence_url:
+      - https://webofscience.help.clarivate.com/en-us/Content/peer-review-in-wos-researcher-profile.html
+      - "https://api.crossref.org/works?filter=type:peer-review,prefix:10.14322&rows=0&facet=published:*"
+    verified_on: "2026-11-23"
+
+  - candidate_id: fteval
+    candidate_name: "fteval Journal for Research and Technology Policy Evaluation (open peer review pilot)"
+    operator: "Austrian Platform for Research and Technology Policy Evaluation (fteval)"
+    candidate_type: pending_assessment
+    reassess_by: open_review_continued_after_pilot
+    failed_criterion: null
+    comparator: false
+    verification_status: pending
+    reason: >-
+      Issue 59 (2026) of the journal is reviewed as a pilot of open peer
+      review: the submission is posted in the fteval repository as a
+      preprint, signed reports receive DOIs and are linked to it, and
+      preprint and reports stay available whatever the outcome. On
+      2026-11-23 the pilot collection held three preprints and two reports,
+      both on one preprint (10.22163/fteval.2026.769). The general policy of
+      the journal is double-anonymous review, and no statement was found
+      that the open procedure continues after issue 59. To be reassessed
+      when it does.
+    machine_readable_source: none
+    evidence_url:
+      - https://fteval.at/en/journal/
+      - https://fteval.at/en/peer-review-policy/
+      - https://repository.fteval.at/view/subjects/402.html
+      - https://doi.org/10.22163/fteval.2026.770
+    verified_on: "2026-11-23"
+
+  - candidate_id: jxprag
+    candidate_name: "JXPrag (Journal of Experimental Pragmatics)"
+    operator: "UCL Press"
+    candidate_type: pending_assessment
+    reassess_by: first_public_report_visible
+    failed_criterion: null
+    comparator: false
+    verification_status: pending
+    reason: >-
+      Journal of UCL Press that posts submissions as preprints with a DOI
+      before review; its policy states that reviews and decision letters are
+      made publicly available. The two preprints of the catalogue showed no
+      report on 2026-11-22 and none on 2026-11-29, so criterion 2 is not yet
+      observed. On 2026-11-29 the pages of both preprints, dated 2026-11-12
+      and 2026-11-22, showed version 1 only and no review, decision letter
+      or reply of authors; both carry the heading "Peer reviewed" and the
+      sentence "This is an accepted article with a DOI pre-assigned that is
+      not yet published", and the page of the earlier preprint shows no DOI.
+      Crossref held one posted-content record of the journal on that day
+      (10.14324/jxpragpreprints.328.v1), under the prefix of the publisher,
+      and it is outside the row of UCL Open Environment. The pages of the
+      journal differ on the identity of reviewers: one says that names are
+      published, another that reviewers may stay anonymous. To be reassessed
+      when a report is visible.
+    machine_readable_source: none
+    evidence_url:
+      - https://journals.uclpress.co.uk/jxprag/site/how-it-works/
+      - https://journals.uclpress.co.uk/jxprag/preprints/
+      - https://journals.uclpress.co.uk/jxprag/site/about/
+      - https://journals.uclpress.co.uk/jxprag/article/id/4077/
+      - https://journals.uclpress.co.uk/jxprag/article/id/4320/
+    verified_on: "2026-11-29"
+
+  - candidate_id: movement_sport_sciences
+    candidate_name: "Movement & Sport Sciences - Science & Motricité"
+    operator: "not established"
+    candidate_type: pending_assessment
+    reassess_by: first_public_report_visible
+    failed_criterion: null
+    comparator: false
+    verification_status: pending
+    reason: >-
+      Journal that is moving to the Episciences platform; the move was
+      announced on 2026-11-06. Its policy requires a deposit in an open
+      archive before submission and states that review reports are made
+      public together with the accepted article. No article was
+      published on the platform on 2026-11-19, so criterion 2 is not yet
+      observed (D-082). To be reassessed when an article accepted on the
+      platform appears with its reports.
+    machine_readable_source: none
+    evidence_url:
+      - https://manager.episciences.org/mss/page/prepare-submission
+      - https://manager.episciences.org/mss/news/index
+    verified_on: "2026-11-19"
+
+  - candidate_id: compositionality
+    candidate_name: "Compositionality"
+    operator: "not established"
+    candidate_type: pending_assessment
+    reassess_by: first_public_commentary_visible
+    failed_criterion: null
+    comparator: false
+    verification_status: pending
+    reason: >-
+      Journal hosted on the Episciences platform, with single-blind
+      review and confidential reports (D-082). Its editorial policies
+      (section 3.9, read on 2026-11-25) say that, at the discretion of
+      the handling editor, commentaries based on review material and
+      usually written by reviewers may be published alongside accepted
+      manuscripts. No such commentary was found on 2026-11-25: not on
+      the pages of eight articles (the five most recent ones, published
+      from 2026-03-20 to 2026-11-04, and one article of each of the
+      volumes 1 to 3), not among the 43 Crossref records of the journal
+      (no peer-review record; one has-review relation, which points to
+      a review on zbMATH Open) and not in a search of the journal site.
+      The other articles were not read. Criterion 2 is not yet
+      observed. To be reassessed when a published commentary is
+      visible.
+    machine_readable_source: none
+    evidence_url:
+      - https://compositionality.episciences.org/page/publishing-policies
+      - "https://api.crossref.org/works?filter=issn:2631-4444&select=DOI,type,relation,issued&rows=200"
+      - https://compositionality.episciences.org/19106
+      - https://compositionality.episciences.org/14134
+    verified_on: "2026-11-25"
+
+  # ---- Tools listed in the ASAPbio ReimagineReview catalogue that issue no evaluation or curation output of their own (criterion 2) ----
+
+  - candidate_id: protocols_io
+    candidate_name: "protocols.io"
+    operator: "protocols.io"
+    candidate_type: protocol_repository
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Repository of research protocols, listed in the ASAPbio ReimagineReview
+      catalogue. The home page read on 2026-11-23 says that users can comment
+      on specific steps of a protocol; it describes no evaluation of a
+      protocol and no evaluation or curation output issued by the service.
+      Only that page was read, so criterion 2 is not confirmed; this does
+      not establish that no such output exists.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/protocols-io/
+      - https://www.protocols.io/
+    verified_on: "2026-11-23"
+
+  - candidate_id: in_review
+    candidate_name: "In Review"
+    operator: "Springer Nature and Research Square"
+    candidate_type: review_tracking_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Service for manuscripts submitted to participating journals, listed in
+      the ASAPbio ReimagineReview catalogue: if the authors opt in, the
+      manuscript is posted on Research Square as a preprint with a DOI, and
+      a public timeline shows its progress through peer review. The review
+      itself continues through the peer review systems of the journal as
+      usual, and the page read on 2026-11-23 does not say that the reports
+      are shown; a timeline of stages is not an evaluation or curation
+      output. The preprint platform is a separate record (research_square).
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/in-review/
+      - https://www.springernature.com/gp/authors/campaigns/in-review
+    verified_on: "2026-11-23"
+
+  - candidate_id: irrid
+    candidate_name: "International Registered Report Identifier (IRRID)"
+    operator: "JMIR Publications"
+    candidate_type: identifier_scheme
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Identifier that links a registered protocol to the report of its
+      results, listed in the 2022 export of the ASAPbio ReimagineReview
+      catalogue (no card on the catalogue site in 2026). The help page read
+      on 2026-11-23 describes the identifier and names no evaluation or
+      curation output issued under it. Only that page was read, so criterion
+      2 is not confirmed. The JMIRx journals of the same publisher are
+      register rows and are not this record.
+    machine_readable_source: none
+    evidence_url:
+      - https://zenodo.org/records/6258801
+      - https://jmir.zendesk.com/hc/en-us/articles/360003797672
+    verified_on: "2026-11-23"
+
+  - candidate_id: research_square
+    candidate_name: "Research Square"
+    operator: "Springer Nature"
+    candidate_type: preprint_comments
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Preprint platform, listed in the ASAPbio ReimagineReview catalogue. A
+      preprint is public before journal peer review, so the publish-first
+      sequence holds, and the platform displays public comments by readers.
+      The pages read on 2026-11-23 describe feedback from the community and
+      no review commissioned, approved or issued in the name of the
+      platform; reader comments are not an evaluation or curation output
+      attributable to the service. Preprints were being posted on
+      2026-11-23. The tracking service built on the platform is a separate
+      record (in_review).
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/research-squarein-progress/
+      - https://www.researchsquare.com/researchers/preprints
+      - https://www.researchsquare.com/browse
+    verified_on: "2026-11-23"
+
+  - candidate_id: peerlibrary
+    candidate_name: "PeerLibrary"
+    operator: "PeerLibrary"
+    candidate_type: annotation_tool
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Tool for shared highlights and annotations on academic publications,
+      listed in the ASAPbio ReimagineReview catalogue; an annotation can be
+      shared with the world, with a group or kept private. The About page
+      read on 2026-11-23 describes no evaluation organised by the tool and
+      no evaluation or curation output issued in its name. The operator is
+      not named in the catalogue, and whether the tool is still in use was
+      not established; criterion 2 is not confirmed.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/peerlibrary/
+      - https://peerlibrary.org/about
+    verified_on: "2026-11-23"
+
+  # ---- Further entries of the ASAPbio ReimagineReview catalogue, checked again on 2026-11-24 (criterion 2) ----
+
+  - candidate_id: jmir_karma_credits
+    candidate_name: "JMIR Karma Credits"
+    operator: "JMIR Publications"
+    candidate_type: reviewer_recognition_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Programme of a publisher, listed in the ASAPbio ReimagineReview
+      catalogue: users collect credits for authoring, reviewing or
+      editing papers and preprints of JMIR journals and may set them
+      against publication fees. The help pages read on 2026-11-24 say
+      that the credits are shown on the home page of the logged-in user;
+      they describe no evaluation of an individual work issued under the
+      programme. The first programme was paused in 2022; terms of a
+      reviewer rewards programme under the same name took effect on
+      2026-02-04. Recorded as a tool: it rewards reviewing done for the
+      journals and organises no review of its own.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/karma-credits-and-blockchain-cryptocurrency-incentives-for-reviewers-editors-authors/
+      - https://support.jmir.org/hc/en-us/articles/115001104247-Karma-Credits-What-are-they-and-how-to-collect-them
+      - https://support.jmir.org/hc/en-us/articles/7298746585755-Karma-Credits-Sunset
+      - https://support.jmir.org/hc/en-us/articles/46031703842715-Terms-of-Use-for-the-JMIR-Karma-Reviewer-Rewards-Program
+    verified_on: "2026-11-24"
+
+  - candidate_id: blockchain_for_peer_review
+    candidate_name: "Blockchain for Peer Review"
+    operator: "Digital Science and Katalysis"
+    candidate_type: review_record_infrastructure
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Pilot of a technical infrastructure, listed in the ASAPbio
+      ReimagineReview catalogue and launched in March 2018 with Springer
+      Nature and ORCID among the partners: information about peer review
+      activities, submitted by publishers, was to be stored on a
+      blockchain so that the review process could be validated and
+      reviewers recognised. The announcements of the partners and an
+      archived copy of the project site describe no review organised by
+      the project and no evaluation of an individual work issued by it. A
+      message of the steering committee dated 2019-11-04 (archived copy)
+      says that the initiative would not move beyond the pilot phase.
+      Recorded as a tool.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/blockchain-for-peer-review/
+      - https://www.digital-science.com/press-releases/digital-science-and-katalysis-lead-initiative-to-explore-blockchain-technologies-for-peer-review/
+      - https://web.archive.org/web/20220302155958/https://www.blockchainpeerreview.org/
+      - https://web.archive.org/web/20210804082542/https://www.blockchainpeerreview.org/2019/11/determining-the-future-of-the-blockchain-for-peer-review-initiative/
+    verified_on: "2026-11-24"
+
+  - candidate_id: bims_biomed_news
+    candidate_name: "bims: Biomed News"
+    operator: "Open Library Society"
+    candidate_type: announcement_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Service of topic reports on new PubMed records, listed in the
+      ASAPbio ReimagineReview catalogue: each week an expert (a
+      "selector") decides which papers go into the issue of a report. The
+      pages read on 2026-11-24 show the inclusion of a paper in a public
+      report issue and no evaluation text for an individual paper; the
+      catalogue card adds that a selector may set a ranking order in the
+      e-mail sent to subscribers. Selection into a report does not meet
+      the conditions of criterion 2 (D-085); the record follows that of
+      NEP (repec_nep), a service of the same operator. The first issue is
+      dated 2017-02-05 and the site 2018-05-31; an issue dated 2026-11-22
+      was read.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/biomed-news/
+      - https://biomed.news/
+      - https://biomed.news/intellectual_property
+      - https://biomed.news/history
+      - https://biomed.news/2026-11-22
+    verified_on: "2026-11-24"
+
+  - candidate_id: axios_review
+    candidate_name: "Axios Review"
+    operator: "Axios Review"
+    candidate_type: journal_independent_review_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Journal-independent review service for ecology and evolution,
+      listed in the ASAPbio ReimagineReview catalogue; it began in 2013
+      and is closed (notice on an archived copy of its site captured on
+      2017-08-31). Its own editors and anonymous reviewers assessed a
+      manuscript, and the service then looked for a journal that wanted
+      the paper: journals used the evaluation to decide, and the archived
+      pages say that a journal could ask the service for the details of
+      the review. Posting a preprint on bioRxiv was an option, not a
+      condition. No statement that the reports were published was found,
+      and no published report was found.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/axios-review/
+      - https://web.archive.org/web/20170831142932/http://axiosreview.org:80/
+      - https://web.archive.org/web/20170216120718/http://axiosreview.org/
+      - https://www.eurekalert.org/news-releases/496046
+    verified_on: "2026-11-24"
+
+  - candidate_id: science_open_reviewed
+    candidate_name: "Science Open Reviewed (SciOR)"
+    operator: "Lonnie Aarssen, Queen's University"
+    candidate_type: author_led_open_review_platform
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Online community for open (non-blind) peer review directed by the
+      authors, listed in the ASAPbio ReimagineReview catalogue: authors
+      arrange reviews by registered reviewers and then submit the
+      reviewed paper, with the reviews and the names of the reviewers, to
+      a journal of their choice. The page of the linked Proceedings of
+      Science Open Reviewed says that reviewer reports are registered for
+      perusal by its Advisory Editors, and its archive lists no issues.
+      The pages read on 2026-11-24 do not say that the manuscript or the
+      reports are public, and no review for which a work, a date and an
+      address can be named was found; the years of operation were not
+      established. Criterion 2 is not confirmed.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/science-open-reviewed/
+      - https://www.queensu.ca/academia/lonnie-aarssen/
+      - https://ojs.library.queensu.ca/index.php/ProcSciOR/about
+      - https://web.archive.org/web/20250209151637/https://science-open-reviewed.com/webapp/
+    verified_on: "2026-11-24"
+
+  - candidate_id: red_team_market
+    candidate_name: "Red Team Market"
+    operator: "Red Team Market"
+    candidate_type: commissioned_expert_panel_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Paid service, listed in the ASAPbio ReimagineReview catalogue, that
+      connected clients with independent experts who criticised a
+      research plan, a manuscript or a published paper. Archived copies
+      of its site (captured on 2021-06-13) say that the client decided
+      ahead of time whether the evaluations would be kept private or made
+      public; no public report issued by the service was found. A public
+      summary exists only for an earlier pilot, the Red Team Challenge,
+      on the blog of a person involved in it. Another participant wrote in
+      a comment dated 2026-05-12 that the service had been closed; the
+      address now leads to an unrelated site. Criterion 2 is not
+      confirmed.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/red-team-market/
+      - https://web.archive.org/web/20210613023459/https://redteammarket.com/how-it-works
+      - https://web.archive.org/web/20210613031228/https://redteammarket.com/
+      - https://www.the100.ci/2026/04/13/science-needs-downvotes/#comment-5651
+    verified_on: "2026-11-24"
+
+  - candidate_id: crowdpeer
+    candidate_name: "CrowdPeer"
+    operator: "Louis Fisher and Huw Williams"
+    candidate_type: crowd_review_platform
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Platform for the open review of preprints with a standard review
+      structure and voting on comments, as described in the ASAPbio
+      ReimagineReview catalogue and in the presentation of the project on
+      the ASAPbio site (2020-11-02). On 2026-11-24 the address of the
+      service led to a domain sale page; an archived copy of the home
+      page (captured on 2022-05-23) invites visitors to review preprints.
+      No review for which a work, a date and an address can be named was
+      found, and the years of operation were not established; the
+      catalogue marks the project as completed. Criterion 2 is not
+      confirmed.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/crowdpeer/
+      - https://asapbio.org/crowdpeer/
+      - https://web.archive.org/web/20220523101844/https://www.thecrowdpeer.com/
+    verified_on: "2026-11-24"
+
+  - candidate_id: scibase
+    candidate_name: "SciBase"
+    operator: "SciBase, Inc."
+    candidate_type: crowd_review_platform
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Website for crowdsourced reviews and star ratings of published
+      papers in chemistry and the life sciences, as described in the
+      ASAPbio ReimagineReview catalogue. The live site did not open on
+      2026-11-24; its home and About pages were read only as copies kept
+      by the reading tool, in which the list of reviewed papers did not
+      load. An archived copy of the home page (captured on 2020-09-24)
+      carries the same description. No review for which a work, a date
+      and an address can be named was found, and the years of operation
+      were not established. Criterion 2 is not confirmed. Not the medical
+      device company of the same name.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/scibase/
+      - https://scibase.co/about
+      - https://web.archive.org/web/20200924065755/https://scibase.co/
+    verified_on: "2026-11-24"
+
+  - candidate_id: reffit
+    candidate_name: "reffit"
+    operator: "Greg Hale"
+    candidate_type: crowd_review_platform
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Community micro-review system for published science papers, listed
+      in the ASAPbio ReimagineReview catalogue: users submitted published
+      papers and added summaries and comments marked as praise or
+      criticism (README of the project). The site did not open on
+      2026-11-24. The one review found, in an archived copy captured on
+      2014-10-08, carries no date and was posted by the account that
+      also owns the code repository of the project, so it does not show
+      use by others. The years of operation were not established; the
+      catalogue marks the project as completed. Criterion 2 is not
+      confirmed.
+    machine_readable_source: none
+    evidence_url:
+      - https://reimaginereview.asapbio.org/listing/reffit-2/
+      - https://raw.githubusercontent.com/imalsogreg/reffit/master/README.md
+      - https://web.archive.org/web/20141008160533/http://www.reffit.com:80/view_article?paperid=355060568
+    verified_on: "2026-11-24"
+
+  - candidate_id: plaudit
+    candidate_name: "Plaudit"
+    operator: "Vincent Tunru (Flockademic)"
+    candidate_type: endorsement_tool
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Tool that links the ORCID iD of a researcher to the DOI of a work
+      as a named endorsement, which may carry the tags "robust", "clear"
+      or "exciting"; no text is required. Any signed-in holder of an
+      ORCID iD may endorse any work with a DOI, and a work endorsed by
+      one of its own authors was found. The service does not commission,
+      approve or issue the endorsements in its own name, so they are not
+      the output of a process of the service (D-085). An endorsement
+      given within the process of another service (one was found in the
+      moderation of a SciELO preprint) belongs to that service. Active:
+      the export of 2026-11-23 held 8365 endorsements of 6982 works; the
+      earliest endorsement found is dated 2019-02-05. The legal operator
+      was not established. Read on 2026-11-23.
+    machine_readable_source: none
+    evidence_url:
+      - https://plaudit.pub/
+      - https://gitlab.com/Flockademic/plaudit
+      - https://plaudit.pub/endorsements/doi:10.61841/turcomat.v15i3.14933
+      - https://plaudit.pub/stats
+      - https://preprints.scielo.org/index.php/scielo/preprint/download/6799/14323/14912
+    verified_on: "2026-11-23"
+
+  - candidate_id: scirate
+    candidate_name: "SciRate"
+    operator: "SciRate Collaboration"
+    candidate_type: preprint_voting_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Site on which registered users mark arXiv preprints with a vote (a
+      "Scite") and may add comments; it shows the highest ranked new
+      papers. A vote carries no text, and a mark without evaluation text
+      does not meet the conditions of criterion 2 (D-085). Comments are
+      published separately, are written by users on their own initiative
+      and are moderated; no review is commissioned or issued in the name
+      of the service. Active: votes dated 2012-04-25 and 2026-11-23 were
+      found. Read on 2026-11-23.
+    machine_readable_source: none
+    evidence_url:
+      - https://scirate.com/about
+      - https://scirate.com/moderation
+      - https://github.com/scirate/scirate
+      - https://scirate.com/comments?page=1
+    verified_on: "2026-11-23"
+
+  - candidate_id: nri_journal_club
+    candidate_name: "Nature Reviews Immunology: Journal Club / Preprint watch"
+    operator: "Springer Nature Limited"
+    candidate_type: journal_section
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Section of a subscription journal in which members of the Preprint
+      Club publish short notes on preprints. In the example read on
+      2026-11-24 (a note published on 2026-10-29) only the beginning of
+      the text could be read without a subscription. A result of
+      evaluation that can be read only against payment does not meet
+      criterion 2 (D-101). The reviews that the club publishes on its
+      own site are open and belong to the register row preprint_club.
+    machine_readable_source: crossref
+    evidence_url:
+      - https://www.nature.com/articles/s41577-026-01371-6
+      - https://www.nature.com/nri/articles?type=journal-club
+      - https://www.preprintclub.com/mission
+    verified_on: "2026-11-24"
+
+  - candidate_id: xpeerd
+    candidate_name: "xPeerd"
+    operator: "KNOWDYN"
+    candidate_type: automated_review_tool
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Automated tool that generates simulated peer-review reports; its
+      site calls this "Peer Review Simulation", and no human reviewer is
+      assigned. The site shows sample reports next to preprints; whether
+      it publishes reports regularly was not established. Recorded as a
+      tool, not as a service: XSci names it as a provider of AI review
+      reports, and a report generated by it and published on XSci on
+      2026-10-26 belongs to the register row xsci. Read on 2026-11-24.
+    machine_readable_source: none
+    evidence_url:
+      - https://xpeerd.com/
+      - https://xsci.com/ai-paper-review
+      - https://xsci.com/preprint/doi/10.66977/xsci.2610.002s
+    verified_on: "2026-11-24"
+
+  - candidate_id: reviewer3
+    candidate_name: "Reviewer3"
+    operator: "Reviewer3, Inc."
+    candidate_type: automated_review_tool
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Automated tool for screening and reviewing manuscripts. Its site
+      publishes case studies with aggregate results (the latest dated
+      2026-10-15); no individual review report was found on it. Recorded
+      as a tool, not as a service: XSci names it as a provider of AI
+      review reports, and reports published on XSci belong to the
+      register row xsci. Read on 2026-11-24.
+    machine_readable_source: none
+    evidence_url:
+      - https://reviewer3.com/evidence/case-studies
+      - https://xsci.com/ai-paper-review
+      - https://xsci.com/preprint/doi/10.66977/xsci.2610.002s
+    verified_on: "2026-11-24"
+
+  - candidate_id: huggingface_daily_papers
+    candidate_name: "Hugging Face Daily Papers"
+    operator: "Hugging Face"
+    candidate_type: preprint_voting_service
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Feed of papers that users mark with an upvote; llmXive draws on
+      the most upvoted papers of the feed. A vote carries no text, and a
+      mark without evaluation text does not meet the conditions of
+      criterion 2 (D-085). No review report was found. The legal
+      operator and the year of launch were not established. Found in
+      the round of links from the register row
+      llmxive_reviewed_preprints. Read on 2026-11-24.
+    machine_readable_source: none
+    evidence_url:
+      - https://huggingface.co/papers
+      - https://context-lab.com/llmXive/
+    verified_on: "2026-11-24"
+
+  - candidate_id: h1_landmark_evaluations
+    candidate_name: "Landmark Evaluations (Faculty Opinions / H1 Connect)"
+    operator: "Faculty Opinions Ltd (H1)"
+    candidate_type: subscription_content
+    failed_criterion: 2
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Additional content of the Faculty Opinions service (later H1
+      Connect) offered to institutional subscribers. The operator names
+      Landmark evaluations among the premium content of an
+      organisation's subscription, beside the Faculty Reviews journal
+      and a search tool, while article recommendations and clinical
+      trial evaluations are free to registered readers since May 2022.
+      No Landmark evaluation was found or read; two libraries report
+      that institutional subscriptions were discontinued on 2024-01-31.
+      A result of evaluation that can be read only against payment does
+      not meet criterion 2 (D-101); here the payment rests on the
+      statement of the operator alone. The open article recommendations
+      belong to the register row faculty_opinions.
+    machine_readable_source: unknown
+    evidence_url:
+      - https://archive.connect.h1.co/faq
+      - https://h1.com/press/faculty-opinions-makes-insights-and-article-recommendations-free-to-access/
+      - https://libguides.fredhutch.org/az/faculty-opinions-formerly-f1000-prime
+      - https://guides.hsl.virginia.edu/blogs/mln/blog/Resource-Update-Faculty-Opinions-is-Now-H1-Connect
+    verified_on: "2026-11-27"
+
+  - candidate_id: crimrxiv_reviews
+    candidate_name: "CrimRxiv (Reviews and Comments)"
+    operator: "CrimConsortium"
+    candidate_type: preprint_comments
+    failed_criterion: 2
+    comparator: false
+    verification_status: verified
+    reason: >-
+      Open archive for criminology on PubPub, found through the peer-review
+      records in Crossref under the prefix of Knowledge Futures (six records
+      of 2022 to 2025 on 2026-11-30). A preprint is public before any
+      review, so the publish-first sequence holds, and a review is posted
+      as a publication of its own with a DOI. Reviews are submitted by
+      their writers; a moderator checks a submission against the moderation
+      policy and, in the words of the founder of the archive, does not
+      assess scientific quality or recruit reviewers. The archive does not
+      commission, approve or issue reviews in its own name, so they are not
+      an evaluation or curation output attributable to the service.
+      Reviews written for a journal that took its submissions through the
+      archive belong to that journal: the reviews of 2021 and 2022 written
+      for Qualitative Criminology are covered by the register row
+      qualitative_criminology.
+    machine_readable_source: crossref
+    evidence_url:
+      - https://www.crimrxiv.com/pub/howtosubmityourpaper
+      - https://doi.org/10.21428/cb6ab371.783cee12
+      - https://www.crimrxiv.com/pub/zkdkie05
+      - https://api.crossref.org/prefixes/10.21428/works?filter=type:peer-review&rows=100
+    verified_on: "2026-11-30"
+
+  - candidate_id: bible_of_ai_recommendations
+    candidate_name: "La Biblia de la IA - The Bible of AI (Recommendations)"
+    operator: "La Biblia de la IA - The Bible of AI (journal, ISSN 2695-6411, edited in Madrid)"
+    candidate_type: post_publication_commenting
+    failed_criterion: 3
+    comparator: false
+    verification_status: not_verifiable
+    reason: >-
+      Journal that posts recommendations of published articles and other
+      resources on its site and on a PubPub community (openscience.online),
+      found through two peer-review records in Crossref under the prefix of
+      Knowledge Futures (July 2026). The seven recommended works checked
+      were public before the recommendation. The policy of the journal
+      describes a nomination: a member of its team finds enough in a
+      resource to name it recommended; it does not describe how a text on
+      the work is prepared. Three entries of August and November 2026 carry
+      a critique by the journal of about 1,100 to 1,600 words with judgments
+      on the work, each with the statement that it is not peer review; the
+      two entries registered in Crossref carry no such text, only a summary
+      of about 150 words shown in the category listing, and the entries of
+      2021 and 2022 read carry the abstract of the authors alone. No text
+      is signed, the only person named by the journal is its director, and
+      whether the critiques are written by people or by software is not
+      stated on the pages read. The arrangement behind the critiques is
+      therefore not documented in the own source of the service, and
+      evaluation_mode could not be set. Reassess when the journal
+      describes who prepares the critiques and how.
+    machine_readable_source: crossref
+    evidence_url:
+      - https://editorialia.com/recommendations/
+      - https://editorialia.com/home/
+      - https://editorialia.com/2026/11/28/publications-r0identifier_26ca2e544bf86f92ba422541cb93cfb9-rapid-alternation-of-conscious-and-suppressed-stimulus-representations-in-the-primate-brain/
+      - https://editorialia.com/2026/08/03/publications-r0identifier_10f953633b3db3b4dc07e63a493e9b66-contemporary-ai-lacks-the-imagination-to-diverge-or-negate-in-science/
+      - https://www.openscience.online/recommendations-from-la-biblia-de-la-ia-the-bible-of-ai
+      - https://www.openscience.online/pub/publications-r0identifier-21222df107462b80fde54a74d060bc7e-when-silence-is-safer-a-review-and-decision-theoretic-framework-for-llm-abstention-in-healthcare
+    verified_on: "2026-11-30"

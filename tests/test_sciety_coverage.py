@@ -24,8 +24,10 @@ from tests.offline import FixtureTransport, crossref_page, make_run_config, run_
 
 # Sciety-primary rows whose group is absent from the docmaps index.  the_unjournal, metaror and
 # review_commons left this set with D-063, D-064 and D-065 (Crossref primary, the Sciety group kept as
-# cross-check).
-ABSENT_ROWS = ("peerref",)
+# cross-check); peerref left it on 2026-12-01 in the same way.  No register row is of this kind in a
+# live run since then; the fixtures supply the case, their index carrying only PREreview and
+# Biophysics Colab.
+ABSENT_ROWS = ("prelights",)
 CROSS_CHECK_ONLY_ROWS = ("metaror", "the_unjournal", "review_commons")
 
 
@@ -97,12 +99,12 @@ def test_failed_probe_leaves_coverage_unverified_and_makes_the_stage_incomplete(
     manifest = load_run_manifest(run_manifest_path(roots["manifest_root"], run_config.run_id))
     assert "sciety_index_snapshot" not in manifest
     assert manifest["scopes"]["sciety/index__all"]["extraction_status"] == "failed"
-    entry = manifest["scopes"]["sciety/evaluations__peerref"]
+    entry = manifest["scopes"]["sciety/evaluations__prelights"]
     assert entry["extraction_status"] == "complete"
     assert entry["index_coverage"]["status"] == "unverified" and entry["index_coverage"]["docmaps_in_index"] is None
-    assert (roots["interim_root"] / "sciety_evaluations__peerref.csv").exists()
+    assert (roots["interim_root"] / "sciety_evaluations__prelights.csv").exists()
     states = row_states(manifest, platforms)
-    assert states["peerref"].extraction_status == "complete" and not states["peerref"].source_not_covering
+    assert states["prelights"].extraction_status == "complete" and not states["prelights"].source_not_covering
 
 
 def test_full_index_mode_uses_the_data_walk_as_snapshot(tmp_path: Path):
@@ -245,6 +247,8 @@ def test_source_not_covering_rows_are_excluded_from_group_cells_not_blocking(out
     # the_unjournal is a Crossref-primary lower-bound member since D-063, not an excluded one
     assert all("the_unjournal:partial_coverage" in r["lower_bound_rows"] for r in blocked if int(r["year"]) >= 2023)
     assert not any("the_unjournal" in r["excluded_rows"] for r in blocked)
+    # a blocked cell still names the rows the source does not carry
+    assert any("life_science_editors:source_not_covering" in r["excluded_rows"] for r in blocked)
 
 
 # ----------------------------------------------------------- http settings

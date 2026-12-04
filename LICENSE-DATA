@@ -4,20 +4,29 @@ Creative Commons Attribution 4.0 International (CC BY 4.0)
 Scope
 -----
 This licence applies to the data, configuration, documentation and
-report files of PRC Platform Dataset 1.5.0, namely everything under:
+report files of PRC Platform Dataset 1.6.0, namely everything under:
 
     config/
     data/processed/
+    data/manifests/
+    data/probes/ (probe outputs; the scripts kept there are code)
     reports/
     docs/
 
-and to README.md, CITATION.cff and docs-style Markdown files at the
-repository root.  Code (src/, tools/, tests/) is licensed separately under
+and to README.md, CITATION.cff, datapackage.json and docs-style Markdown
+files at the repository root.  Code (src/, tools/, tests/, the scripts
+under data/probes/) and the package files (pyproject.toml,
+requirements.txt, requirements-lock.txt) are licensed separately under
 the MIT License in the file LICENSE.
+
+The probe outputs under data/probes/ hold metadata read from the sources
+that each probe names; this licence applies to the compilation, not to
+the source metadata as such.
 
 Raw HTTP responses under data/raw/ are not part of this repository; when
 shared, they remain subject to the source terms recorded in
-config/sources.yaml (Crossref REST API, Sciety).
+config/sources.yaml (Crossref REST API, Sciety, JOSS catalogue,
+Wikiversity, Wikidata, OpenAlex).
 
 Licence
 -------

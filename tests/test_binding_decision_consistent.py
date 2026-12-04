@@ -18,8 +18,9 @@ def test_register_event_map_is_read_from_the_register(pipeline_outputs):
     rows = {str(p["row_id"]): p for p in pipeline_outputs.platforms}
     needs = {rid for rid, p in rows.items() if requires_evaluation(p)}
     # D-036: pinned set — any change to the derived set, additions included, must fail here
-    assert needs == {"qeios_hosted_works", "verixiv"}
-    assert len(needs) == 2
+    assert needs == {"qeios_hosted_works", "verixiv", "researchhub_funding_proposals", "the_scientific_review",
+                     "rio_voluntary_review", "the_winnower"}
+    assert len(needs) == 6
     assert rows["elife_reviewed_preprints"]["counting_event"] == "first_public_posting"
     assert not requires_evaluation(rows["elife_reviewed_preprints"])
     for w in pipeline_outputs.works():

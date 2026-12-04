@@ -2,7 +2,7 @@
 
 Analysis cutoff: 2026-09-30; year 2026 is year_to_date (not annualised).
 Additivity: `deduplicated`. No all-row total is published in this table.
-Snapshot: last selected Crossref/Sciety walk completed 2026-11-05T09:55:03Z.
+Snapshot: last selected walk of a counting source completed 2026-12-01T09:14:36Z.
 Empty cells are not zeros: see `observation_status` and `extraction_status` in the CSV.
 A canonical work counts once per group, in the year of its earliest counting event.
 
@@ -23,17 +23,17 @@ A canonical work counts once per group, in the year of its earliest counting eve
 | author_initiated | 2013 | 2013 | 3331 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
 | author_initiated | 2014 | 2014 | 3416 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
 | author_initiated | 2015 | 2015 | 3755 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
-| author_initiated | 2016 | 2016 | 4491 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
-| author_initiated | 2017 | 2017 | 4610 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
-| author_initiated | 2018 | 2018 | 5433 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
-| author_initiated | 2019 | 2019 | 5628 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | qeios_hosted_works:partial_coverage |  |
-| author_initiated | 2020 | 2020 | 6793 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | qeios_hosted_works:partial_coverage |  |
-| author_initiated | 2021 | 2021 | 6810 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | qeios_hosted_works:partial_coverage |  |
-| author_initiated | 2022 | 2022 | 7428 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage | peerref:source_not_covering |
-| author_initiated | 2023 | 2023 | 10570 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage | peerref:source_not_covering |
-| author_initiated | 2024 | 2024 | 10987 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage | peerref:source_not_covering |
-| author_initiated | 2025 | 2025 | 10750 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage | peerref:source_not_covering |
-| author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 8942 | true | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage | peerref:source_not_covering |
+| author_initiated | 2016 | 2016 | 4548 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
+| author_initiated | 2017 | 2017 | 4747 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
+| author_initiated | 2018 | 2018 | 5685 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
+| author_initiated | 2019 | 2019 | 5987 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | qeios_hosted_works:partial_coverage |  |
+| author_initiated | 2020 | 2020 | 7146 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | qeios_hosted_works:partial_coverage |  |
+| author_initiated | 2021 | 2021 | 7198 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | qeios_hosted_works:partial_coverage |  |
+| author_initiated | 2022 | 2022 | 7815 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage |  |
+| author_initiated | 2023 | 2023 | 10985 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage |  |
+| author_initiated | 2024 | 2024 | 11548 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage |  |
+| author_initiated | 2025 | 2025 | 11268 | false | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage |  |
+| author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 9410 | true | complete | partial_known_scope | observed | partial_coverage | partial | deduplicated |  | copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage |  |
 | community_initiated | 2018 | 2018 | 13 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | prelights:partial_coverage |  |
 | community_initiated | 2019 | 2019 | 265 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | prelights:partial_coverage; prereview:partial_coverage |  |
 | community_initiated | 2020 | 2020 | 502 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | prelights:partial_coverage; prereview:partial_coverage; qeios_external_works:partial_coverage |  |
@@ -44,11 +44,11 @@ A canonical work counts once per group, in the year of its earliest counting eve
 | community_initiated | 2025 | 2025 | 978 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | prelights:partial_coverage; prereview:partial_coverage; qeios_external_works:partial_coverage |  |
 | community_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 829 | true | complete | observable | observed | partial_coverage | partial | deduplicated |  | prelights:partial_coverage; prereview:partial_coverage; qeios_external_works:partial_coverage |  |
 | mixed | 2020 | 2020 | 3 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
-| mixed | 2021 | 2021 | 48 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
+| mixed | 2021 | 2021 | 46 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
 | mixed | 2022 | 2022 | 39 | false | complete | observable | observed | complete | complete | deduplicated |  |  |  |
 | mixed | 2023 | 2023 | 30 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | the_unjournal:partial_coverage |  |
-| mixed | 2024 | 2024 | 51 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | the_unjournal:partial_coverage |  |
-| mixed | 2025 | 2025 | 67 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | the_unjournal:partial_coverage |  |
+| mixed | 2024 | 2024 | 50 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | the_unjournal:partial_coverage |  |
+| mixed | 2025 | 2025 | 66 | false | complete | observable | observed | partial_coverage | partial | deduplicated |  | the_unjournal:partial_coverage |  |
 | mixed | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 17 | true | complete | observable | observed | partial_coverage | partial | deduplicated |  | the_unjournal:partial_coverage |  |
 
 Blank group cells (D-038): the member row and status that block the sum.
@@ -58,11 +58,11 @@ Lower-bound group cells (D-061): members contributing a partial series (`lower_b
 - author_initiated, 2019: lower bound: qeios_hosted_works:partial_coverage
 - author_initiated, 2020: lower bound: qeios_hosted_works:partial_coverage
 - author_initiated, 2021: lower bound: qeios_hosted_works:partial_coverage
-- author_initiated, 2022: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage; excluded: peerref:source_not_covering
-- author_initiated, 2023: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage; excluded: peerref:source_not_covering
-- author_initiated, 2024: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage; excluded: peerref:source_not_covering
-- author_initiated, 2025: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage; excluded: peerref:source_not_covering
-- author_initiated, 2026: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; qeios_hosted_works:partial_coverage; excluded: peerref:source_not_covering
+- author_initiated, 2022: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage
+- author_initiated, 2023: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage
+- author_initiated, 2024: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage
+- author_initiated, 2025: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage
+- author_initiated, 2026: lower bound: copernicus_interactive_public_peer_review:partial_known_scope; peerref:partial_coverage; qeios_hosted_works:partial_coverage
 - community_initiated, 2018: lower bound: prelights:partial_coverage
 - community_initiated, 2019: lower bound: prelights:partial_coverage; prereview:partial_coverage
 - community_initiated, 2020: lower bound: prelights:partial_coverage; prereview:partial_coverage; qeios_external_works:partial_coverage

@@ -1,0 +1,10 @@
+source_id,source,source_url,entry_unit,read_on,read_in_full,entries_read,register_row,excluded,covered_by_row,not_candidate,not_verifiable,pending,note
+1,Figure 1 of the article defining the PRC model (third PDF revision),https://osf.io/download/8pv4x/?revision=3,series of the figure,2026-11-23,true,13,13,0,0,0,0,0,Figure 2 and mentions in the text are not entries.
+2,Sciety group list,https://sciety.org/groups,group,2026-11-21,true,27,17,3,7,0,0,0,
+3,F1000 publishing-venues page,https://www.f1000.com/resources-for-researchers/where-to-publish-your-research/f1000-publishing-venues/,venue,2026-11-21,true,14,14,0,0,0,0,0,
+4,PRC Alliance members list,https://publish-review-curate.org/members/,member,2026-11-21,true,43,18,7,7,11,0,0,28 implementers and 15 supporters. The pages of the 11 supporters without a match were not read.
+5,PREreview clubs list,https://prereview.org/clubs,club,2026-11-21,true,67,1,0,66,0,0,0,50 active and 17 inactive clubs. Profiles of the inactive clubs were read on 2026-11-23.
+6,Crossref publisher names with peer-review records,https://api.crossref.org/works?filter=type:peer-review&rows=0&facet=publisher-name:*,publisher name,2026-11-22,true,56,23,3,0,28,1,1,Facet of 2026-11-22; pages read on 2026-11-22 and 2026-11-23. The records of Knowledge Futures were read by community on 2026-11-30: a publisher name may stand for a hosting platform with several services.
+7,Episciences journal catalogue,https://www.episciences.org/journals,journal,2026-11-21,true,48,2,44,0,0,0,2,"The 44 excluded journals rest on the record of the platform; articles and policies were read on 2026-11-16, with an incomplete sample of articles for some journals."
+8,ASAPbio ReimagineReview catalogue,https://reimaginereview.asapbio.org/,catalogue entry,2026-11-23,true,67,24,15,1,27,0,0,
+link_round,Link round of the stopping rule,,finding,2026-11-24,true,46,1,3,30,11,1,0,Round over the pages of the rows added in this release; not a source list.

@@ -79,7 +79,7 @@ CONTEXT_WORDS_RE = re.compile(
     re.IGNORECASE,
 )
 CONTEXT_WINDOW = 80
-CURRENT_RELEASE = {"1.5.0", "v1.5.0"}  # pinned to [project].version by tests; see release_from_pyproject()
+CURRENT_RELEASE = {"1.6.0", "v1.6.0"}  # pinned to [project].version by tests; see release_from_pyproject()
 RELEASE_NOTES_PATH = "docs/release_notes.md"
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 DEPENDENCY_LABELS_RE = re.compile(

@@ -45,6 +45,26 @@ class ParsedPage:
 PageParser = Callable[[bytes], ParsedPage]
 UrlBuilder = Callable[[str], str]
 
+#: Completion rule recorded in the walk manifest, by source.  A source absent
+#: here is walked under the continuation rule written for Sciety.
+COMPLETION_RULES = {"crossref": "crossref_total_checked", "sciety": "sciety_continuation_exhausted",
+                    "joss_catalogue": "joss_two_empty_pages",
+                    "wikiversity": "wikiversity_continuation_exhausted"}
+#: Reasons of the continuation branch: (complete, continuation missing, URL repeated).
+CONTINUATION_REASONS = {
+    "joss_catalogue": ("two empty pages after validated catalogue pages",
+                       "missing next page without terminal evidence",
+                       "repeated catalogue page URL"),
+    "wikiversity": ("no continuation after validated pages",
+                    "missing continuation without terminal evidence",
+                    "repeated request URL"),
+}
+SCIETY_REASONS = ("Sciety continuation exhausted after validated article pages",
+                  "missing Sciety continuation without terminal evidence",
+                  "repeated Sciety continuation URL")
+#: Sources whose pages have distinct URLs: a repeated URL is a pagination loop.
+DISTINCT_URL_SOURCES = ("sciety", "joss_catalogue", "wikiversity")
+
 
 def _json_validator(body: bytes) -> str | None:
     try:
@@ -170,7 +190,8 @@ class CursorWalker:
         last_total = None
         totals_seen: set[int] = set()
         seen_urls: set[str] = set()
-        completion = {"rule": "crossref_total_checked" if self.source == "crossref" else "sciety_continuation_exhausted",
+        done_reason, missing_reason, repeated_reason = CONTINUATION_REASONS.get(self.source, SCIETY_REASONS)
+        completion = {"rule": COMPLETION_RULES.get(self.source, "sciety_continuation_exhausted"),
                       "total_tolerance": self.total_tolerance, "tolerance_reason": self.tolerance_reason}
 
         def finish(state, reason):
@@ -188,8 +209,8 @@ class CursorWalker:
         try:
             while True:
                 url = build_url(cursor)
-                if self.source == "sciety" and url in seen_urls:
-                    return finish("failed", "repeated Sciety continuation URL")
+                if self.source in DISTINCT_URL_SOURCES and url in seen_urls:
+                    return finish("failed", repeated_reason)
                 seen_urls.add(url)
                 result = self.client.get_page(url, validator=_json_validator,
                                               on_attempt=self._persist(walk_id, page, writer, cursor))
@@ -273,9 +294,9 @@ class CursorWalker:
                                           f"{self.total_tolerance}){moved}")
                         return finish("complete", "terminal page and item-total check satisfied")
                 elif parsed.terminal:
-                    return finish("complete", "Sciety continuation exhausted after validated article pages")
+                    return finish("complete", done_reason)
                 elif not parsed.next_cursor:
-                    return finish("failed", "missing Sciety continuation without terminal evidence")
+                    return finish("failed", missing_reason)
                 cursor = parsed.next_cursor
                 page += 1
         except Exception as exc:

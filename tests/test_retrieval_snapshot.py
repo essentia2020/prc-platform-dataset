@@ -1,7 +1,8 @@
 """Snapshot provenance of the analysis tables (D-066, note of 2026-11-05).
 
 The snapshot printed in every table header is the latest completion time of
-the selected Crossref/Sciety walks, not the last write to the run manifest.
+the selected walks of the counting sources (Crossref, Sciety, the catalogue
+of JOSS), not the last write to the run manifest.
 The OpenAlex diagnostics stage records its own time in its own field and
 leaves ``retrieval_finished_at`` alone, so running it after ``analyse`` and
 re-running ``analyse`` reproduces the tables byte for byte.
@@ -80,7 +81,7 @@ def test_diagnostics_after_analyse_leave_the_tables_unchanged(tmp_path):
     before = {p.name: p.read_bytes() for p in tables}
     header = [line for line in (out.tables / "register_summary.md").read_text(encoding="utf-8").splitlines()
               if line.startswith("Snapshot:")]
-    assert header == [f"Snapshot: last selected Crossref/Sciety walk completed "
+    assert header == [f"Snapshot: last selected walk of a counting source completed "
                       f"{retrieval_snapshot(before_manifest)}."]
     assert retrieval_snapshot(before_manifest) != ""
     assert retrieval_snapshot(before_manifest) != "2026-01-01T00:00:00Z"

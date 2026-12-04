@@ -56,7 +56,8 @@ def test_unknown_walk_policy_fails(tmp_path):
         config.load_run_config(_write(tmp_path, {**BASE, "selected_walk_policy": "first"}))
 
 
-def test_user_agent_contains_mailto(tmp_path):
+def test_user_agent_contains_mailto(tmp_path, monkeypatch):
+    monkeypatch.delenv("PRC_MAILTO", raising=False)  # S10 override must not leak into this test
     cfg = config.load_run_config(_write(tmp_path, BASE))
     assert "mailto:someone@example.org" in cfg.user_agent()
 

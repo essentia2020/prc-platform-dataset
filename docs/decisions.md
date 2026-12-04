@@ -1,9 +1,9 @@
-# Decision log — PRC Platform Dataset 1.5.0
+# Decision log — PRC Platform Dataset 1.6.0
 
 Numbered record of every design, classification and process decision. 
 Each entry states the date, the question, the options considered, the 
 decision, the evidence URL(s) and who decided. Every entry, D-001 through 
-D-078 and Q-1 through Q-5, carries decided_by: researcher. D-027 through
+D-107 and Q-1 through Q-5, carries decided_by: researcher. D-027 through
 D-031 document preparation choices; D-032 through D-035 record the decisions 
 on extraction, 2026-10-20, and govern their implementation; D-036 through D-041 
 record the decisions on normalisation, analysis and reporting, 2026-10-20; D-042 
@@ -32,12 +32,42 @@ review and target; criterion 1 and the Review Commons workflow history); dated n
 of 2026-11-05 are appended to D-007 and D-011. Confidence and 
 decision status are independent: a decided classification may retain medium or low 
 confidence without being provisional.
-D-076 records the 2026-11-05 approval in principle of notice identification,
-with implementation deferred to the next minor release.
+D-076 records the 2026-11-05 approval in
+principle of notice identification and its implementation of 2026-11-21.
 D-077 and D-078 record the decisions of 2026-11-14 on DataCite as a
 source through row-declared repository selectors and on the Octopus
 counting rule; Octopus stays `register_only` until the extraction is
 implemented.
+D-079 through D-089 record the decisions of 2026-11-15 on the eight pending
+candidates of D-072, the re-verification of the twelve earlier exclusions,
+automated evaluation outputs and the `evaluation_mode` field, the journals
+hosted on Episciences, two candidates found through the Early Evidence Base
+filter, and Preprint Club; D-090 and D-091 record the decisions of
+2026-11-16 on the findings of an independent review of those decisions and
+of its completion audit.
+Dated notes of 2026-11-15, 2026-11-16 and 2026-11-23 are appended to D-013,
+D-016, D-026, D-028, D-033, D-069, D-072, D-078, Q-3 and Q-5; they record
+what D-079 through D-091 change in those entries.
+D-092 through D-099 record the decisions of 2026-11-21 to 2026-11-23 on
+cross-row pairs, the search protocol, the six candidates deferred to this
+release, the UCL Open: Environment row, the boundaries of the ScienceOpen
+and SciPost rows, the status `resolved` of the data-quality log and
+editorial texts in the Copernicus row.
+D-100 through D-103 record the decisions of 2026-11-24 to 2026-11-27 on
+the evidence required of a candidate, on results of evaluation read
+without payment, on the candidate log and on the seven rows entered from
+it.
+D-104 records the decisions of 2026-11-28 on the catalogue of published
+papers of the Journal of Open Source Software as the source of the `joss`
+row.
+D-105 records the decisions of 2026-11-28 and 2026-11-29 on the list of
+reviewed works on Wikiversity as the source of the `wikijournal` row.
+D-106 records the decision of 2026-12-01 on Crossref peer-review records
+as the source of the `peerref` row; dated notes of 2026-12-01 are
+appended to D-058, D-092, D-093 and Q-5.
+D-107 records the decision of 2026-12-02 on the field
+`machine_readable_source` of the excluded candidates; dated notes of
+2026-12-02 are appended to D-033 and D-092.
 Decision entries in this log are identified by decision number, date and subject.
 
 ---
@@ -345,6 +375,8 @@ completion of its evidence checks; outstanding checks are stated explicitly.
   their distinct DOIs requires explicit correspondence, never a title-only
   match. The zero-intersection test remains specific to the two Qeios rows.
 - **Evidence:** https://gatesopenresearch.org/about
+- **Note, 2026-11-16:** the provisional status retained here ended with
+  D-071 (2026-11-05).
 
 ## D-014: Emerald Open Research: closure year
 
@@ -409,6 +441,9 @@ completion of its evidence checks; outstanding checks are stated explicitly.
   The final-article counting event is unchanged by this classification ruling.
 - **Evidence:** https://support.jmir.org/hc/en-us/articles/360034752692-What-is-JMIRx ;
   https://xmed.jmir.org/
+- **Note, 2026-11-16:** the axis 2 ruling is repeated for the Episciences
+  row by D-082, which is `author_initiated` on axis 1. The precedent is the
+  configuration ruling only; each such ruling is made per row.
 
 ## D-017: Access Microbiology: configuration and `model_since`
 
@@ -584,6 +619,12 @@ completion of its evidence checks; outstanding checks are stated explicitly.
   1–3 without an adequate permitted-source selector; do not treat absence
   of machine-readable records as a substantive exclusion criterion.
 - **Evidence:** `config/excluded_candidates.yaml` (per-candidate URLs).
+- **Note, 2026-11-15:** the pending checks named here are complete (D-028,
+  D-081). The exclusion of ScreenIT is reversed by D-079; the Sinai project
+  is a register row; Researchers.One is excluded under criterion 2 (D-081,
+  D-090); hypothes.is and Episciences as a platform are excluded under
+  criterion 2, verified; the record for preprint comment sections names
+  openRxiv as operator.
 
 ## Q-1: Analysis cutoff
 
@@ -626,6 +667,10 @@ completion of its evidence checks; outstanding checks are stated explicitly.
   confirmation. Coverage and selector readiness are separate from
   classification confidence and must not be concealed by clearing a flag.
 - **Evidence:** not applicable (classification governance).
+- **Note, 2026-11-16:** a conditional ruling keeps the flag until the stated
+  check is made (D-091, item 9; first applied in D-082). Medium or low
+  confidence alone still never sets it. The VeriXiv flag kept by D-013 was
+  cleared by D-071.
 
 ## D-027: Copernicus: hand-verified journal list and discussion-preprint selectors
 
@@ -702,6 +747,9 @@ completion of its evidence checks; outstanding checks are stated explicitly.
     sections remain as recorded in D-026.
 - **Evidence:** per-candidate URLs in `config/excluded_candidates.yaml` and
   `config/platforms.yaml`.
+- **Note, 2026-11-15:** superseded for ResearchHub (D-089) and for the Sinai
+  project and Researchers.One (D-081); amended for Episciences (D-081, D-082)
+  and hypothes.is (D-081). No record of this entry remains `not_verifiable`.
 
 ## D-029: Sciety retrieval: per-publisher index and group identity
 
@@ -878,6 +926,14 @@ completion of its evidence checks; outstanding checks are stated explicitly.
   `reassess_by: documentation_stabilised_before_release_freeze` in `config/excluded_candidates.yaml`; expose
   the optional scheduling field in the CSV export.
 - **Authority:** C-2 ruling (user ruling, 2026-10-20).
+- **Note, 2026-11-15:** ResearchHub is reassessed and becomes a register row
+  (D-089); its record and its `reassess_by` value are removed. State of the
+  file on 2026-11-23: The field is kept and is filled for 2 record(s):
+  `coscience`, `embo_press`.
+- **Note of 2026-12-02:** the field is filled for 6 records: `embo_press`,
+  `coscience`, `fteval`, `jxprag`, `movement_sport_sciences` and
+  `compositionality`. The last four are `pending`; the value names the
+  observation on which the candidate is assessed again.
 
 ## D-034: Sciety pagination and publisher integrity
 
@@ -1178,6 +1234,13 @@ ownership split across prefixes (Digital Twin, Cobot: part of the 10.21956
 review records owned by 10.1080) declare every owning prefix with a stem
 regex.
 
+**Note 2026-12-02:** in run_20261201_01 three review records of Open
+Research Europe (10.21956/openreseurope.25473.r74397, .r76610 and .r76614,
+created 2026-10-30) are owned by member 2560 under 10.21956, while member
+13904 owns 5,211 under 10.68336. The row now declares both owner prefixes
+for reviews (`review_doi_prefix` 10.68336 and 10.21956); works stay under
+10.68336. See DQ-027.
+
 ## D-049: Peer Community In evaluation records are journal-article records
 **Context:** the 10.24072 peer-review walk is complete with 0 items.
 PCI deposits recommendations, reviewer reports and decisions as
@@ -1454,6 +1517,14 @@ for such rows are register decisions, not analysis defaults. Rule 6 of
   Crossref probes 2026-10-31 (members 9621, 51568 and 79; prefixes 10.21428,
   10.70744, 10.15252).
 - **Authority:** instruction §9.4, §9.6; D-037, D-047.
+- **Note of 2026-12-01 (PeerRef):** the sentence above that PeerRef
+  has no admissible alternative source is superseded by D-106. The
+  service registers its referee reports with Crossref under prefix
+  10.58505, and the row `peerref` is counted from those records since
+  run `run_20261201_01`. The group is still absent from the docmaps
+  index; the row keeps the group as a cross-check, and no row of that
+  run carries `source_not_covering`. The rule of this entry is
+  unchanged. sciety/sciety#4254 stays the status of the source.
 
 ## D-059: merged into D-061, not implemented separately.
 Its mechanism (per-row attribution table, `svg.hashsalt`, limitation sentence) is implemented under D-061 for every group table and Figures 2, 3, 6, with one `count` column published as the lower bound and `rows_not_observable` split into `blocking_rows` and `excluded_rows`.
@@ -1871,6 +1942,23 @@ The descriptive `doi_pattern` of `access_microbiology` was tightened to `^10\.10
   version-free `work_doi` stem. Only the diagnostic and evidence
   description change; no work count, selector, table or figure changes.
 
+- Note 2026-11-22 (DQ-018 reconciliation completed):
+  `tools/check_f1000_early_years.py` was run against the local raw store
+  and reported no errors. It read four walk traces of
+  `works__10.12688__journal-article`: run_20261102_01/w01 (selected,
+  complete), run_20261026_01/w01 (failed), run_20261026_01/w02 (complete)
+  and run_20261027_01/w01 (complete). Each holds 545 volume-number record
+  lines, 545 distinct DOIs and 422 canonical works; the 2012 subset of
+  each is 72 record lines, 72 distinct DOIs and 71 canonical works.
+  Pooled, the 2012 subsets give 288 record lines over 72 distinct DOIs;
+  every DOI occurs four times and the four DOI sets are identical. No
+  2012 DOI is repeated within a walk, and the raw, interim and processed
+  2012 sets agree for every trace. The four-trace account of the figure
+  288 given in the note of 2026-11-05 is verified. No work count,
+  selector, table or figure changes. DQ-018 is set to `resolved`.
+  Evidence: `data/probes/dq018_check_20261122/dq018-check.json`
+  (SHA-256 2f47899f4bf9cd334acc9adeabc93c422b0e2839ecea4f06d938c73ffc9ef539).
+
 ## D-068: Cross-row preprint and version pairs are recorded, not merged
 
 - **Date:** 2026-11-05
@@ -1974,6 +2062,8 @@ The descriptive `doi_pattern` of `access_microbiology` was tightened to `^10\.10
 - **Consequences:** `config/platforms.csv` has two more columns now;
   `reports/tables/evidence_features_by_platform.csv` gains the two columns
   at the local re-run. No count, group table or figure changes.
+- **Note, 2026-11-23:** the eleven rows added in 1.6.0 carry both fields.
+  For the Episciences row `review_disclosure_timing` is `unknown` (D-082).
 
 ## D-070: MetaROR is a review or curation service on the configuration axis
 
@@ -2177,6 +2267,11 @@ The descriptive `doi_pattern` of `access_microbiology` was tightened to `^10\.10
   `cross_platform_overlap` (if any JMIRx Bio article pairs with another
   row) and Figures 1, 2, 3, 6 and 8 change; `excluded_candidates.csv`
   gains eight rows now.
+- **Note, 2026-11-23:** seven of the eight pending candidates are assessed
+  in D-080; Knowledge Commons stays `pending` (note of 2026-11-22 to D-080).
+  The pending-set test is replaced. Whether DARIAH has joined the Alliance
+  since the members list of 2026-11-05 was read is not verified; the
+  comparison with the list is to be repeated.
 
 ## D-073: Evaluation event date from `issued` only; earlier interval in the tie-break
 
@@ -2298,10 +2393,10 @@ The descriptive `doi_pattern` of `access_microbiology` was tightened to `^10\.10
   configuration or coverage. The wording binds future candidate
   assessments and the pending candidates of D-072.
 
-## D-076: Notice identification approved in principle; implementation deferred
+## D-076: Notice identification
 
 - **Date:** 2026-11-05
-- **Status:** approved in principle, implementation deferred to the next minor release
+- **Status:** decided; applied at the local re-run
 - decided_by: researcher
 - **Trigger:** ruling of 2026-11-05 on the R2 measurement following internal
   pre-submission review, 2026-11-05.
@@ -2342,6 +2437,23 @@ The descriptive `doi_pattern` of `access_microbiology` was tightened to `^10\.10
   rows from stored walks; assess false positives, false negatives and
   notice-to-target identification; propose metadata-first identification
   with the title pattern as a fallback before implementing an exclusion.
+- **Implemented 2026-11-21:** separate notices are identified, kept in the record files
+  and excluded from the work count with `exclusion_reason = correction_notice`;
+  `register_summary.csv` reports their number per row in `n_correction_notice_works`.
+  The rule is the title pattern of this entry, extended by the forms "Retraction
+  notice" and "Expression of concern", applied to `journal-article` records on the
+  25 journal-output rows. On the counted works of run_20261102_01 it selects 30
+  works: SciPost 23, JMIRx Med 4, F1000Research 2, Wellcome Open Research 1.
+  A metadata-first rule was assessed and not adopted. The stored walks do not hold
+  `update-to` (the field was not in `select`); `relation` is empty for 27 of the 30
+  notices and holds only `has-preprint` for 3. A diagnostic query to Crossref on
+  2026-11-21 found 25 of the 30 registered as updates (SciPost 23 of 23,
+  F1000Research 2 of 2, Wellcome Open Research 0 of 1, JMIRx Med 0 of 4), so update
+  metadata would miss 5 notices on two rows. `update-to` is to be added to the
+  selected fields at the next extraction.
+  Related rulings of the same date: the `withdrawn` rule also covers titles of the
+  form "[Withdrawn] ..." (Qeios); works marked as retracted in the title stay counted
+  and are reported in the data-quality log (DQ-025).
 
 ### Evidence
 
@@ -2475,6 +2587,10 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
 | `jmirx_med` | `doi:10.2196/29879` | 2021 | journal-article | notice | Correction: Author’s Responses to Peer Reviews of “Forecasting the COVID-19 Pandemic in Saudi Arabia Using a Modified Singular Spectrum Analysis Approach: Model Development and Data Analysis” |
 | `jmirx_med` | `doi:10.2196/64958` | 2024 | journal-article | notice | Correction: Human Brucellosis in Iraq: Spatiotemporal Data Analysis From 2007-2018 |
 
+- Note 2026-11-22: the raw-record reconciliation of DQ-018, named above as a
+  release-freeze blocker, was completed on 2026-11-22; see the note of that
+  date to D-067.
+
 ## Q-4: Cross-DOI work correspondence for Gates Open Research / VeriXiv
 
 - **Date:** 2026-10-20
@@ -2493,13 +2609,19 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
 ## Q-5: alternative sources for Sciety groups absent from the docmaps index
 
 - **Date:** 2026-10-30
-- **Status:** partly resolved; PeerRef open, not for this release
+- **Status:** resolved; PeerRef is counted from Crossref since 2026-12-01
+  (D-106)
 - decided_by: researcher
 - **Question:** MetaROR, Review Commons, PeerRef and The Unjournal list evaluations on their Sciety group pages and own sites, but are absent from the docmaps index. Which admissible source, if any, would carry them, and under what register entry?
 - **Decision so far:** none in 1.4.0. The rows stay `quantified` / `source_not_covering`; group cells exclude and name them (D-061).   Update 2026-10-31: Crossref selectors are available for MetaROR and The
   Unjournal (D-058 follow-up, D-063); Review Commons and PeerRef depend on
   sciety/sciety#4254.
 - Update 2026-10-31: Crossref selectors adopted for The Unjournal (D-063), MetaROR (D-064) and Review Commons (D-065), all applied at the next extraction. PeerRef remains source_not_covering and depends on sciety/sciety#4254; a direct request to the service follows if Sciety declines.
+- **Note, 2026-11-15:** the Early Evidence Base is a possible diagnostic
+  source for PeerRef; the probe is deferred.
+- **Note of 2026-12-01:** PeerRef is counted from its Crossref
+  peer-review records (D-106); the question is closed for the four
+  services. The probe of the Early Evidence Base was not made.
 
 ## D-077 DataCite admitted as a source through row-declared repository selectors only
 
@@ -2654,3 +2776,1516 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
 - **Evidence (note):** https://www.octopus.ac/blog/introducing-pearls ;
   https://www.ukrn.org/2023/09/15/octopus_blog/ ;
   `data/probes/datacite_probe_20261114T103951Z/`
+- **Note, 2026-11-16:** the `data_source` vocabulary has no value for
+  DataCite. It is extended when the `octopus` row is written and quantified,
+  together with the statements naming two permitted sources (D-077,
+  Consequences); nothing changes in 1.6.0.
+
+## D-079: Automated evaluation outputs satisfy criterion 2; `evaluation_mode`
+
+- **Date:** 2026-11-15
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** ScreenIT was excluded under D-026 because its outputs are
+  produced by automated screening tools. QED Science publishes a catalogue of
+  preprints selected by an automated score. Does a public output produced
+  without human reviewers satisfy criterion 2, and how are such series kept
+  apart from human evaluation in the counts?
+- **Options considered:** (a) keep automated outputs outside the register;
+  (b) admit them when the output is public and attributable to the service,
+  mark them with a new field and report them outside the class totals;
+  (c) admit them without distinction.
+- **Decision:** (b). A public evaluation or curation output attributable to
+  the service satisfies criterion 2 whether or not human reviewers produced
+  it. A new register field `evaluation_mode` takes the values `human` and
+  `automated`; all 45 existing rows are `human`. Rows with
+  `evaluation_mode: automated` are shown separately and enter neither the
+  class totals nor the grand total. The exclusion of ScreenIT under D-026 is
+  reversed. In release 1.6.0 the two automated rows (ScreenIT; the QED
+  Science catalogue "The 1%") are `register_only`.
+  Outcome for ScreenIT (2026-11-20): the row is `dormant` with
+  `launch_year`, `model_since` and `coverage_start_year` 2020 and
+  `coverage_end_year` 2022. The Sciety catalogue showed 24,814 evaluations
+  on 2026-11-19; the earliest evaluation found in the group feed is dated
+  2020-05-06 and the latest 2022-06-05 (3 of 2,361 feed pages did not
+  open). The end year is the year of the latest evaluation, after the
+  `ncrc` row; no statement of the group about a suspension was found.
+  `data_source` is `none` and the group slug is recorded in
+  `sciety_group_slug`: the validator requires a nested Sciety selector for
+  `data_source: sciety`, and that selector would schedule the group for
+  extraction.
+- **Consequences:** `register_meta` and `src/common/register.py` declare the
+  vocabulary before any row uses it;
+  `src/analyse/build_aggregates.py` excludes automated rows where the
+  headline tables are formed, not where group members are collected, so
+  that an automated row cannot take over the earlier attribution of a
+  work; `docs/data_dictionary.md` and
+  `docs/analysis_plan.md` state the rule.
+- **Evidence:** https://sciety.org/groups/screenit/about;
+  https://the-one-percent.qedscience.com/ (both retrieved 2026-11-15);
+  https://sciety.org/groups (2026-11-19);
+  https://sciety.org/articles/activity/10.1007/s11071-020-05946-3;
+  https://sciety.org/articles/activity/10.5664/jcsm.10422;
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC9620783/ (2026-11-19 and
+  2026-11-20).
+
+## D-080: Assessment of the eight pending candidates of D-072
+
+- **Date:** 2026-11-15; CoScience amended 2026-11-16 (D-090)
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** D-072 recorded eight PRC Alliance members as pending. What is
+  recorded for each, and for the related services met during the assessment?
+- **Decision:**
+  - Register rows, all `register_only`: Research Ideas and Outcomes, article
+    types without mandatory pre-publication review (D-088); Replication
+    Research (`author_initiated` high, `hybrid_public_discussion` medium,
+    `overlay_journal`, counting event `final_article`; the Senior or
+    Associate Editors take the final decision; reviewer names are published
+    unless a reviewer asks for pseudonymisation; `review_disclosure_timing`
+    is `unknown`, because the constitution states that full reports are
+    published after the final decision, for which the vocabulary has no
+    value; D-091); The Scientific Review (D-087); Psicológica and the
+    DIGITAL.CSIC review module (D-086); the QED Science catalogue and
+    ScreenIT (D-079; both `community_initiated`,
+    `review_or_curation_service`; ScreenIT `dormant`).
+  - Excluded, criterion 2, `comparator: false`: openRxiv (a preprint server
+    operator; it issues no evaluation output of its own), Knowledge Commons,
+    Open Scholar (the candidate name is corrected from "OpenScholar"; the
+    organisation coordinated the DIGITAL.CSIC module and the Psicológica
+    model but issues no evaluations itself), Openlab Ecuador, and the QED
+    Science tool for authors.
+  - Excluded, criterion 1, `comparator: true`: Research Ideas and Outcomes,
+    article types with mandatory pre-publication review (D-088).
+  - `not_verifiable`: LIBRE (the operator's page describes the design, review
+    DOIs and the end of the project; no published review has been found, so
+    criterion 2 is not confirmed) and CoScience, formerly the Self-Journal of
+    Science (criterion 3: the home page does not describe the workflow; no
+    review on an article page has been verified).
+- **Consequences:** the set of pending records defined by D-072 no longer
+  exists; `test_alliance_pending_candidates_are_recorded` is replaced by a
+  check that none of the eight Alliance identifiers is pending and that the
+  pending set equals the six records named in D-083 and D-090.
+- **Evidence:** `config/excluded_candidates.yaml` and the register rows
+  (per-candidate URLs); https://openscholar.info/projects/libre/ and
+  https://www.sjscience.org/ (retrieved 2026-11-16).
+- **Note of 2026-11-22 (state of the register and of the excluded-candidates
+  file):** seven of the eight candidates of D-072 are assessed. Knowledge
+  Commons is recorded as `pending` (`verified_on`
+  2026-11-05), not as excluded under criterion 2; by the ruling of
+  2026-11-21 it is assessed in release 1.6.0 together with the five
+  services of D-090, point 7. EMBO Press is no longer pending (D-083), so
+  the pending set consists of Knowledge Commons and those five services.
+  Replication Research: the register records `review_disclosure_timing`
+  `during_review`; the full reviews and the decision of the editor posted
+  after each round, before the final decision, were read for four
+  manuscripts on 2026-11-20 (`configuration_note` of the row). The value
+  `unknown` given above and in D-091, point 2, is superseded.
+
+## D-081: Re-verification of the twelve earlier exclusions
+
+- **Date:** 2026-11-15; Researchers.One amended 2026-11-16 (D-090)
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** Twelve records of `config/excluded_candidates.yaml` carried
+  decisions of 2026-10-20 (eight verified, four not verifiable). Do they
+  stand after the platforms' pages were read again?
+- **Decision:** Three records move to the register as `register_only` rows:
+  ScreenIT (D-079), ResearchHub (D-089) and the Sinai Immunology Review
+  Project (`community_initiated` medium, `review_or_curation_service`
+  medium, `dormant`, series left open; criterion 3 rests on the project's
+  own GitHub repository under the own-source rule of D-090). Nine stay
+  excluded:
+  - GigaScience, GigaByte, PeerJ: criterion 1, `comparator: true`. Reasons
+    are rewritten; GigaByte is marked for reassessment after a Crossref
+    probe of preprint links; the PeerJ operator is PeerJ, part of Taylor &
+    Francis Group.
+  - EMBO Early Evidence Base: criterion 2; a diagnostic source only (D-065).
+  - PubPeer: criterion 2, `comparator: false`.
+  - Hypothesis (annotation tool) and journal clubs built on it: from
+    `not_verifiable` to criterion 2, verified. A club with its own operator
+    and described process is assessed as a separate candidate (D-084).
+  - Episciences as a platform: from `not_verifiable` to criterion 2,
+    verified; the journals that publish review reports are a register row
+    (D-082).
+  - Comments on bioRxiv and medRxiv: criterion 2; the operator is openRxiv.
+  - Researchers.One: from criterion 3, `not_verifiable`, to criterion 2,
+    `comparator: false`, verified. Articles are public on submission and the
+    service calls its public comment section its peer review, but no
+    structure, reviewer requirement, identifier or service-issued assessment
+    is described, and the comments read on two article pages on 2026-11-16
+    are not reviews. The terms still speak of "public or traditional/private
+    review". The Journals and Communities features were not examined and are
+    the condition for reassessment.
+- **Supersedes:** D-026 and D-028 for ScreenIT, Sinai and Researchers.One;
+  D-028 and D-033 for ResearchHub; amends D-026 and D-028 for hypothes.is,
+  Episciences and the comment sections.
+- **Evidence:** `config/excluded_candidates.yaml` (per-candidate URLs);
+  https://researchers.one/faqs and https://researchers.one/terms (copies of
+  2026-11-16).
+- **Note of 2026-11-22 (state of the register and of the excluded-candidates
+  file):** Sinai Immunology Review Project: the register records
+  `coverage_end_year` 2020, the year of the latest review found in the
+  history of the project repository (`model_note` of the row); the series
+  is not left open. GigaByte: the probe of preprint links was made on
+  2026-11-20; in 20 articles a preprint was named for every article, and
+  its first version preceded submission in 3, followed submission in 14
+  and could not be dated in 3. The record stays excluded under criterion 1
+  as a comparator.
+
+## D-082: Journals hosted on Episciences that publish review reports
+
+- **Date:** 2026-11-15; wording and axis ruling of 2026-11-16 (D-090);
+  probe outcome of 2026-11-20
+- **Status:** decided; applied 2026-11-20; the row stays provisional
+- decided_by: researcher
+- **Question:** Episciences requires a preprint in an open archive before
+  evaluation but leaves the publication of reports to each journal. Is there
+  a register row, and for which journals?
+- **Options considered:** (a) keep the platform excluded as a whole; (b) one
+  row per journal; (c) one row listing the journals verified by hand, after
+  the Copernicus precedent (D-027).
+- **Decision:** (c). The catalogue of 2026-11-15 lists 48 journals. Three
+  state that review reports are published with accepted articles: Movement
+  & Sport Sciences – Science & Motricité, Journal of Theoretical,
+  Computational and Applied Mechanics, and Journal of Studies of Earth's
+  Deep Interior. They form one `register_only` row, `author_initiated`
+  (medium), `overlay_journal`, `editorial_decision_observed` binary,
+  `review_disclosure_timing` unknown (see the outcome below). The row is
+  `core_publish_first` (medium) by a row-specific ruling after D-016: the
+  preprint is public before review, no public discussion precedes the
+  decision and reports appear with or after the accepted article;
+  `provisional: true` under D-091, item 9: the ruling is conditional on
+  the probe. For the other 45 journals publication
+  of reports is not confirmed; they stay outside the row. Compositionality,
+  whose policy allows an editor's commentary with an accepted article, is
+  recorded as a candidate pending one published example.
+  Probe conditions: a journal stays in the row when at least one published
+  report is found for an article accepted under the policy in force, and
+  leaves it when none is found on the article pages and in the open archive
+  for all articles of the window (articles published after the policy
+  started and at least three months before the probe; all articles when
+  fewer than ten). The share of articles with a report is descriptive and
+  sets the confidence level. The flag is cleared when the practice is
+  confirmed for at least one journal and the time of disclosure is
+  established. If no report is found for Movement & Sport Sciences, which
+  is moving new submissions to the platform, it becomes a candidate.
+  Outcome of the probe (2026-11-19 and 2026-11-20). Journal of
+  Theoretical, Computational and Applied Mechanics stays: a public review
+  file was confirmed for 41 of 60 articles published up to 2026-08-19, the
+  earliest on 2021-04-16; Crossref carries a `has-review` relation for 38
+  of 64 articles; the file appeared between the day of publication and
+  163 days later; all eight review records created for articles published
+  since 2026-04-13 show "No file". Journal of Studies of Earth's Deep
+  Interior stays: no article page links to a report, but the original
+  reviewer comments with the authors' replies were found for 2 of 10
+  articles in non-final versions of the authors' deposits on Zenodo, in both
+  cases before acceptance; the open archive is one of the two places named
+  in the probe conditions. The date on which its policy took effect is not
+  established. Movement & Sport Sciences becomes a candidate: the move to
+  the platform was announced on 2026-11-06 and no article was published
+  there on 2026-11-19. The row therefore lists two journals. `launch_year`,
+  `model_since` and `coverage_start_year` are 2021, the year of the first
+  documented public review file, not the year in which a journal or the
+  platform was founded. `organisation_id` is `ccsd`, the operator of the
+  platform; CCSD takes no editorial decisions and the journals have
+  different owners. `configuration_confidence` is low, because the share
+  of articles with a confirmed report is below 80 per cent in both
+  journals. `review_disclosure_timing` is `unknown`: the two journals
+  differ and no single value applies. The flag `provisional: true` stays,
+  because the time of disclosure is not established.
+- **Evidence:** https://www.episciences.org/journals/ (2026-11-15);
+  https://jtcam.episciences.org/page/submission;
+  https://zenodo.org/records/4696158;
+  https://hal.science/hal-04199894/document;
+  https://jsedi.episciences.org/en/for-authors;
+  https://zenodo.org/records/16420567;
+  https://zenodo.org/records/20084922;
+  https://manager.episciences.org/mss/news/index;
+  https://www.ccsd.cnrs.fr/en/publish-review-curate-prc/ (2026-11-19).
+
+## D-083: EMBO Press and Peerage of Science excluded under criterion 1
+
+- **Date:** 2026-11-15; Peerage of Science amended 2026-11-16 (D-091);
+  probe outcome of 2026-11-20
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** The Early Evidence Base filter names EMBO Press and Peerage
+  of Science among its sources. Are they candidates?
+- **Decision:** EMBO Press was first recorded as `pending` (`failed_criterion:
+  null`, `comparator: false`): preprints are encouraged, not required, and
+  the review process file is published for accepted papers, but authors may
+  ask for journal reports to be posted on a preprint; the size and timing of
+  that route are unknown. Manuscripts arriving through Review Commons are
+  counted in the Review Commons row. Peerage of Science is excluded under
+  criterion 1, `comparator: true`, verified. Its own site no longer opens;
+  archived copies of the site (FAQ and review examples, snapshots of
+  2017-01-13; "How it works", snapshot of 2017-01-12), saved by the
+  completion audit, describe access to manuscripts and reviews only after
+  validation and under a non-disclosure agreement. Archived copies are an
+  own source for an exclusion (D-090). The record was `not_verifiable`
+  under criterion 3 until the snapshots were on file.
+  Outcome of the probe (2026-11-20). EMBO Press is excluded under
+  criterion 1, `comparator: true`, verified: in ten articles of 2023 to
+  2025 selected because a preprint preceded submission, eight review
+  process files held reports commissioned by the journal, one a transfer
+  from Review Commons and one a transfer from another journal. The route
+  by which journal reports are posted on a preprint on request was not
+  examined; its size is unknown, and it would be assessed as a separate
+  candidate.
+- **Evidence:** https://www.embopress.org/transparent-process;
+  https://eeb.embo.org/about (2026-11-15).
+
+## D-084: Preprint Club is a register row
+
+- **Date:** 2026-11-15
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** The journal club that succeeded the Sinai project posts
+  reviews of preprints on its own site. Is it a register row?
+- **Decision:** Yes, `register_only`: `community_initiated` (high),
+  `review_or_curation_service` (high), `review_service`, active;
+  `launch_year` and `coverage_start_year` 2024, by the earliest dated review
+  found on the site (2024-05-03), after the JMIRx Bio precedent of D-072.
+  An article by the club dates its start to late 2020; an article is not an
+  own source (D-090), so the year is kept in the note with attribution, and
+  both years move together if earlier reviews are found. Speakers
+  choose preprints posted elsewhere; reviews follow a standard format with
+  three scales and are posted on the club's site; the club takes no
+  publication decision. It is a separate organisation from the Sinai
+  project (separate rows after D-022). Notes for the row: not every
+  discussed preprint receives a written review; the review list holds 99
+  distinct review pages (2026-11-15); reviews carry no identifiers; the site
+  also carries a review by a group from other institutions, so the four
+  founding institutions are not an exhaustive description of the operator.
+- **Evidence:** https://www.preprintclub.com/mission;
+  https://www.preprintclub.com/preprint-reviews (2026-11-15).
+- **Note of 2026-11-22 (state of the register and of the excluded-candidates
+  file):** the register records `launch_year` and
+  `coverage_start_year` 2020, not 2024: the page of the first hub of the
+  club states that it was founded in 2020, and the earliest review found
+  on the site is dated December 2020 and is also kept in an archived copy
+  of June 2021 (`model_note` of the row). The current list on the site
+  shows the latest 100 reviews only, starting in May 2024. Point 6 of
+  D-091 is superseded for this row.
+
+## D-085: When an evaluation output is attributable to a service
+
+- **Date:** 2026-11-15; three-condition form of 2026-11-16 (D-090)
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** Neither the scheme nor the log states how reader comments
+  are told apart from evaluation outputs under criterion 2; the earlier
+  cases (PubPeer and preprint comment sections excluded; ScienceOpen,
+  Octopus, PREreview and Peeriodicals in the register) were decided one by
+  one.
+- **Options considered:** (a) any one of a list of features suffices; (b)
+  three conditions must hold together, with the features as evidence.
+- **Decision:** (b). An output satisfies criterion 2 when it is public,
+  evaluative in content and tied to the service's process. Evidence of the
+  third condition: a distinct record type for reviews or assessments; a
+  structure or template set by the service; requirements on reviewers, or
+  their invitation or approval by the service; identifiers of the output; an
+  assessment or status issued by the service on the work. Openness to any
+  registered user is not an obstacle. A service's own description of its
+  comments as peer review is not sufficient for inclusion.
+- **Applied to:** Researchers.One (excluded, D-081), The Scientific Review
+  (D-087), Sinai and Preprint Club (included), the comment sections of
+  bioRxiv and medRxiv (excluded).
+
+## D-086: Psicológica and the DIGITAL.CSIC review module are two rows
+
+- **Date:** 2026-11-15; probe outcome of 2026-11-20
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** Psicológica is published only in the DIGITAL.CSIC repository
+  and runs on the software of its review module; the reviews of both sit in
+  one repository. One row or two?
+- **Decision:** Two rows and two organisations, after the two Qeios rows of
+  D-001. Row `psicologica` (SEPEX and the University of Valencia;
+  `author_initiated` high, `hybrid_public_discussion` medium,
+  `overlay_journal`; `launch_year`, `model_since` and `coverage_start_year`
+  2022, the year from which the journal operates through the repository,
+  after the MedEd Publish precedent; counting event `final_article`) counts
+  manuscripts of the journal: the editor invites reviewers, signed reviews
+  are posted from submission (with DOIs for reviews posted in 2022 and
+  2023 only: 20 of the 85 reviews harvested in November 2026 carry one,
+  the latest posted on 2023-03-31), the editor accepts or rejects, and
+  rejected manuscripts stay public with their reviews but are not counted
+  under `final_article`. Medium confidence on axis 2: a submission may be
+  rejected before the preprint is posted for serious methodological or
+  linguistic problems, which is more than a technical check. Row
+  `digital_csic_review_module` (CSIC; `author_initiated`) counts only
+  reviews invited by authors of works outside the journal; there is no
+  decision. Conditions: the probe assigns the records of the module
+  collection to one row or the other; the module row is `dormant` if only
+  the reviews of the 2016 pilot exist outside the journal; a DataCite path
+  under D-077 belongs to the row whose reviews carry DOIs.
+  Outcome of the probe (2026-11-19 and 2026-11-20). A harvest of the
+  review collection returned 103 reviews: 85 of manuscripts of
+  Psicológica (2022 to 2026), 4 of articles of the bulletin Iberomyrmex
+  (2025) and 14 of 7 works outside journals, deposited between 2016-04-06
+  and 2018-04-17. The module row covers the 14 reviews; six of them come
+  from the pilot on the e-IEO repository and are items of the review
+  collection of DIGITAL.CSIC. The row is `dormant` with
+  `coverage_start_year` 2016 and `coverage_end_year` 2018, the year of the
+  latest review, after the `ncrc` row; the operator has not announced the
+  end of the service. `classification_confidence` is high (a CSIC page
+  states that reviews are conducted at the invitation of the authors) and
+  `configuration_confidence` is medium (the module is described as
+  separate from editorial services, but no source states that no decision
+  follows); `provisional` is false. None of the 14 reviews carries a DOI,
+  so there is no DataCite path for this row. A review is assigned to a
+  row by the collection of the reviewed work; this was done by hand and is
+  not part of the pipeline. Iberomyrmex is recorded as an excluded
+  candidate under criterion 1: its four reviews are attached to
+  publisher's versions of published articles and no preprint posted
+  before review was found; open review is voluntary according to the web
+  instructions; 4 of 13 items of the journal collection have a review,
+  all from 2025. It is reassessed if reviews appear for articles of the
+  2026 volume or a preprint posted before review is found.
+- **Evidence:** https://psicologicajournal.com/about/;
+  https://psicologicajournal.com/for-authors/;
+  https://digital.csic.es/handle/10261/131210 (2026-11-15);
+  https://www.cid.csic.es/biblioteca/article/open-peer-review-module?lang=en;
+  https://bibliotecas.csic.es/es/modulo-revisiones-abiertas-dc-destacado;
+  https://digital.csic.es/handle/10261/309518;
+  https://iberomyrmex.mirmiberica.org/en/author-instructions
+  (2026-11-19 and 2026-11-20).
+
+## D-087: The Scientific Review: basis of criterion 2 and the qualifying review
+
+- **Date:** 2026-11-15
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** Reviews on the platform are open comments by users. What
+  satisfies criterion 2, and which review qualifies a work for counting?
+- **Decision:** Row `the_scientific_review`, `register_only`,
+  `author_initiated` (medium), `core_publish_first` (medium). Criterion 2
+  rests on public signed reviews and on the article-level assessment issued
+  by the platform. Comments whose visibility the reviewer has restricted are
+  not counted. The qualifying review is the platform's own "substantive
+  review" (a comment with at least three "Notable" marks); the counting rule
+  follows Qeios (first public posting plus at least one qualifying review).
+  Medium confidence: reviews of imported, previously published works may be
+  a second entry route; first submissions pass a brief editorial check; the
+  platform describes itself as a beta.
+- **Consequences:** the `eligibility_events` text matches the D-036 pattern;
+  the pinned set of `tests/test_binding_decision_consistent.py` is updated
+  deliberately.
+- **Evidence:** https://thescientificreview.org/about;
+  https://thescientificreview.org/how-tsr-differs (copies of 2026-11-15).
+- **Note of 2026-11-29 (the qualifying review):** the guide for reviewers
+  of the platform, read on 2026-11-29, names no number of marks: "A
+  comment substantial enough to earn Notables counts as a substantive
+  review", and it lists substantive reviews as "comments strong enough to
+  be marked Notable". The threshold of three marks in the decision above
+  is not found there; whether a page read on 2026-11-15 stated it was not
+  established. The row follows the wording of the guide: the qualifying
+  review is a public comment that carries the mark Notable. On
+  2026-11-29 three such comments, by two users who are not among the
+  authors, stood under one work of eight (note to D-101); the number of
+  marks on each comment was not recorded. The guide also states that a
+  review stays attached to a work through its new versions, which agrees
+  with `version_linked_review: false`. The values of the row are
+  unchanged.
+
+## D-088: Research Ideas and Outcomes: two arrangements; editorial screening
+
+- **Date:** 2026-11-15
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** The journal requires pre-publication review for eight
+  article types and publishes sixteen others without it, after an editorial
+  evaluation, opening them to post-publication review. How is each
+  arrangement recorded, and does the editorial evaluation fail criterion 1?
+- **Decision:** The sixteen article types form row `rio_voluntary_review`,
+  `register_only`: `author_initiated` (high), `core_publish_first` (medium),
+  `editorial_decision_observed` none. The eight types with mandatory review
+  are an exclusion under criterion 1 with `comparator: true`: such a
+  manuscript is not published without two positive reviews or the
+  endorsement of a journal editor, and a preprint is optional for authors.
+  An editor's evaluation of a manuscript before publication without peer
+  review is treated as screening, not as evaluation in the sense of
+  criterion 1; whether this applies to another service is decided case by
+  case. The publisher announced on 2026-10-28 that the journal will have
+  moved to a full publish-review-curate model by mid-2027.
+  Outcome of the reading of 2026-11-20: in 20 articles of the sixteen
+  types (not a random sample) no review or comment dated after
+  publication was found on the pages of the journal; 14 articles had no
+  reviews and 6 had ten reviews marked as pre-submission or
+  pre-publication. `configuration_confidence` is therefore low, not
+  medium.
+- **Evidence:** https://riojournal.com/about (2026-11-15, 2026-11-16);
+  https://blog.pensoft.net/2026/10/28/research-ideas-and-outcomes-rio-journal-joins-the-publish-review-curate-alliance-as-a-founding-member/.
+
+## D-089: ResearchHub: funding proposals with public reviews
+
+- **Date:** 2026-11-15; counting rule of 2026-11-16 (D-090, D-091); probe
+  outcome of 2026-11-20
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Question:** ResearchHub was excluded because two descriptions of its
+  journal disagreed (D-028, D-033). What is the evaluated object, and is the
+  workflow now verifiable?
+- **Decision:** Row `researchhub_funding_proposals`, `register_only`,
+  `author_initiated` (medium), `core_publish_first` (medium),
+  `editorial_decision_observed` none, active. The evaluated objects are
+  funding proposals posted publicly, not journal articles. Reviews are
+  public and signed; any verified expert may submit one; editors select up
+  to two per proposal for payment. All public reviews written by people under
+  the programme count, not only the paid ones. Evaluations labelled "AI
+  Review" appear beside them; they do not qualify a proposal for this row
+  and are a candidate for a separate series with
+  `evaluation_mode: automated`, once it is established who issues them
+  (D-091). Criterion 3 is treated as satisfied: the
+  documentation states that the journal now publishes Registered Reports
+  only, although an earlier page describing a preprint-first journal is
+  still online. Limitation: the object is a proposal rather than a completed
+  work; the documentation says both that peer review does not determine
+  funding and that reviews give funders the context for deciding which
+  proposals to support; the winner is chosen by the funder.
+  Outcome of the probe (2026-11-19 and 2026-11-20). `launch_year`,
+  `model_since` and `coverage_start_year` are 2025: the foundation
+  announced the public launch of the funding mechanism with paid review of
+  preregistrations on 2025-04-23. A crowdfunding pilot with proposals open
+  to review is described for 2024, but no dated review from the pilot was
+  found; the earliest dated review was not established either, so the
+  year rests on the announcement. The journal documentation dated
+  2026-03-02 still describes an editor's decision on reviewed preprints
+  and the documentation dated 2026-08-13 states that the journal publishes
+  Registered Reports exclusively; the date of the change is not announced.
+  Crossref holds 82,383 records of type report under prefix 10.55277 and
+  no record of type peer-review or review relation, so the row has no
+  selector and `review_has_doi` is false. "AI Review" was seen on 2 of 10
+  proposals opened on 2026-11-19, under one account; the ten are not a
+  sample of the programme and the issuer is not established. The terms of
+  service effective 2026-04-21 take peer review content out of the CC BY
+  licence and restrict automated processing.
+- **Supersedes:** D-028 and D-033 for ResearchHub.
+- **Evidence:** https://www.researchhub.com/journal;
+  https://www.researchhub.com/peer-review;
+  https://docs.researchhub.com/researchhub/product-features/peer-reviews
+  (2026-11-15);
+  https://blog.researchhub.foundation/funding/;
+  https://blog.researchhub.foundation/how-to-reform-science-funding/;
+  https://docs.researchhub.com/researchhub-foundation/programs-and-initiatives/researchhub-journal-rhj;
+  https://www.researchhub.com/tos (2026-11-19).
+
+## D-090: Decisions on the independent review of 2026-11-15
+
+- **Date:** 2026-11-16
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Trigger:** an independent review of the decisions D-079 to D-089
+  against the platforms' own pages (report of 2026-11-15). It did not cover
+  every cell of the eleven draft rows, the published reports of the
+  Episciences journals, or any query to Crossref, DataCite or HAL.
+- **Decision:**
+  1. Own source (criterion 3): a resource under the operator's control — its
+     site, its repository, a group profile it maintains, or an archived copy
+     of its site with the snapshot date. A journal article, even one written
+     by the project, is not an own source. Archived copies are admitted for
+     exclusions and for closed or dormant services.
+  2. D-085 takes the three-condition form.
+  3. Researchers.One is excluded under criterion 2 (D-081); CoScience is
+     `not_verifiable` (D-080); Peerage of Science stays `not_verifiable`
+     until snapshot copies are on file (done under D-091, see D-083); the
+     reason for LIBRE is rewritten (D-080).
+  4. Episciences: "publication of reports not confirmed" replaces "fails
+     criterion 2" for the 45 journals; row-specific ruling on axis 2 with
+     `provisional: true`; probe conditions as in D-082.
+  5. ResearchHub: all public reviews of the programme count, not only the
+     paid ones (D-089; narrowed to reviews written by people by D-091).
+  6. Organisations are counted as distinct `organisation_id` values; the
+     identifier is a register key, not a legal entity.
+  7. Five services named by the review are recorded as `pending` for the
+     next release: TSL Preprint Club, Discrete Analysis, XSci, llmXive
+     (reviewed preprints only) and AiraXiv.
+  8. Corrections of fact: the endorsement clause for RIO (D-088); the count
+     of Preprint Club review pages (D-084); a DataCite path through a Zenodo
+     community is not available to Replication Research under D-077; the
+     D-078 Octopus row joins the D-036 set when it is written.
+- **Open at the time:** `reviewer_identity_disclosed` for RIO; closed by
+  D-091.
+- **Consequences:** register 45 → 56 rows and 27 → 38 `organisation_id`
+  values, all eleven new rows `register_only`; `excluded_candidates` 20 → 24
+  records (15 verified, 3 not verifiable, 6 pending; 4 with
+  `comparator: true`); amended by D-091; final numbers in the note to D-091.
+
+## D-091: Decisions on the completion audit of 2026-11-16
+
+- **Date:** 2026-11-16
+- **Status:** decided; applied 2026-11-20
+- decided_by: researcher
+- **Trigger:** a second pass of the independent review over the eleven draft
+  rows (528 field values), sixteen open questions and the 45 Episciences
+  journals outside the row, with saved evidence. Verdicts on the field
+  values: 142 confirmed, 3 refuted, 206 not found, 177 project-defined. Of
+  the 81 empty values, a value was found for five. Of the sixteen
+  questions, one was confirmed, two refuted, twelve not found and one could
+  not be checked. For 44 of the 45 journals no published report was found;
+  one states that reports are not published; the sample of recent articles
+  was incomplete for fourteen journals. No query was made to Crossref,
+  DataCite or HAL. "Not found" is not a negative value.
+- **Decision:**
+  1. RIO: `reviewer_identity_disclosed` is `optional` (the page states "no
+     anonymity option" and also allows anonymity for journal-invited
+     post-publication reviewers); `launch_year` 2015.
+  2. Replication Research: `review_disclosure_timing` `unknown`,
+     `reviewer_identity_disclosed` `optional`, the deciding editors named
+     (D-080). The "Read reviews" links seen on the journal site on
+     2026-11-15 disagree with the constitution and are to be checked on one
+     manuscript.
+  3. Peerage of Science: criterion 1, `comparator: true`, verified (D-083).
+  4. Psicológica: `discipline_scope` `social_sciences`,
+     `publish_arrangement` `external_preprint_server`, axis 2 confidence
+     medium, years 2022 (D-086). DIGITAL.CSIC module: `curation_arrangement`
+     `platform_own`.
+  5. ResearchHub: the row requires a review written by a person;
+     evaluations labelled "AI Review" are kept apart (D-089).
+  6. Years of register-only rows: `coverage_start_year` equals
+     `launch_year`. Preprint Club: both 2024 (D-084).
+  7. Replication Research and Psicológica are counted at the final article,
+     as SciPost is.
+  8. Researchers.One: a journal hosted on the platform is added to the
+     condition for reassessment (D-081); no new pending record.
+  9. A conditional ruling keeps `provisional: true` until its stated check
+     is made; extends Q-3; applies to the Episciences row (D-082).
+- **Not settled:** `launch_year` was not found for ScreenIT, ResearchHub and
+  the Episciences row, so rule 6 cannot be applied to them and the register
+  validator will not accept these rows; statuses `active` and `dormant` are
+  not confirmed for seven rows; CoScience and LIBRE stay `not_verifiable`;
+  for the Episciences row no report was found in five articles each of two
+  journals, and for the third the linked HAL records could not be opened.
+  Settled on 2026-11-19 and 2026-11-20: `launch_year` is 2020 for
+  ScreenIT (D-079), 2025 for ResearchHub (D-089) and 2021 for the
+  Episciences row (D-082).
+- **Consequences:** `excluded_candidates` 24 records: 16 verified, 2 not
+  verifiable, 6 pending; 5 with `comparator: true`. Register unchanged at
+  56 rows.
+- **Note of 2026-11-22 (state of the register and of the excluded-candidates
+  file):** the register holds 56 rows (42 `quantified`, 14
+  `register_only`) and 38 `organisation_id` values; `excluded_candidates`
+  holds 25 records: 17 verified, 2 not verifiable, 6 pending; 6 with
+  `comparator: true`. Iberomyrmex was added by D-086 and EMBO Press moved
+  from pending to an exclusion under criterion 1 by D-083. Points 2 and 6
+  are superseded for Replication Research (note to D-080) and Preprint
+  Club (note to D-084).
+
+## D-092: Cross-row preprint and version pairs are merged through a pair map
+
+- **Date:** 2026-11-22; amended 2026-11-30
+- **Status:** decided; code applied 2026-11-22; applied to the counts on
+  2026-12-01 (run `run_20261201_01`)
+- decided_by: researcher
+- **Question:** D-068 recorded 105 pairs of works counted in different rows
+  and deferred their merging. Which relations merge two works in the
+  deduplicated tables, and how is a pair shown?
+- **Options considered:** (a) extend the per-row pairing of D-041, which
+  rewrites the canonical identifier on both rows; (b) a separate pair map
+  read only by the deduplicated tables and the overlap table; (c) keep the
+  limitation of D-068.
+- **Decision:** (b). Identifiers and work files of the rows are not
+  rewritten. A pair is formed by a `has-preprint`, `is-preprint-of`,
+  `is-version-of` or `has-version` relation whose target is a work counted
+  in another row. Only groups of exactly two identifiers are merged, and
+  only when no row counts both; conflicts and chains are not merged and are
+  recorded. A pair is counted once, in the row of its earliest counting
+  event. Titles and OpenAlex never create a pair. In
+  `cross_platform_overlap.csv` a pair takes one line, keyed by the
+  identifier of the asserting record, with the other identifier in the new
+  column `paired_work_id`. The rule differs from D-041, which stays in
+  force for the rows that declare a `preprint_pair`. The module does not
+  read the declared pairs: D-041 rewrites the identifier at normalisation,
+  and the map works on the identifiers as normalised.
+- **Evidence:** probe `pair_probe_20261122T080811Z` on the files of
+  2026-11-05: 105 pairs, 86 with relations of both families, 18 with a
+  version relation only and 1 with a preprint relation only; no conflict,
+  no chain and no pair inside one row; the asserting record belongs to
+  eLife Reviewed Preprints in 104 pairs and to Wellcome Open Research in 1.
+  Title comparison of the 19 pairs with one relation family
+  (`pair_titles_20261122T083431Z`): 15 titles agree and 4 differ; in all
+  four the preprint record points to the eLife work. The 86 pairs with both
+  families were not compared by title. `src/common/cross_row_pairs.py`,
+  `tests/test_cross_row_pairs.py` (12 unit tests),
+  `tests/test_cross_row_pairs_pipeline.py` (6 tests through the whole
+  pipeline on synthetic records, 2026-11-30),
+  `src/analyse/build_aggregates.py`.
+- **Consequences:** at the re-run the all-rows deduplicated series is
+  expected to fall by 105 works (82 `author_initiated`, 23
+  `community_initiated`); `analysis_manifest.json` reports
+  `cross_row_pairs.n_pairs` and `n_conflicts` (expected 105 and 0). The
+  column `paired_work_id` enters the data dictionary. The rule has not yet
+  run on the stored data. An end-to-end test exists since 2026-11-30: two
+  pairs, one conflict and one declared pair of D-041, which the map does
+  not pair a second time. The limitation and DQ-019 of D-068 are rewritten after the
+  re-run.
+- **Note of 2026-12-01 (first run on collected data):** run
+  `run_20261201_01` forms 106 pairs and no conflict
+  (`analysis_manifest.json`, `cross_row_pairs`): 87 with relations of
+  both families, 17 with a version relation only and 2 with a preprint
+  relation only; `cross_platform_overlap.csv` has 106 lines with
+  `paired_work_id`. The probe above found 105. The additional pair joins
+  the rows `jmirx_med` and `peerref` (10.2196/43880 and its preprint
+  10.1101/2022.02.07.22270646). It exists because the row `peerref` is
+  counted since that run (D-106), and it is counted once, in the row
+  `peerref`, in 2022. One pair that the probe found with a version
+  relation only carries relations of both families in the run. 104 of
+  the 106 pairs include a work of eLife Reviewed Preprints. The
+  deduplicated tables merge 106 pairs, not 105; the split by class
+  stated above (82 and 23) was not recomputed. The sentence above that
+  the rule has not yet run on the stored data is superseded.
+- **Note of 2026-12-02 (split by class):** merging the 106 pairs of run
+  `run_20261201_01` removes 106 works from the all-rows deduplicated
+  series. By the class to which the removed work was attributed, 82 are
+  `author_initiated`, 23 `community_initiated` and 1 `mixed`. The split
+  of 82 and 23 stated above holds for the 105 pairs of the probe; the
+  additional pair is the one of the class `mixed`: its work stays with
+  the row `peerref` and leaves the row `jmirx_med`. Two pairs span three
+  rows (10.12688/wellcomeopenres.16344 and 10.7554/elife.88088, each
+  with a preprint counted by two rows); the rows that count each
+  identifier were read in `works_included.csv`. This is a count over
+  `cross_platform_overlap.csv` and `config/platforms.csv`, not a
+  measured difference between two runs.
+
+## D-093: Search protocol for register candidates
+
+- **Date:** 2026-11-21; amended 2026-11-22, 2026-11-25 and 2026-11-30
+- **Status:** decided; applied: the eight sources and the round of links are
+  recorded in `docs/search_log.csv` and `docs/candidate_log.csv`; seven
+  sources and the round of links were entered by 2026-11-27, the sixth
+  source on 2026-11-30
+- decided_by: researcher
+- **Question:** The register was built from sources read at different times.
+  Which sources are read in full, when does the search stop, and where is it
+  recorded?
+- **Decision:** Eight sources are read in full: Figure 1 of the article that
+  defines the model; the Sciety group catalogue; the F1000 publishing
+  venues; the PRC Alliance members (28 implementers and 15 supporters); the
+  PREreview clubs; the publishers with `peer-review` records in Crossref;
+  the journals hosted on Episciences; the ASAPbio ReimagineReview catalogue,
+  added as the eighth source on 2026-11-25. Rules: (a) a group or club
+  working on another platform is covered by the row of that platform unless
+  it publishes its reviews on a venue of its own; a journal with its own
+  editorial board on shared infrastructure takes its own row (D-052). (b)
+  The search stops when every source has been read in full and one round of
+  links from the own pages of the new rows yields no further candidate that
+  meets the three criteria. For that round, the new rows are all rows added
+  in 1.6.0; the round is part of the stopping rule, not a source, and has a
+  line of its own in the search log. The search is recorded in
+  `docs/search_log.csv`, one line per source, with counters that add up to
+  the number of entries read; the outcome of every entry is kept in
+  `docs/candidate_log.csv` (D-102); saved pages are kept outside the
+  repository. A publisher whose `peer-review` records are reports of its own
+  journals under conventional review is recorded as not a candidate at
+  publisher level, with the basis `publisher_journal_reports` (D-102);
+  single journals of such a publisher may still qualify. An entry of the
+  sixth source is a publisher name of the Crossref facet; a name may stand
+  for a hosting platform with several services, and the records of such a
+  name are then read service by service. The `peer-review` records of
+  PeerRef (10.58505) and Science Colab (10.63204) are harvested as a
+  cross-check of the rows `peerref` and `biophysics_colab`, which are
+  counted from Sciety.
+- **Evidence:** lists read on 2026-11-21: 27 Sciety groups, 14 F1000 venues,
+  43 Alliance members, 67 PREreview clubs, 48 Episciences journals; on
+  2026-11-23: the 13 series of Figure 1 and the 67 entries of the
+  ReimagineReview catalogue; round of links of 2026-11-24: 46 findings.
+  Crossref facet of 2026-11-22
+  (`crossref_peer_review_publishers_20261122.json`, SHA-256
+  `BD2B92312DDAACF793926B33EF52C68F93335DB440E8C11E7E5787F3460DEC1D`): 56
+  publisher names and 1,158,329 `peer-review` records; 17 names with
+  register rows (441,209 records), PeerJ, excluded (40,808), 3 test
+  depositors (21), 8 large publishers with journal reports (658,056) and 27
+  further names (18,235). The pages of the 8 large publishers and of the 27
+  names were read on 2026-11-23; of the 27, 6 have register rows, 2 are
+  excluded, 1 is pending, 17 are not candidates and 1 is not verifiable.
+  Outcomes of the 56 names: 23 `register_row`, 3 `excluded`, 1 `pending`, 28
+  `not_candidate` and 1 `not_verifiable`. The 61 records of Knowledge
+  Futures were read by PubPub community on 2026-11-30: 42 belong to the row
+  `the_unjournal`, 4 to the row `rapid_reviews_infectious_diseases` and 2 to
+  the row `qualitative_criminology`, which was added to the register on that
+  day; 6 belong to two records of excluded candidates added on that day
+  (`crimrxiv_reviews`, `bible_of_ai_recommendations`) and 7 to the personal
+  page of a researcher. The cross-check selectors of `peerref` and
+  `biophysics_colab` were tested against all records under the two prefixes
+  on 2026-11-30 (20 and 41 `peer-review` records).
+- **Consequences:** the columns of `docs/search_log.csv` enter the data
+  dictionary and the machine-readable schema;
+  `docs/register_construction.md` names the file. The reading that was open
+  on 2026-11-22 is complete: the first source, the matching of the lists
+  against the register, the policy pages of the 8 large publishers and the
+  27 names; the columns of the log were fixed on 2026-11-25. `data_source`
+  of the rows `peerref` and `biophysics_colab` is `both` since 2026-11-30.
+  The machine-readable schema is not yet written.
+- **Note of 2026-12-01 (PeerRef):** the statement above that the
+  rows `peerref` and `biophysics_colab` are counted from Sciety holds
+  for `biophysics_colab` only. Under D-106 the `peer-review` records
+  under prefix 10.58505 are the primary source of the row `peerref`
+  and its Sciety group is the cross-check. `data_source` of both rows
+  stays `both`.
+
+## D-094: Assessment of the six candidates deferred to this release
+
+- **Date:** 2026-11-23 (ruling of 2026-11-21 to assess them in 1.6.0)
+- **Status:** decided; applied 2026-11-23
+- decided_by: researcher
+- **Question:** D-090, point 7, recorded five services as pending, and
+  Knowledge Commons stayed pending as well. What is recorded for each?
+- **Decision:**
+  - Register rows, all `register_only`:
+    Discrete Analysis — `author_initiated`, `core_publish_first` (medium),
+    `overlay_journal`, by a row-specific ruling after D-016 and D-082: the
+    article is on arXiv before submission, the referees' comments go to the
+    authors and are not published, and the journal posts an Editorial
+    Introduction with each accepted article; criterion 2 rests on these
+    introductions alone. `launch_year` 2016.
+    llmXive, reviewed preprints only — `community_initiated` (medium),
+    `review_or_curation_service`, `evaluation_mode: automated`, `dormant`:
+    the latest entry of the catalogue is dated 2026-07-16 and no closure is
+    announced. `launch_year` 2026.
+    XSci — `author_initiated`, `approval_threshold` (medium): a public
+    certification states the number of reviewers who certified; only a
+    review written by a person leads to it; the purchaser of a review
+    chooses whether the report is disclosed. `launch_year` 2026,
+    provisional on the earliest work seen.
+    AiraXiv — `author_initiated`, `core_publish_first`,
+    `evaluation_mode: automated`; the terms state that the automated
+    review is no publication decision. `launch_year` not established.
+  - Knowledge Commons: excluded under criterion 2, `comparator: false`,
+    verified. Approval of a deposit by the administrators of a collection
+    is admission, not an evaluation output available to readers.
+  - TSL Preprint Club: no row and no exclusion record. Its reviews are
+    published through PREreview and are covered by that row (D-093,
+    rule a); the club fails none of the three criteria.
+  - JXPrag (UCL Press): pending, `failed_criterion` empty. The policy
+    promises public reviews and decision letters; the two preprints of the
+    catalogue showed no report on 2026-11-22. Reassessed when a report
+    is visible.
+- **Evidence:** the services' own pages as read on 2026-11-21 and
+  2026-11-22: `discreteanalysisjournal.com/for-authors` and ten recent
+  article pages; `context-lab.com/llmXive` (227 entries, all from arXiv,
+  dated 2026-07-01 to 2026-07-16); `xsci.com/policies/peer-review-policy`
+  and five certified works, each public before its certification;
+  `airaxiv.com/papers/terms-of-use/` and five work pages;
+  `support.hcommons.org/what-is-kcworks`;
+  `www.tsl.ac.uk/science-communication/preprint-review`;
+  `journals.uclpress.co.uk/jxprag/site/how-it-works/`.
+- **Consequences:** four rows and four `organisation_id` values are added:
+  the register has 60 rows (42 `quantified`, 18 `register_only`) and 42
+  organisations. In `config/excluded_candidates.csv` the four records that
+  became rows and the record of TSL Preprint Club are removed, Knowledge
+  Commons becomes verified and JXPrag is added as pending: 21 records, of
+  which 18 verified, 2 not verifiable and 1 pending. The pending set of
+  D-090 is closed. Open: the status of llmXive, the launch year of
+  AiraXiv, the DOI registrar and the earliest entry of XSci.
+- **Note of 2026-11-23 (application; points left open):** applied to the
+  register and to the excluded-candidates file on 2026-11-23. The reading of
+  the same day settled the open points. AiraXiv states that it debuted at an
+  event of ICLR 2025, and the earliest record of its catalogue, 2505.0001, is
+  dated 2025-05-07: `launch_year` and `coverage_start_year` are 2025. The
+  prefix of XSci, 10.66977, is registered with Crossref; the earliest record
+  of its public catalogue is dated 2026-09-21 (10.66977/xsci.2609.0002), and
+  an earlier Crossref record of 2026-04-23 has no public full text, so
+  `launch_year` stays 2026. For llmXive no announcement of closure was found
+  and the row stays `dormant`. The help page of Knowledge Commons is cited as
+  `support.hcommons.org/guides/kcworks/what-is-kcworks/`, and JXPrag is
+  recorded with its full name, Journal of Experimental Pragmatics.
+- **Note of 2026-11-29 (JXPrag read again):** the record `jxprag` stays
+  pending. The catalogue of the journal lists two preprints, dated
+  2026-11-12 and 2026-11-22. The page of each shows version 1 only and no
+  review, decision letter or reply of authors; both carry the heading "Peer
+  reviewed" and the sentence "This is an accepted article with a DOI
+  pre-assigned that is not yet published", and the page of the earlier
+  preprint shows no DOI. Crossref holds one posted-content record of the
+  journal (10.14324/jxpragpreprints.328.v1) under the prefix of UCL Press,
+  and the selector of the row `ucl_open_environment` does not match it. The
+  pages of the journal differ on the identity of reviewers: one says that
+  names are published, another that reviewers may stay anonymous. A register
+  row was considered and not entered: criterion 2 is not yet observed, as
+  for Movement & Sport Sciences (D-082) and Compositionality, which are kept
+  as pending candidates.
+
+## D-095: UCL Open: Environment is a quantified row counted at the preprint
+
+- **Date:** 2026-11-22; row values of 2026-11-23
+- **Status:** decided; row entered 2026-11-29 (see the note of 2026-11-28
+  below)
+- decided_by: researcher
+- **Question:** The journal posts every submission as a preprint with a DOI
+  and requires open reviews before the editorial decision. Is it a row,
+  what is counted, and is a review required?
+- **Decision:** One `quantified` row from Crossref under prefix 10.14324:
+  `integrated_platform`, `author_initiated` (high),
+  `hybrid_public_discussion` (high), `editorial_decision_observed: binary`,
+  `review_disclosure_timing: during_review`, `review_has_doi: true`,
+  `launch_year` and `coverage_start_year` 2019. The counting event is the
+  first public posting of the preprint; a work is the DOI stem without its
+  version suffix, under two DOI forms (`10.14324/111.444/NNNNNN.vN` and
+  `10.14324/ucloepreprints.N.vN`). Counting requires no review, as for the
+  Copernicus row: the series counts entry into open review. Ten works
+  whose v1 record is absent are counted at their earliest retrieved record
+  and are named in a data-quality row.
+- **Rationale:** the journal's policy requires at least two external
+  reviews to be openly available before an editorial decision, and
+  preprints declined after review stay public. A review requirement would
+  empty the series after the move to a new platform: Crossref carries a
+  `has-review` relation for 80 of 144 works and for none posted in 2024 to
+  2026, although reports are shown on the article pages.
+- **Evidence:** stored Crossref records counted on 2026-11-22: 269 preprint
+  records (181 and 88 by DOI form), 144 works, 10 without a v1 record;
+  `journals.uclpress.co.uk/ucloe/site/how-it-works/` and
+  `/site/journal-policies/` as read on 2026-11-21; launch announced on
+  2019-01-31, earliest v1 dated 2019-02-19; the journal moved from
+  ScienceOpen to its present platform on 2024-02-05.
+- **Consequences:** with this row the register has 61 rows (43
+  `quantified`, 18 `register_only`) and 43 organisations. A new harvest is
+  needed and the statement in the release notes that no harvest was made
+  is revised. The row includes preprints that received no review; the
+  limitations say so. The note under the event table of
+  `config/classification_scheme.md`, which calls the rows added in 1.6.0
+  `register_only`, is amended.
+- **Note of 2026-11-28 (pages of the journal read again):** the pages of
+  the journal state that a submission is posted as a preprint after an
+  assessment by an editor ("approved for peer review by the editorial
+  board"). This is editorial screening before posting, as in D-088, and
+  not an evaluation in the sense of criterion 1; the row and its counting
+  event are unchanged, and `model_note` names the screening. Read on that
+  day: a preprint of 2024-11-08 with two signed reviews on its page, both
+  attached to version 1 and to the first round; a preprint of 2026 with
+  reviews of two rounds attached to its versions 1 and 2; an article
+  published in 2026 whose page keeps both reviews and links to both
+  versions of the preprint; replies of authors to named reviewers inside
+  the revised versions of two preprints of 2022, one of them on the
+  former platform together with the dated decision of the handling
+  editor. A preprint of 2026 declined by the editors stays online with
+  its full text, its DOI and the one review it received. On the present
+  platform no review on the four pages read carries a DOI of its own,
+  and neither of the two preprints of 2024 and later that have a second
+  version shows a reply of the authors, on its pages or in its files:
+  `review_has_doi` and `public_author_response` are `true` on the
+  evidence of the works of 2019 to 2023.
+  With this row the register has 74 rows (44 `quantified`, 30
+  `register_only`) and 56 organisations; the numbers in the consequences
+  above are those of 2026-11-22. The row is entered on 2026-11-29 under
+  the label "UCL Open Environment", as the journal writes its name;
+  earlier entries of this log write it with a colon.
+
+## D-096: ScienceOpen stays one register-only row; reviews of UCL Open: Environment preprints are outside it
+
+- **Date:** 2026-11-23
+- **Status:** decided; documentation only
+- decided_by: researcher
+- **Question:** ScienceOpen reviews address works hosted elsewhere, works
+  under its own prefix and preprints of UCL Open: Environment. One row or
+  several, and is it counted?
+- **Decision:** The row `scienceopen_reviews` is unchanged (`mixed`,
+  `review_or_curation_service`, `register_only`). Reviews whose target is a
+  preprint of UCL Open: Environment belong to the process of that journal
+  and are outside this row. The row is not quantified in this release: the
+  nature of the targets under its own prefix is not established.
+- **Evidence:** stored Crossref records counted on 2026-11-22: 911 review
+  records, all with a target; 611 targets by version-free DOI, of which 338
+  are hosted elsewhere, 190 carry the prefix 10.14293 and 83 the prefix
+  10.14324. Of the 83, 80 are works of UCL Open: Environment and three are
+  articles of other journals of the same publisher. The row therefore has
+  531 targets.
+- **Consequences:** the numbers are given in the limitations. Open: what
+  the 190 targets under 10.14293 are.
+
+## D-097: Three journals under the SciPost prefix are outside the SciPost row
+
+- **Date:** 2026-11-23
+- **Status:** decided; documentation only
+- decided_by: researcher
+- **Question:** The selector of the row accepts DOIs of the form
+  `10.21468/scipost…`. Three journals registered under the same prefix do
+  not match it. Are they part of the row?
+- **Decision:** Not in this release. Migration Politics (27 works),
+  Journal of Robustness Reports (12) and SciPost Reports and Comments (5)
+  stay outside the row; the boundary is stated in the row and in the
+  limitations. Inclusion is decided when their refereeing procedure has
+  been read.
+- **Evidence:** Crossref facet by container title for prefix 10.21468,
+  2026-11-22 (`crossref_10.21468_containers_20261122.json`); the stored
+  file of the row holds 4,138 records of ten DOI families and none of the
+  three journals.
+- **Consequences:** the series of the row is unchanged.
+
+## D-098: Status `resolved` in the data-quality log
+
+- **Date:** 2026-11-22; definition of 2026-11-23
+- **Status:** decided; applied to the log on 2026-11-22; the definition is
+  in the data dictionary since 2026-11-23
+- decided_by: researcher
+- **Question:** The dictionary lists the status `resolved` without defining
+  it, and no row carried it. When is it used?
+- **Decision:** `resolved` marks a recorded issue whose verification is
+  complete: the evidence named in the row shows that the issue does not
+  affect any count, or that its cause has been corrected. The row is kept
+  and never deleted. DQ-018 is the first row with this status (note of
+  2026-11-22 to D-067). The preset rows DQ-021 to DQ-024 carry `observed`.
+- **Evidence:** `data/processed/data_quality_log.csv`;
+  `data/probes/dq018_check_20261122/dq018-check.json`.
+- **Consequences:** one sentence is added to `docs/data_dictionary.md`.
+
+## D-099: Editorial texts among the Copernicus discussion records are counted as observed
+
+- **Date:** 2026-11-23
+- **Status:** decided; data-quality row DQ-026 written 2026-11-23
+- decided_by: researcher
+- **Question:** The row holds posted-content records whose titles suggest
+  an editorial text, among them one titled Editorial Note
+  (10.5194/osd-6-3055-2009), counted as a work of 2009. Are such records
+  excluded?
+- **Options considered:** (a) exclude by title; (b) keep them and record
+  the number; (c) extend the notice rule of D-076 to posted-content
+  records.
+- **Decision:** (b). The titles alone do not show whether a public
+  discussion took place, and D-076 covers journal-article records only.
+  Comments on published papers and replies are manuscripts and stay in the
+  count.
+- **Evidence:** titles of the 67,827 posted-content records of the row in
+  the stored file of run_20261102_01, measured 2026-11-23: 8 records begin
+  with Editorial (6) or Preface (2), 81 with Comment and 9 with Reply; none
+  begins with Corrigendum, Erratum, Retraction or Withdrawn. Only the
+  Editorial Note was checked against the counted works.
+- **Consequences:** one preset data-quality row with status `observed`; at
+  most 8 works of the row series may be editorial texts. The eight pages
+  are to be read.
+- **Note of 2026-11-23 (reading of the eight pages):** six of the eight
+  records (10.5194/soild-1-429-2014, 10.5194/bg-2016-10, 10.5194/os-2020-121,
+  10.5194/gc-2021-13, 10.5194/egusphere-2023-3121, 10.5194/egusphere-2026-987)
+  show referee and author comments and a final revised paper. For two
+  (10.5194/hessd-1-1-2004, 10.5194/osd-6-3055-2009) a discussion was opened,
+  the page shows no comment and the status is closed (peer review stopped);
+  the second is a note of the editors on the withdrawal of another paper. All
+  eight stay in the count, since a public discussion was opened for each: 2
+  works of the row series, not at most 8, are editorial texts without a public
+  review. DQ-026 was rewritten accordingly.
+
+## D-100: Evidence required of a candidate under criteria 1 and 2
+
+- **Date:** 2026-11-24
+- **Status:** decided; applied to the candidates of the ASAPbio
+  ReimagineReview catalogue checked on 2026-11-24
+- decided_by: researcher
+- **Question:** Which evidence shows that a candidate meets criteria 1
+  and 2 when the service is closed, dormant or known only from archived
+  copies?
+- **Options considered:** (a) accept the description of a catalogue or
+  of another third party; (b) require evidence on the candidate's own
+  site or in an archived copy of it.
+- **Decision:** (b), with four rules.
+  1. A work is public before evaluation when it has been published: as a
+     preprint, as another open version or as a journal article.
+  2. At least one dated result of evaluation must be found on the
+     candidate's own site or in an archived copy of it. Results written
+     by the operator of the service alone do not suffice.
+  3. The procedure must be described on the same site or in an archived
+     copy of it.
+  4. The year of the last result of evaluation found is recorded as the
+     end year of a closed or dormant service. `not_verifiable` is
+     recorded only when no dated result was found.
+- **Evidence:** observations of the checks of 2026-11-24 kept outside
+  the repository; records of `config/excluded_candidates.yaml` with
+  `verified_on: "2026-11-24"`.
+- **Consequences:** candidates that fail rule 2 or rule 3 are recorded
+  in `config/excluded_candidates.yaml` under criterion 2 with
+  `not_verifiable`.
+
+## D-101: A result of evaluation is public only when it is read without payment
+
+- **Date:** 2026-11-24
+- **Status:** decided; existing rows checked 2026-11-24 (note below)
+- decided_by: researcher
+- **Question:** Does a result of evaluation that is available by
+  subscription meet criterion 2?
+- **Options considered:** (a) yes, publication of any kind suffices, as
+  for the evaluated work (D-100, rule 1); (b) no, the text must be read
+  without payment.
+- **Decision:** (b). The public evaluation is the core of the model. For
+  a service that opened its evaluations later, the model begins on the
+  date of opening.
+- **Evidence:** announcement of free access to the recommendations of
+  Faculty Opinions dated 2022-05-10
+  (https://h1.com/press/faculty-opinions-makes-insights-and-article-recommendations-free-to-access/).
+- **Consequences:** whether free registration counts as an obstacle is
+  not decided. The existing rows were not checked against this rule.
+- **Note of 2026-11-24 (check of the existing rows):** for each of the 66
+  rows one result of evaluation was opened without login. A full result
+  was read for 61 rows, and no row was found whose results are available
+  only against payment. For 5 rows no full result was read: digital_twin
+  (the page of the report showed no text), octopus (the publication opened
+  was not an evaluation), digital_csic_review_module (scores were shown,
+  the text of the review was not read),
+  episciences_published_review_reports (the file did not load) and
+  the_scientific_review (comments were read, no review report was found).
+  For these rows the check failed; restricted access was not shown.
+  Second channels: the notes of Preprint Club printed in Nature Reviews
+  Immunology are available by subscription, while the reviews on the site
+  of the club are open, so the row is kept. For
+  qed_science_the_one_percent the selection mark and a one-sentence
+  assessment are public and the full analysis requires registration. No
+  embargo on reading was found. Earlier states of access were not
+  examined.
+- **Note of 2026-11-24 (free registration):** free registration is not
+  counted as an obstacle to reading. A row is kept when the results of
+  evaluation can be read after registration that is free of charge. The
+  rule on payment is unchanged. At the date of the note this concerns one
+  row, qed_science_the_one_percent, and only its full analysis; the
+  selection mark and the short assessment are public. The site promises
+  free registration to academics; whether it is free for every reader
+  was not established.
+- **Note of 2026-11-29 (octopus and the_scientific_review read again):**
+  both rows were read without login. On Octopus all 11 publications of the
+  type Peer Review were opened: four assess a work of another author and
+  their text is open, seven are not evaluations. On The Scientific Review no
+  entry is marked as a review; the platform counts a comment with the mark
+  Notable as a substantive review, and three such comments, under one work
+  of eight, are open. Restricted access was not shown for either row. The
+  row the_scientific_review is kept.
+
+## D-102: Entries of a search source that are not services; the candidate log
+
+- **Date:** 2026-11-24; amended 2026-11-25 and 2026-11-30
+- **Status:** decided; `docs/candidate_log.csv` holds the eight sources and
+  the round of links (381 lines, 2026-11-30) and `docs/search_log.csv`
+  holds nine lines; the machine-readable schema is not yet written
+- decided_by: researcher
+- **Question:** How is an entry of a search source recorded when it is not
+  a review or curation service, and where is the outcome of every entry
+  kept?
+- **Options considered:** (a) enter every such entry in
+  `config/excluded_candidates.yaml`; (b) give it the outcome
+  `not_candidate` with a stated basis and keep the outcomes of all entries
+  in one table.
+- **Decision:** (b). An entry that is not a service receives the outcome
+  `not_candidate` with one of nine bases. Five were set on 2026-11-24:
+  `journal_experiment` (a trial or
+  programme of a journal or publisher), `research_study` (a study of peer
+  review), `proposal` (a design that was not put into operation), `tool`
+  (software or infrastructure that organises no evaluation of its own) and
+  `conventional_journal` (a journal with conventional peer review for
+  which no public evaluation of works was found). Four were added on
+  2026-11-25: `test_records` (records registered for testing; no service
+  stands behind them), `supporting_organisation` (a funder, a library or
+  an infrastructure organisation that runs no evaluation service),
+  `publisher_journal_reports` (a publisher whose `peer-review` records are
+  reports of its own journals under conventional review; single journals
+  of such a publisher may still qualify, D-093) and `non_review_record` (a
+  record of the type `peer-review` that is not an evaluation of a
+  submitted work). Only an entry with the
+  basis `tool` is also entered in `config/excluded_candidates.yaml`, under
+  criterion 2, and only when the source presents it as a review service;
+  `outcome_id` then names that record. The outcome of every entry of a
+  source is kept in `docs/candidate_log.csv`, one line per entry, with the
+  columns `source_id`, `entry`, `entry_url`, `outcome`, `outcome_id`,
+  `basis`, `evidence_url`, `checked_on` and `note`. The values of
+  `outcome` are `register_row`, `excluded`, `covered_by_row`,
+  `not_candidate`, `not_verifiable` and `pending`. The number of lines of
+  a source equals the count of that source in `docs/search_log.csv`.
+- **Evidence:** the entries of the ASAPbio ReimagineReview catalogue and
+  of the round of links from the rows added on and after 2026-11-20, as
+  checked on 2026-11-23 and 2026-11-24.
+- **Consequences:** the data dictionary, the schema and
+  `docs/register_construction.md` are to describe the table;
+  `config/classification_scheme.md` lists the bases since 2026-11-30. The records
+  jmir_karma_credits, blockchain_for_peer_review, xpeerd and reviewer3
+  were entered under the rule on tools.
+
+## D-103: Seven candidates of the candidate log become register rows
+
+- **Date:** 2026-11-27 (rulings of 2026-11-26 and 2026-11-27)
+- **Status:** decided; applied 2026-11-27
+- decided_by: researcher
+- **Question:** Seven entries of `docs/candidate_log.csv` had the outcome
+  `pending` after the checks of 2026-11-24. Each showed a dated public
+  result of evaluation on its own site or in an archived copy of it. What
+  is recorded for each of them in this release?
+- **Options considered:** (a) a `register_only` row for every candidate
+  that meets the three criteria under D-100 and D-101; (b) keep the seven
+  as `pending` until a later release.
+- **Decision:** (a). All seven rows are `register_only` with
+  `data_source: none`.
+  - `bioverlay` — `community_initiated` (high),
+    `review_or_curation_service` (high), 2018 to 2019.
+    `version_linked_review` is `false`: the pages of the service show
+    reviews attached to a preprint without regard to its version.
+  - `the_winnower` — `author_initiated` (medium), `core_publish_first`
+    (medium), 2014 to 2016. A work was public on the platform before any
+    review; the counting rule follows Qeios (first public posting plus at
+    least one public review).
+  - `grassroots_journals` — `community_initiated` (medium),
+    `review_or_curation_service` (low), 2018, provisional: one independent
+    review was found.
+  - `error` — `mixed` (medium), `review_or_curation_service` (high), from
+    2024; `review_has_doi` is `true`.
+  - `faculty_opinions` — `community_initiated` (high),
+    `review_or_curation_service` (high), 2022 to 2024. The model begins
+    when the recommendations became free to read (D-101); the end year is
+    that of the last recommendation found (D-100, rule 4).
+  - `joss` — `author_initiated` (high), `hybrid_public_discussion`
+    (medium), from 2016, counted by `final_article`. Medium: the open
+    version of a paper is a file in a code repository, not a preprint with
+    an identifier and a date of posting.
+  - `wikijournal` — `author_initiated` (high),
+    `hybrid_public_discussion` (low), from 2014, counted by
+    `final_article`, provisional by a row-specific ruling: authors may
+    submit in confidence and the share of such submissions is not
+    established.
+  The notes of each row state what was read and what was not found.
+- **Evidence:** the pages listed in `evidence_url` of the seven rows, as
+  read on 2026-11-23 to 2026-11-26. For `wikijournal`, a check of
+  2026-11-27 of the 135 works that carry a dated public review: 134 could
+  be measured, and for 116 of them the page of the manuscript was older
+  than the first review by a day or more and held a substantial text at
+  the date of the review. The check shows that a page existed and how
+  large it was, not what it said. Its input and results are kept in
+  `data/probes/wikijournal_check_20261127/`.
+- **Consequences:** the register has 73 rows (42 `quantified`, 31
+  `register_only`) and 55 organisations; five rows are provisional. The
+  `eligibility_events` text of `the_winnower` matches the D-036 pattern;
+  the pinned set of `tests/test_binding_decision_consistent.py` is updated
+  deliberately and has six rows. The paid Landmark Evaluations of the
+  operator of Faculty Opinions are not part of that row and are recorded
+  in `config/excluded_candidates.yaml` as `h1_landmark_evaluations`
+  (`candidate_type: subscription_content`, `not_verifiable`): the file
+  has 49 records. The seven lines of `docs/candidate_log.csv` have the
+  outcome `register_row`, one line is added for the excluded record, and
+  the counters of `docs/search_log.csv` follow. Three entries of
+  `config/audit_allowlist.yaml` exempt the title of one article of
+  WikiJournal of Medicine in the files of the check. The data dictionary
+  defines the six recognition signals and lists `evaluation_mode`. Not
+  changed in this step: the paragraphs of `README.md` that state the
+  counts of the register and the provisional rows.
+- **Note of 2026-11-28 (`approval_status_public`):** the definition
+  written into the data dictionary was compared with the values of all 73
+  rows, and the pages of five services were read again. The signal is a
+  public verdict on the work as a whole, from a stated scale or as a
+  named mark; a decision of an editor to accept or reject is recorded in
+  `editorial_decision_observed` and not here. Two values change:
+  `faculty_opinions` becomes `true` (a rating of three grades is shown
+  with each recommendation) and `access_microbiology` becomes `false`
+  (what is public there is the decision of the editor). The values of
+  `rapid_reviews_infectious_diseases` (`true`: each reviewer assigns a
+  grade of the Strength of Evidence scale), `mboc_preprint_highlights`
+  and `prelights` (`false`: badges that describe attributes of a work,
+  and selection without a mark) stay. The page of Access Microbiology on
+  the site of its publisher and two pages of recommendations in the
+  archive of Faculty Opinions did not open on that day; the description
+  of the group on Sciety and the questions and answers of the operator
+  were read instead.
+
+## D-104: JOSS is counted from the catalogue of published papers of the journal
+
+- **Date:** 2026-11-28
+- **Status:** decided; applied 2026-11-28 (run `run_20261102_01`)
+- decided_by: researcher
+- **Question:** Under D-103 the row `joss` is counted by `final_article`
+  but had `data_source: none`. The journal serves a catalogue of its
+  published papers, and Crossref holds a `journal-article` record for each
+  paper under ISSN 2475-9066. From which source is the row counted, what
+  is a work, which field dates the event, how are retracted papers
+  treated, and when is a walk of the catalogue complete?
+- **Options considered:** source: (a) the catalogue of the journal, read
+  by a new extraction stage; (b) Crossref by ISSN, with the existing
+  stage; (c) keep the row `register_only`. Retracted papers: (d) counted
+  and reported; (e) not counted. Completeness: (f) a walk to the first
+  empty page with the first page read before and after; (g) the stricter
+  rule of item 4 below.
+- **Decision:** (a), (d) and (g). (a) is chosen because the catalogue is
+  the journal's own list of what it has published, and the Crossref record
+  of a paper is made after the paper enters the catalogue: the catalogue
+  was one record ahead on 2026-11-23 and on 2026-11-28.
+  1. Admission follows the pattern of D-077 (b). The source
+     `joss_catalogue` is used only through a selector declared on a
+     register row that names the catalogue of the service itself. It never
+     discovers services and never attributes records to another row.
+  2. A work is one record of the catalogue, identified by its DOI. The
+     counting event is `final_article`; its date is `published_at` of the
+     record, taken as a UTC date.
+  3. A paper retracted by the journal after publication stays counted. The
+     `state` of every record is kept, and the number of records whose
+     state is not `accepted` is reported in the data-quality log at every
+     run.
+  4. The catalogue is ordered from the newest paper to the oldest and
+     states no total. A walk is complete when all of the following hold:
+     it ends on two consecutive empty pages; every page before the last
+     non-empty one holds 20 records; no record follows an empty page; no
+     DOI occurs twice; the first page, read again after the walk, lists
+     the same DOIs. Otherwise a new walk is made, up to three in a run;
+     after the third the row is blocked. No tolerance applies.
+  5. After each walk the number of `journal-article` records of ISSN
+     2475-9066 is read from Crossref. The walk fails when the catalogue
+     holds fewer records than Crossref, or when the number cannot be read.
+     A larger catalogue passes. No Crossref record enters a count of the
+     row.
+  6. D-076 applies to the row as to every row with a `version_of_record`
+     output. The title of a catalogue record is carried into the interim
+     file, and a record whose title matches the notice pattern is flagged
+     `correction_notice` and not counted. A catalogue record has no
+     Crossref type, so the title alone decides. A record without a title
+     is counted; the number of such records is written to the run
+     manifest.
+  7. The header line of the tables that states the time of retrieval reads
+     "last selected walk of a counting source" and no longer names
+     Crossref and Sciety only.
+  8. The catalogue is read within run `run_20261102_01`. The counts of the
+     other rows stay tied to the walks on which they were checked
+     (precedent: the JMIRx Bio walk of 2026-11-05, D-072).
+- **Evidence:** probes of 2026-11-23 and 2026-11-24 (3,810 records in the
+  catalogue and 3,809 in Crossref on 2026-11-23; the address without
+  `page` did not answer). Walk of 2026-11-28, first attempt, first page
+  read again at 12:55:34 UTC: 3,812 records on 191 pages (190 of 20
+  records and a last page of 12); Crossref 3,811; no repeated DOI; no
+  record outside the selector of the row; first page unchanged. States:
+  `accepted` 3,810, `retracted` 2 (`10.21105/joss.01277`,
+  `10.21105/joss.01338`). Every record has a date of publication and a
+  title; no title matches the notice pattern. To the cutoff of 2026-09-30
+  the row has 3,732 works; 80 records are excluded as `future_event`. By
+  year, 2016 to 2026: 57, 138, 253, 348, 337, 369, 363, 401, 550, 530, 386
+  (2026 is a partial year).
+- **Consequences:** the register has 73 rows, 43 `quantified` and 30
+  `register_only`. `data_sources` gains the value `joss_catalogue`; the
+  pipeline gains the stage `extract_joss_catalogue` after
+  `extract_sciety_evaluations`; the interim file of the catalogue holds
+  the DOI, the title, the state and the two dates of each record.
+  Statements that name two permitted sources are amended. The catalogue
+  reflects the journal on 2026-11-28, weeks after the walks of the other
+  sources of the run; `docs/limitations.md` states the dates. The tables
+  of the run were rebuilt for 73 rows. The rebuild is also the first to
+  apply D-076 and the `[Withdrawn]` title rule to the stored tables:
+  against the tables committed before it, `scipost` has 23 works fewer,
+  `jmirx_med` 4, `f1000research` 2, `wellcome_open_research` 1 (the 30
+  notices of D-076) and `qeios_hosted_works` 10; the other 40 rows that
+  were in the committed summary are unchanged. The OpenAlex diagnostics of
+  the run were walked again on 2026-11-28 for the 32 rows they cover;
+  `joss` is not among them. Not decided here: the source and the counting
+  rules of `wikijournal`, which stays `register_only` until its own
+  decision is recorded.
+
+## D-105: WikiJournal is counted from the list of reviewed works on Wikiversity
+
+- **Date:** 2026-11-29 (rulings of 2026-11-28 and 2026-11-29)
+- **Status:** decided; applied 2026-11-29 (run `run_20261102_01`); the row
+  stays provisional
+- decided_by: researcher
+- **Question:** Under D-103 the row `wikijournal` is counted by
+  `final_article` but had `data_source: none`. The three journals of the
+  row publish on Wikiversity. The discussion page of a reviewed work
+  carries the review template, the DOI of a work is stated in its
+  Wikidata item, and the publisher deposits `journal-article` records at
+  Crossref under prefix 10.15347. From which sources is the row counted,
+  what is a work, which field dates the event, and when is the list of
+  works complete?
+- **Options considered:** (a) the list of pages on Wikiversity that carry
+  the review template, each work dated by the date of publication of its
+  Wikidata item (P577); (b) the same list, dated by the citation line of
+  the displayed page; (c) the Crossref records under prefix 10.15347,
+  without the list; (d) the same list, with the DOI taken from the
+  Wikidata item (P356) and the date from the Crossref record of that DOI;
+  (e) keep the row `register_only`.
+- **Decision:** (d). The list is what the row defines: works that carry a
+  public review. (c) counts something else: Crossref holds 120 records
+  under the prefix against 108 listed works, among them second DOIs of
+  listed works, translations and editorials, and a record does not show
+  whether a review is public. (b) reads the value of (a) through the code
+  of a template of the site. (d) is preferred to (a) because `issued` is
+  the field that dates the `final_article` rows counted from Crossref,
+  and because in the one work whose year differs between the two sources
+  the DOI assigned by the journal agrees with Crossref (Rabeprazole:
+  `10.15347/wjm/2022.006`, `issued` 2022, Wikidata 2018-11-29). (e) had
+  one reason of substance, that the date of publication was not
+  established for every work; the probe of 2026-11-28 removed it.
+  1. Admission follows the pattern of D-077 (b) and D-104. The source
+     `wikiversity` is used only through a selector declared on a register
+     row that names the list of the service itself. Wikidata is read only
+     for the items named by the pages of that list; nothing is searched
+     or selected there. Crossref records are read under the prefix of the
+     row and only date the listed works; a record that no listed work
+     names enters no count.
+  2. A work is a page of the list in WikiJournal of Medicine, WikiJournal
+     of Science or WikiJournal of Humanities. Pages of WikiJournal
+     Preprints and of the WikiJournal User Group are excluded by name. A
+     page under any other name stops the collection.
+  3. The DOI of a work is the value of P356 of the item named by its
+     page. When the item states several DOIs, the Crossref record with
+     the more precise date is taken, then the earlier one (the order of
+     D-073).
+  4. The counting event is `final_article`; its date is `issued` of the
+     Crossref record, with the precision of the record. A date that
+     states a year only is an interval, as for every row.
+  5. A work without an item, without a DOI, without a Crossref record or
+     without a date, and a work that shares its DOI with another work,
+     stays in the interim file with a named state, is not counted and is
+     reported in the data-quality log. It does not stop the collection.
+  6. A collection is complete when all of the following hold: the list
+     ends on a response without continuation; the first page, read again
+     after the list, names the same pages; no page occurs twice; the item
+     and the statements are read for every work; the number of Crossref
+     records equals the total stated by Crossref; no DOI occurs twice
+     among the records. Otherwise a new collection is made, up to three
+     in a run; after the third the row is blocked. No tolerance applies.
+  7. D-076 applies to the row as to every row with a `version_of_record`
+     output.
+  8. The list is read within run `run_20261102_01`; the counts of the
+     other rows stay tied to the walks on which they were checked (D-104,
+     item 8).
+  9. The row stays provisional under the ruling recorded in D-103,
+     confirmed on 2026-11-29: an author may submit in confidence, and the
+     share of such submissions is not established. The collection
+     establishes which works were published and when, not that share.
+     While the flag stands, the row publishes its own series and its
+     works stay outside the tables by class, by configuration and for
+     all rows.
+- **Evidence:** probe of 2026-11-28 on the 108 listed works: every work
+  has an item, a DOI and a Crossref record; the year of Wikidata and of
+  Crossref differs in one work; of 43 works whose page states a date of
+  acceptance to the day, the Wikidata date of publication equals it in
+  34, is one day later in 5 and differs by up to 31 days in 4. Collection
+  of 2026-11-29 within the run, first attempt: the list was complete at
+  10:20:00 UTC with 138 pages, 108 works and 30 excluded pages; the first
+  page was unchanged; Crossref returned 120 records of 120 stated, 10 of
+  them named by no listed work; all 108 works are matched; the date is to
+  the day in 29 works and a year in 79; two works state two DOIs and are
+  dated 2019-11-27 (`10.15347/wjh/2019.004`) and 2022-04-13
+  (`10.15347/wjm/2021.005`). No title matches the notice pattern. To the
+  cutoff of 2026-09-30 the row has 107 works; one is excluded as
+  `future_event` (`10.15347/wjs/2026.003`, 2026-11-18). By year, 2014 to
+  2026: 12, 4, 1, 7, 9, 19, 15, 11, 8, 9, 9, 1, 2 (2026 is a partial
+  year).
+- **Consequences:** the register has 74 rows, 45 `quantified` and 29
+  `register_only`, and 56 organisations. `data_sources` gains the value
+  `wikiversity`; the pipeline gains the stage
+  `extract_wikiversity_reviewed` after `extract_joss_catalogue`; the
+  interim file of the row holds one line per listed work. The tables of
+  the run were rebuilt on 2026-11-29: the series of the row, its lines of
+  `register_summary` and `evidence_features_by_platform` and the coverage
+  matrix changed; the tables by class, by configuration and for all rows
+  kept their values, because the row is provisional. The OpenAlex
+  diagnostics were run again and wrote no line for the row.
+  `docs/limitations.md` states the dates on which the catalogue of JOSS
+  and the list of WikiJournal were read and what the date of a
+  WikiJournal work means; `docs/data_dictionary.md` describes the interim
+  files of both rows, which the step of D-104 had left out. Three entries
+  of `config/audit_allowlist.yaml` exempt the title of one article of
+  WikiJournal of Medicine in the test fixtures. Not changed in this step:
+  the paragraph of `README.md` that states the counts of the register.
+
+## D-106: PeerRef is counted from its Crossref peer-review records
+
+- **Date:** 2026-12-01
+- **Status:** decided; applied 2026-12-01 (run `run_20261201_01`)
+- decided_by: researcher
+- **Question:** The row `peerref` is `quantified`, but its Sciety group is
+  absent from the docmaps index (D-058), so the row carried
+  `source_not_covering` and no value in every run. The service registers
+  its referee reports with Crossref under prefix 10.58505; since
+  2026-11-30 these records were harvested as a cross-check (D-093). From
+  which source is the row counted?
+- **Options considered:** (a) keep the Sciety group as the primary source
+  and the Crossref records as a cross-check: the row stays without a
+  value until Sciety enables the group; (b) count the row from the
+  Crossref records and keep the Sciety group as the cross-check, as for
+  The Unjournal, MetaROR and Review Commons (D-063 to D-065).
+- **Decision:** (b).
+  1. A work of the row is the target of the `is-review-of` relation of a
+     `peer-review` record under prefix 10.58505, when the target lies
+     outside that prefix. A work is counted once, at its earliest such
+     record.
+  2. The counting event is `earliest_qualifying_evaluation`; its date is
+     `issued` of the record.
+  3. The Sciety group stays in the selector with the role `cross_check`.
+     It confirms nothing while the docmaps index does not carry the group.
+  4. The series is a lower bound and the row keeps `data_status:
+     partial_coverage`: whether the service registered every report with
+     Crossref was not checked against its website.
+  5. `data_source` (`both`), `register_status`, the years of coverage and
+     the status `dormant` of D-024 are unchanged.
+- **Evidence:** collection of 2026-12-01: the scope of the prefix is
+  complete with 20 `peer-review` records, issued in 2022 and 2023, with
+  11 distinct targets; the member deposits nothing else under the prefix.
+  The row has 11 works: 3 in 2022 and 8 in 2023; the years 2024 to 2026
+  are observed zeros. The OpenAlex diagnostics of the run found all 11
+  works, with the same years. D-065 records roughly 35 works on the page
+  of the Sciety group against 9 docmaps of the Early Evidence Base; the
+  count of this row is below the first figure, which the row reports as
+  partial coverage and does not explain.
+- **Consequences:** in `config/platforms.yaml` the Crossref selector of
+  the row has the role `primary` and the Sciety selector the role
+  `cross_check`; `review_to_object_relation` is `crossref_is_review_of`,
+  `review_has_doi` is true, `doi_prefix` is 10.58505 and
+  `counting_event_date_field` is `issued`. Every `quantified` row of the
+  register, 45 of 45, carries a value in run `run_20261201_01`, and no
+  row of that run is `source_not_covering`. The tests of D-058 that named
+  the row use the row `prelights` with a group absent from the fixture
+  index. D-058, D-092, D-093 and Q-5 carry notes of this date. `README.md` and
+  `docs/limitations.md` are brought in line with the texts of this
+  release.
+
+## D-107: Field `machine_readable_source` of the excluded candidates
+
+- **Date:** 2026-12-02
+- **Status:** decided; applied 2026-12-02
+- decided_by: researcher
+- **Question:** The field carried `unknown` for 24 of the 51 records of
+  `config/excluded_candidates.yaml`, and no entry of this log said what
+  its values mean. What do the values mean, and which value does each of
+  these records take?
+- **Options considered:** (a) define `unknown` as "not checked" and leave
+  the 24 records; (b) check the 24 records against Crossref and Sciety.
+- **Decision:** (b). The field states where records of the evaluations of
+  the candidate were found: `crossref`, `sciety`, `both`, `none` (none
+  found by the checks made) or `unknown` (not established). Records of
+  the works of a candidate do not count. The value `both` is new.
+- **Evidence:** requests of 2026-12-02, kept outside the repository.
+  1. Crossref members were searched by the name of each of the 24
+     candidates and of its operator (30 requests); for a member found,
+     its number of records of the type `peer-review` was read.
+  2. Twelve further requests looked at seven candidates by member, by
+     prefix or by journal.
+  3. The page of groups of Sciety listed 27 groups. None of the 24
+     candidates is among them; `gigabyte`, `gigascience` and `peerj` are.
+  4. For these three journals the records of the journal by type and the
+     `peer-review` records of the member were read: the member of
+     `peerj` holds 40,808 such records, the member that publishes
+     `gigabyte` holds none, and the journal of `gigascience` has none.
+  5. For the two members found for `research_square`, `in_review`,
+     `irrid` and `jmir_karma_credits` the records by type and the records
+     with the relation `is-review-of` were read: 162,715 and 87,361
+     records, none of them with the relation and none of the type
+     `peer-review`.
+  6. For the 13 candidates for which no member was found, records of the
+     type `peer-review` and records with the relation `is-review-of`
+     were searched by a publisher name that resembles the name of the
+     candidate (26 requests). None was found; one search returned
+     records of another publisher, matched on a common word.
+- **Consequences:** 22 of the 24 records take `none`, `nri_journal_club`
+  takes `crossref` and `h1_landmark_evaluations` keeps `unknown`;
+  `peerj` changes from `sciety` to `both` and `gigabyte` from `crossref`
+  to `sciety`. The file now holds 44 `none`, 3 `crossref`, 2 `sciety`,
+  1 `both` and 1 `unknown`. No record is added or removed and no outcome
+  changes; the file was frozen on 2026-11-29 and only this field is
+  edited. The values are defined in `docs/data_dictionary.md` and listed
+  in `datapackage.json`. Limits of the check:
+  1. A member was searched by name; a member under another name is not
+     ruled out: the member of `protocols_io` was found by its prefix
+     only. The search by publisher name is approximate as well.
+  2. An evaluation registered under another type than `peer-review` and
+     without the relation `is-review-of` is not told apart from a work
+     by these requests.
+  3. `nri_journal_club` takes `crossref` on one record, a note registered
+     as an article of the journal; such notes are not told apart from
+     other articles by their metadata.
+  4. `movement_sport_sciences` takes `none` although the journal itself
+     was not found in Crossref; no article was published on its platform
+     on 2026-11-19, and the operator of the platform holds no
+     `peer-review` record.
+  5. For `gigascience` the records of the publisher were not requested.
+  6. For a group of Sciety its presence was established, not the number
+     of its evaluations.
+  7. `h1_landmark_evaluations`: the member holds 247,177 records of the
+     type `dataset`, which are the open recommendations of the register
+     row `faculty_opinions`; whether any of them is a Landmark evaluation
+     was not established.

@@ -1,0 +1,2100 @@
+{
+"entities": {
+"Q28109711": {
+"type": "item",
+"id": "Q28109711",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q28867140": {
+"type": "item",
+"id": "Q28867140",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2017.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q39049436": {
+"type": "item",
+"id": "Q39049436",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2023.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q43994531": {
+"type": "item",
+"id": "Q43994531",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2017.007",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q43995538": {
+"type": "item",
+"id": "Q43995538",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2017.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q43997183": {
+"type": "item",
+"id": "Q43997183",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2017.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q43997683": {
+"type": "item",
+"id": "Q43997683",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2017.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q43997714": {
+"type": "item",
+"id": "Q43997714",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2017.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44001486": {
+"type": "item",
+"id": "Q44001486",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2016.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44113820": {
+"type": "item",
+"id": "Q44113820",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.012",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44115165": {
+"type": "item",
+"id": "Q44115165",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.007",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44115442": {
+"type": "item",
+"id": "Q44115442",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44275619": {
+"type": "item",
+"id": "Q44275619",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44275666": {
+"type": "item",
+"id": "Q44275666",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44275857": {
+"type": "item",
+"id": "Q44275857",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44276061": {
+"type": "item",
+"id": "Q44276061",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44276778": {
+"type": "item",
+"id": "Q44276778",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.008",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44276803": {
+"type": "item",
+"id": "Q44276803",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.009",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44276831": {
+"type": "item",
+"id": "Q44276831",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.010",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44276856": {
+"type": "item",
+"id": "Q44276856",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2014.011",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44277076": {
+"type": "item",
+"id": "Q44277076",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2015.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44277105": {
+"type": "item",
+"id": "Q44277105",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2015.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44277128": {
+"type": "item",
+"id": "Q44277128",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2015.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q44277154": {
+"type": "item",
+"id": "Q44277154",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2015.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q55120290": {
+"type": "item",
+"id": "Q55120290",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2018.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q55120296": {
+"type": "item",
+"id": "Q55120296",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2018.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q55120301": {
+"type": "item",
+"id": "Q55120301",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2018.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q55120315": {
+"type": "item",
+"id": "Q55120315",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2018.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q55120317": {
+"type": "item",
+"id": "Q55120317",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2018.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q55887092": {
+"type": "item",
+"id": "Q55887092",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2017.008",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q56050531": {
+"type": "item",
+"id": "Q56050531",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2018.007",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q56553060": {
+"type": "item",
+"id": "Q56553060",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2018.008",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q59649817": {
+"type": "item",
+"id": "Q59649817",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2018.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q59780049": {
+"type": "item",
+"id": "Q59780049",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2018.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q62604415": {
+"type": "item",
+"id": "Q62604415",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2019.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q63133851": {
+"type": "item",
+"id": "Q63133851",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2019.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q63252951": {
+"type": "item",
+"id": "Q63252951",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2019.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q63328534": {
+"type": "item",
+"id": "Q63328534",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2019.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q63740114": {
+"type": "item",
+"id": "Q63740114",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q64216333": {
+"type": "item",
+"id": "Q64216333",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2019.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q71419342": {
+"type": "item",
+"id": "Q71419342",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.002.2",
+"type": "string"
+}
+},
+"rank": "preferred"
+},
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.002",
+"type": "string"
+}
+},
+"rank": "deprecated"
+}
+]
+}
+},
+"Q71424678": {
+"type": "item",
+"id": "Q71424678",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2019.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q73053061": {
+"type": "item",
+"id": "Q73053061",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q73053451": {
+"type": "item",
+"id": "Q73053451",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q73054107": {
+"type": "item",
+"id": "Q73054107",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q75392959": {
+"type": "item",
+"id": "Q75392959",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q75392964": {
+"type": "item",
+"id": "Q75392964",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.007",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q76846397": {
+"type": "item",
+"id": "Q76846397",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2019.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q81333757": {
+"type": "item",
+"id": "Q81333757",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.008",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q81334143": {
+"type": "item",
+"id": "Q81334143",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q81434400": {
+"type": "item",
+"id": "Q81434400",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2019.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q81440318": {
+"type": "item",
+"id": "Q81440318",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2019.007",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q83503827": {
+"type": "item",
+"id": "Q83503827",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2019.008",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q83852037": {
+"type": "item",
+"id": "Q83852037",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q83927674": {
+"type": "item",
+"id": "Q83927674",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2019.004",
+"type": "string"
+}
+},
+"rank": "normal"
+},
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJX/2019.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q83927676": {
+"type": "item",
+"id": "Q83927676",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2019.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q86161728": {
+"type": "item",
+"id": "Q86161728",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q87400003": {
+"type": "item",
+"id": "Q87400003",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q89093122": {
+"type": "item",
+"id": "Q89093122",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2020.001.2",
+"type": "string"
+}
+},
+"rank": "normal"
+},
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2020.001.2",
+"type": "string"
+}
+},
+"rank": "deprecated"
+}
+]
+}
+},
+"Q94495834": {
+"type": "item",
+"id": "Q94495834",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q96317242": {
+"type": "item",
+"id": "Q96317242",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2020.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99440073": {
+"type": "item",
+"id": "Q99440073",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2020.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99440266": {
+"type": "item",
+"id": "Q99440266",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2020.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99485817": {
+"type": "item",
+"id": "Q99485817",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99496970": {
+"type": "item",
+"id": "Q99496970",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2020.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99519061": {
+"type": "item",
+"id": "Q99519061",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2021.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99522133": {
+"type": "item",
+"id": "Q99522133",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2022.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99527624": {
+"type": "item",
+"id": "Q99527624",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2020.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99541269": {
+"type": "item",
+"id": "Q99541269",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2020.007",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99557488": {
+"type": "item",
+"id": "Q99557488",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2021.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99676829": {
+"type": "item",
+"id": "Q99676829",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2022.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99676980": {
+"type": "item",
+"id": "Q99676980",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2020.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q99706473": {
+"type": "item",
+"id": "Q99706473",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJH/2023.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100146647": {
+"type": "item",
+"id": "Q100146647",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2021.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100272642": {
+"type": "item",
+"id": "Q100272642",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2021.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100400590": {
+"type": "item",
+"id": "Q100400590",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2022.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100400594": {
+"type": "item",
+"id": "Q100400594",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2022.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100400597": {
+"type": "item",
+"id": "Q100400597",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2021.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100400677": {
+"type": "item",
+"id": "Q100400677",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2021.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100400684": {
+"type": "item",
+"id": "Q100400684",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2021.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100657786": {
+"type": "item",
+"id": "Q100657786",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2021.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q100737840": {
+"type": "item",
+"id": "Q100737840",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2023.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q102344224": {
+"type": "item",
+"id": "Q102344224",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2023.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q104049454": {
+"type": "item",
+"id": "Q104049454",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2022.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q104417487": {
+"type": "item",
+"id": "Q104417487",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2023.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q104661268": {
+"type": "item",
+"id": "Q104661268",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2022.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q104785241": {
+"type": "item",
+"id": "Q104785241",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q105411509": {
+"type": "item",
+"id": "Q105411509",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2022.001",
+"type": "string"
+}
+},
+"rank": "normal"
+},
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2021.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q105951724": {
+"type": "item",
+"id": "Q105951724",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2021.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q106911977": {
+"type": "item",
+"id": "Q106911977",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2021.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q107303937": {
+"type": "item",
+"id": "Q107303937",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2021.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q111013524": {
+"type": "item",
+"id": "Q111013524",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2024.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q112671406": {
+"type": "item",
+"id": "Q112671406",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2023.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q112943149": {
+"type": "item",
+"id": "Q112943149",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q113996572": {
+"type": "item",
+"id": "Q113996572",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2022.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q115162234": {
+"type": "item",
+"id": "Q115162234",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2023.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q115703404": {
+"type": "item",
+"id": "Q115703404",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2023.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q115703462": {
+"type": "item",
+"id": "Q115703462",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJM/2023.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q116768205": {
+"type": "item",
+"id": "Q116768205",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2026.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q116768211": {
+"type": "item",
+"id": "Q116768211",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.004",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q116782181": {
+"type": "item",
+"id": "Q116782181",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q117054291": {
+"type": "item",
+"id": "Q117054291",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.006",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q118936609": {
+"type": "item",
+"id": "Q118936609",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.005",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q122688735": {
+"type": "item",
+"id": "Q122688735",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.007",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q130230166": {
+"type": "item",
+"id": "Q130230166",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2024.008",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q131333897": {
+"type": "item",
+"id": "Q131333897",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2025.001",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q137667600": {
+"type": "item",
+"id": "Q137667600",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2026.002",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+},
+"Q140033580": {
+"type": "item",
+"id": "Q140033580",
+"claims": {
+"P356": [
+{
+"mainsnak": {
+"snaktype": "value",
+"property": "P356",
+"datavalue": {
+"value": "10.15347/WJS/2026.003",
+"type": "string"
+}
+},
+"rank": "normal"
+}
+]
+}
+}
+}
+}

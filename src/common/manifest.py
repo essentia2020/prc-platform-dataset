@@ -325,7 +325,7 @@ def update_run_manifest_field(path: Path, *, run_id: str, key: str, value, now=u
     return payload
 
 
-RETRIEVAL_SOURCES = ("crossref", "sciety")
+RETRIEVAL_SOURCES = ("crossref", "sciety", "joss_catalogue", "wikiversity")   # every source a count is built from
 
 
 def retrieval_snapshot(payload: dict) -> str:

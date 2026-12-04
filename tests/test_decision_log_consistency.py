@@ -118,7 +118,8 @@ def test_other_accepted_rulings(rows):
     assert rows["metaror"]["data_status"] == "machine_readable"
     assert rows["the_unjournal"]["data_status"] == "partial_coverage"
     provisional = {row_id for row_id, row in rows.items() if row["provisional"]}
-    assert provisional == set()                                         # D-051/D-052 flags cleared by D-071
+    assert provisional == {"episciences_published_review_reports", "orvium", "journal_of_the_academy_of_public_health",
+                           "grassroots_journals", "wikijournal"}  # D-082 and later row rulings; D-051/D-052 flags cleared by D-071
     assert rows["molecular_psychology"]["status"] == "closed"           # D-071: closure date not stated
     assert rows["molecular_psychology"]["coverage_end_year"] is None
     assert "closure date not stated" in rows["molecular_psychology"]["model_note"]
@@ -129,5 +130,5 @@ def test_cutoff_and_release_metadata(repo_root):
     assert run.analysis_cutoff_date.isoformat() == "2026-09-30"
     assert not run.cutoff_is_year_end
     cff = yaml.safe_load((repo_root / "CITATION.cff").read_text(encoding="utf-8"))
-    assert cff["doi"] == "10.5281/zenodo.24015301"                              # reserved at S2 of 1.5.0 (D-006; D-056 note 2026-11-06)
+    assert cff["doi"] == "10.5281/zenodo.24815426"                              # reserved on the Zenodo draft, 2026-12-04 (D-006)
     assert cff["repository-code"] == "https://github.com/essentia2020/prc-platform-dataset"

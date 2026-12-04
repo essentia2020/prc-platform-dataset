@@ -1,6 +1,31 @@
 # Release notes
 
-## 1.5.0 (run `run_20261102_01`, data baseline 9affb3c, docs baseline e9fdcba)
+## 1.6.0
+
+Run `run_20261201_01`; analysis cutoff 2026-09-30. The last walk of a counting source of the run completed on 2026-12-01.
+
+### Scope of the release
+- Register: 75 observation series of 57 organisations (`config/platforms.yaml`); 45 `quantified`, 30 `register_only`.
+- Published run: all 75 series in `reports/tables/register_summary.csv`. Each of the 45 quantified series carries `unique_works_to_cutoff`, and no series is `source_not_covering`.
+- Three counted series are new: `ucl_open_environment` (Crossref, D-095), `joss` (catalogue of the journal, D-104) and `wikijournal` (list of reviewed works on Wikiversity, D-105). Five series are provisional; `wikijournal` is the only counted one among them and is shown as a row series only.
+- `peerref` is counted from its Crossref `peer-review` records (D-106): 11 works, 3 in 2022 and 8 in 2023. In the previous run the series was quantified but blank.
+- New register field `evaluation_mode` (`human` / `automated`, D-079): the 4 automated series (`screenit`, `qed_science_the_one_percent`, `llmxive_reviewed_preprints`, `airaxiv`) are shown as row series only and belong to no class, configuration or all-rows group.
+- Cross-row pairs (D-092): 106 pairs of works counted in different series are merged in the deduplicated tables; `cross_platform_overlap.csv` carries one line per pair, with the other identifier in the new column `paired_work_id`. Row series are unchanged.
+- Totals: `unique_works_to_cutoff` sums to 115,480 over the 45 quantified series. The all-rows deduplicated series holds 115,125 works: 107 works of `wikijournal` enter no group, and 248 counts fall away because a work is counted in more than one series (`cross_platform_overlap.csv`).
+- Excluded candidates: 51 records (35 verified, 12 not verifiable, 4 pending), 6 of them comparators. The field `machine_readable_source` was checked against Crossref and Sciety on 2026-12-02 (D-107).
+- Notices (D-076): 30 notice works of four series are identified and excluded from the work count (SciPost 23, JMIRx Med 4, F1000Research 2, Wellcome Open Research 1); `register_summary.csv` reports them per row in `n_correction_notice_works`. Works marked as retracted in the title stay counted (DQ-025).
+- Data-quality log: 214 rows in 12 columns; 71 run rows of `run_20261201_01`, 28 preset rows and 115 run rows kept from three runs before it (16, 29 and 70).
+
+### Documentation and schema
+- Search protocol (D-093, D-102): `docs/search_log.csv` lists the search sources and `docs/candidate_log.csv` the outcome of every entry read.
+- Evidence required of a candidate, and the rule that a result of evaluation is public only when it is read without payment (D-100, D-101), are stated in `config/classification_scheme.md`.
+- Machine-readable schema: `datapackage.json` declares the columns, types and controlled values of the register tables, of the analytical tables and of the data-quality log (17 tables), with a one-line description of every column; `tests/test_datapackage.py` compares it with the files.
+- Correction of the data dictionary: CSV files carry no comment line. Until this correction the dictionary described a `# snapshot` line at the head of every analytical table; the tables did not carry it. The cutoff, the additivity and the snapshot time are stated at the head of the Markdown twin of each table.
+- The data dictionary now describes the columns `paired_work_id` and `reassess_by` and the values of `machine_readable_source`.
+
+## 1.5.0
+
+Run `run_20261102_01`, data baseline 9affb3c, docs baseline e9fdcba.
 
 ### Scope of the release
 - Register: 45 observation series of 27 organisations (`config/platforms.yaml`); 42 `quantified`, 3 `register_only`.

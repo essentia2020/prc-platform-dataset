@@ -71,6 +71,7 @@ PLATFORM_COLUMNS: Sequence[str] = (
     "review_has_doi",
     "editorial_decision_observed",
     "review_disclosure_timing",
+    "evaluation_mode",
     "data_source",
     "register_status",
     "data_status",
@@ -133,6 +134,7 @@ REQUIRED_ROW_FIELDS: Sequence[str] = (
     "review_has_doi",
     "editorial_decision_observed",
     "review_disclosure_timing",
+    "evaluation_mode",
     "data_source",
     "register_status",
     "data_status",
@@ -150,6 +152,7 @@ VOCABULARY_FIELDS: Mapping[str, str] = {
     "prc_configuration": "prc_configurations",
     "prc_role": "prc_roles",
     "data_source": "data_sources",
+    "evaluation_mode": "evaluation_modes",
     "register_status": "register_statuses",
     "data_status": "data_statuses",
     "status": "statuses",
@@ -186,6 +189,8 @@ SELECTOR_REQUIREMENTS: Mapping[str, Sequence[str]] = {
     "crossref": ("crossref",),
     "sciety": ("sciety",),
     "both": ("crossref", "sciety"),
+    "joss_catalogue": ("joss_catalogue",),
+    "wikiversity": ("wikiversity",),
     "none": (),
 }
 

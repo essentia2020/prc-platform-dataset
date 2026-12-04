@@ -10,9 +10,9 @@
 allowlist:
 
   # ---- R2: historical mentions of the 1.4.0 deposit --------------------------
-  # Reviewed exact full-line spans only (release 1.5.0, S2). Never a bare
+  # Reviewed exact full-line spans only (review step S2). Never a bare
   # version literal, never a whole file. The temporary D-076 literals for
-  # 1.5.0 were removed when 1.5.0 became the current release.
+  # the deposit of 2026-11-07 were removed when it became current.
   # Structural (approved 2026-11-06): the scalar values selected by
   # allowlist[*].literal in this file are stored matching patterns; their
   # repetition here is exempt under R2 only. This is not a review of future
@@ -26,6 +26,20 @@ allowlist:
   - rule_id: R2
     file: docs/decisions.md
     literal: "  original 1.4.0 deposit remains unchanged. The decision above is"
+  # ---- R2: historical mentions of the deposit of 2026-11-07 ------------------
+  # Reviewed exact full-line spans only (2026-11-20).
+  - rule_id: R2
+    file: docs/decisions.md
+    literal: "  `CURRENT_RELEASE` is 1.5.0; R2-detected occurrences of the superseded"
+  - rule_id: R2
+    file: docs/decisions.md
+    literal: "  1.5.0, or be excluded before the release freeze?"
+  # ---- R2: journal title in D-097 -------------------------------------------
+  # Reviewed exact full-line span only (2026-11-23). The matched word is part
+  # of the title of a journal under the SciPost prefix.
+  - rule_id: R2
+    file: docs/decisions.md
+    literal: "- **Decision:** Not in this release. Migration Politics (27 works),"
   # ---- R3: permitted citation contexts -----------------------------------
   # Source 1: PRC definition (README "Definition", classification scheme).
   - rule_id: R3
@@ -121,7 +135,7 @@ allowlist:
     file: docs/decisions.md
     literal: "https://creativecommons.org/licenses/by/4.0/"
 
-  # ---- R4: the only exemption from the voice rule ------------------------
+  # ---- R4: exemptions from the voice rule --------------------------------
   # README.md, section "Authorship and tooling": the paragraph names the
   # tool that assisted with the code and the person who took the decisions.
   # Nothing else in the repository names the tool (D-008 keeps tool names
@@ -129,8 +143,40 @@ allowlist:
   - rule_id: R4
     file: README.md
     literal: "The analytical code in src/, tools/ and tests/ was written with the\nassistance of Perplexity. All design, classification and data-handling\ndecisions recorded in docs/decisions.md were taken by the researcher, who\nreviewed the code and its outputs and bears final responsibility for the\nintegrity of the data."
-  # This file lists the permitted string itself (structural counterpart of
-  # the R3 entry above; it exempts nothing outside this file).
+  # docs/candidate_log.csv: reviewed exact full-line span only (2026-11-25).
+  # The matched word belongs to the name of a community hosted by Orvium,
+  # recorded as the service lists it; the line names no tool.
+  - rule_id: R4
+    file: docs/candidate_log.csv
+    literal: "link_round,Computer Science,https://dapp.orvium.io/communities/634e5b0e44a52ae3230efa36/view,covered_by_row,orvium,,https://dapp.orvium.io/api/v1/communities,2026-11-24,Found via register row orvium. Orvium community."
+  # data/probes/wikijournal_check_20261127: reviewed exact title span only
+  # (2026-11-27). The matched words belong to the title of an article of
+  # WikiJournal of Medicine, recorded as the journal lists it; the three
+  # files name no tool.
+  - rule_id: R4
+    file: data/probes/wikijournal_check_20261127/wikijournal-135-rabot.csv
+    literal: "WikiJournal of Medicine/Orientia tsutsugamushi, the agent of scrub typhus"
+  - rule_id: R4
+    file: data/probes/wikijournal_check_20261127/wikijournal-publichnost-do-otzyva-20261127-r2.csv
+    literal: "WikiJournal of Medicine/Orientia tsutsugamushi, the agent of scrub typhus"
+  - rule_id: R4
+    file: data/probes/wikijournal_check_20261127/wikijournal-razmer-teksta-20261127.csv
+    literal: "WikiJournal of Medicine/Orientia tsutsugamushi, the agent of scrub typhus"
+  # tests/fixtures/wikiversity: reviewed exact title span only (2026-11-29).
+  # The matched words belong to the title of the same article of WikiJournal
+  # of Medicine, recorded as Wikiversity and Crossref return it; the three
+  # files name no tool.
+  - rule_id: R4
+    file: tests/fixtures/wikiversity/review_pages.json
+    literal: "WikiJournal of Medicine/Orientia tsutsugamushi, the agent of scrub typhus"
+  - rule_id: R4
+    file: tests/fixtures/wikiversity/item_ids.json
+    literal: "WikiJournal of Medicine/Orientia tsutsugamushi, the agent of scrub typhus"
+  - rule_id: R4
+    file: tests/fixtures/wikiversity/crossref_journal_articles.json
+    literal: "Orientia tsutsugamushi, the agent of scrub typhus"
+  # This file lists the permitted strings themselves (structural counterpart
+  # of the R3 entry above; it exempts nothing outside this file).
   - rule_id: R4
     file: config/audit_allowlist.yaml
     yaml_path: allowlist[*].literal

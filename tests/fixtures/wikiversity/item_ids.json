@@ -1,0 +1,868 @@
+{
+"pages": [
+{
+"pageid": 138598,
+"ns": 0,
+"title": "WikiJournal of Medicine/Reference ranges for estradiol, progesterone, luteinizing hormone and follicle-stimulating hormone during the menstrual cycle",
+"pageprops": {
+"wikibase_item": "Q44275619"
+}
+},
+{
+"pageid": 153934,
+"ns": 0,
+"title": "WikiJournal of Medicine/An epidemiology-based and a likelihood ratio-based method of differential diagnosis",
+"pageprops": {
+"wikibase_item": "Q44275857"
+}
+},
+{
+"pageid": 157110,
+"ns": 0,
+"title": "WikiJournal of Medicine/Establishment and clinical use of reference ranges",
+"pageprops": {
+"wikibase_item": "Q44115442"
+}
+},
+{
+"pageid": 157596,
+"ns": 0,
+"title": "WikiJournal of Medicine/Allogeneic component to overcome rejection in interspecific pregnancy",
+"pageprops": {
+"wikibase_item": "Q44275666"
+}
+},
+{
+"pageid": 158397,
+"ns": 0,
+"title": "WikiJournal of Medicine/Diagram of the pathways of human steroidogenesis",
+"pageprops": {
+"wikibase_item": "Q28109711"
+}
+},
+{
+"pageid": 163032,
+"ns": 0,
+"title": "WikiJournal of Medicine/Caesarean section photography",
+"pageprops": {
+"wikibase_item": "Q44276061"
+}
+},
+{
+"pageid": 163097,
+"ns": 0,
+"title": "WikiJournal of Medicine/Medical gallery of Mikael Häggström 2014",
+"pageprops": {
+"wikibase_item": "Q44276778"
+}
+},
+{
+"pageid": 163213,
+"ns": 0,
+"title": "WikiJournal of Medicine/Medical gallery of David Richfield 2014",
+"pageprops": {
+"wikibase_item": "Q44276803"
+}
+},
+{
+"pageid": 163805,
+"ns": 0,
+"title": "WikiJournal of Medicine/Medical gallery of Blausen Medical 2014",
+"pageprops": {
+"wikibase_item": "Q44276831"
+}
+},
+{
+"pageid": 168972,
+"ns": 0,
+"title": "WikiJournal of Medicine/Insights into abdominal pregnancy",
+"pageprops": {
+"wikibase_item": "Q44113820"
+}
+},
+{
+"pageid": 171971,
+"ns": 0,
+"title": "WikiJournal of Medicine/Images of Aerococcus urinae",
+"pageprops": {
+"wikibase_item": "Q44277076"
+}
+},
+{
+"pageid": 193640,
+"ns": 0,
+"title": "WikiJournal of Medicine/Estimating the lost benefits of not implementing a visual inspection with acetic acid screen and treat strategy for cervical cancer prevention in South Africa",
+"pageprops": {
+"wikibase_item": "Q44277154"
+}
+},
+{
+"pageid": 215712,
+"ns": 0,
+"title": "WikiJournal of Medicine/Eukaryotic and prokaryotic gene structure",
+"pageprops": {
+"wikibase_item": "Q28867140"
+}
+},
+{
+"pageid": 217293,
+"ns": 0,
+"title": "WikiJournal of Medicine/Acute gastrointestinal bleeding from a chronic cause: a teaching case report",
+"pageprops": {
+"wikibase_item": "Q43995538"
+}
+},
+{
+"pageid": 217494,
+"ns": 0,
+"title": "WikiJournal of Medicine/Plasmodium falciparum erythrocyte membrane protein 1",
+"pageprops": {
+"wikibase_item": "Q43997683"
+}
+},
+{
+"pageid": 221646,
+"ns": 0,
+"title": "WikiJournal of Medicine/Rotavirus",
+"pageprops": {
+"wikibase_item": "Q43994531"
+}
+},
+{
+"pageid": 224316,
+"ns": 0,
+"title": "WikiJournal of Medicine/Cell disassembly during apoptosis",
+"pageprops": {
+"wikibase_item": "Q55887092"
+}
+},
+{
+"pageid": 233403,
+"ns": 0,
+"title": "WikiJournal of Medicine/Rabeprazole",
+"pageprops": {
+"wikibase_item": "Q113996572"
+}
+},
+{
+"pageid": 234923,
+"ns": 0,
+"title": "WikiJournal of Medicine/Anthracyclines",
+"pageprops": {
+"wikibase_item": "Q59780049"
+}
+},
+{
+"pageid": 236490,
+"ns": 0,
+"title": "WikiJournal of Humanities/Æthelflæd, Lady of the Mercians",
+"pageprops": {
+"wikibase_item": "Q59649817"
+}
+},
+{
+"pageid": 236707,
+"ns": 0,
+"title": "WikiJournal of Humanities/Rosetta Stone",
+"pageprops": {
+"wikibase_item": "Q64216333"
+}
+},
+{
+"pageid": 238838,
+"ns": 0,
+"title": "WikiJournal of Humanities/A grammatical overview of Yolmo (Tibeto-Burman)",
+"pageprops": {
+"wikibase_item": "Q71424678"
+}
+},
+{
+"pageid": 239809,
+"ns": 0,
+"title": "WikiJournal of Medicine/Orientia tsutsugamushi, the agent of scrub typhus",
+"pageprops": {
+"wikibase_item": "Q73054107"
+}
+},
+{
+"pageid": 239959,
+"ns": 0,
+"title": "WikiJournal of Humanities/Themes in Maya Angelou's autobiographies",
+"pageprops": {
+"wikibase_item": "Q83927676"
+}
+},
+{
+"pageid": 240175,
+"ns": 0,
+"title": "WikiJournal of Medicine/An overview of Lassa fever",
+"pageprops": {
+"wikibase_item": "Q71419342"
+}
+},
+{
+"pageid": 241508,
+"ns": 0,
+"title": "WikiJournal of Medicine/Dyslexia",
+"pageprops": {
+"wikibase_item": "Q73053061"
+}
+},
+{
+"pageid": 241547,
+"ns": 0,
+"title": "WikiJournal of Medicine/Hepatitis E",
+"pageprops": {
+"wikibase_item": "Q73053451"
+}
+},
+{
+"pageid": 241901,
+"ns": 0,
+"title": "WikiJournal of Medicine/Comparison between the Lund-Browder chart and the BurnCase 3D® for consistency in estimating total body surface area burned",
+"pageprops": {
+"wikibase_item": "Q96317242"
+}
+},
+{
+"pageid": 243196,
+"ns": 0,
+"title": "WikiJournal of Humanities/Abū al-Faraj ʿAlī b. al-Ḥusayn al-Iṣfahānī, the Author of the Kitāb al-Aghānī",
+"pageprops": {
+"wikibase_item": "Q99527624"
+}
+},
+{
+"pageid": 245370,
+"ns": 0,
+"title": "WikiJournal of Medicine/Mealtime difficulty in older people with dementia",
+"pageprops": {
+"wikibase_item": "Q75392959"
+}
+},
+{
+"pageid": 247367,
+"ns": 0,
+"title": "WikiJournal of Medicine/Readability of English Wikipedia's health information over time",
+"pageprops": {
+"wikibase_item": "Q75392964"
+}
+},
+{
+"pageid": 250834,
+"ns": 0,
+"title": "WikiJournal of Humanities/Hilda Rix Nicholas",
+"pageprops": {
+"wikibase_item": "Q83927674"
+}
+},
+{
+"pageid": 251558,
+"ns": 0,
+"title": "WikiJournal of Medicine/Leptospirosis",
+"pageprops": {
+"wikibase_item": "Q100400590"
+}
+},
+{
+"pageid": 251850,
+"ns": 0,
+"title": "WikiJournal of Medicine/Dioxins and dioxin-like compounds: toxicity in humans and animals, sources, and behaviour in the environment",
+"pageprops": {
+"wikibase_item": "Q83503827"
+}
+},
+{
+"pageid": 252742,
+"ns": 0,
+"title": "WikiJournal of Medicine/Phage Therapy",
+"pageprops": {
+"wikibase_item": "Q100400597"
+}
+},
+{
+"pageid": 253958,
+"ns": 0,
+"title": "WikiJournal of Medicine/Parenting stress",
+"pageprops": {
+"wikibase_item": "Q99676829"
+}
+},
+{
+"pageid": 256460,
+"ns": 0,
+"title": "WikiJournal of Medicine/Epidemiology of the Hepatitis D virus",
+"pageprops": {
+"wikibase_item": "Q89093122"
+}
+},
+{
+"pageid": 258858,
+"ns": 0,
+"title": "WikiJournal of Medicine/Emotional and Psychological Impact of Interpreting for Clients with Traumatic Histories on interpreters: a review of qualitative articles",
+"pageprops": {
+"wikibase_item": "Q99440073"
+}
+},
+{
+"pageid": 261131,
+"ns": 0,
+"title": "WikiJournal of Humanities/Osman I, father of kings",
+"pageprops": {
+"wikibase_item": "Q99519061"
+}
+},
+{
+"pageid": 262713,
+"ns": 0,
+"title": "WikiJournal of Medicine/Melioidosis",
+"pageprops": {
+"wikibase_item": "Q100400594"
+}
+},
+{
+"pageid": 265908,
+"ns": 0,
+"title": "WikiJournal of Humanities/Loveday, 1458",
+"pageprops": {
+"wikibase_item": "Q99706473"
+}
+},
+{
+"pageid": 267286,
+"ns": 0,
+"title": "WikiJournal of Medicine/A history of coronaviruses",
+"pageprops": {
+"wikibase_item": "Q99522133"
+}
+},
+{
+"pageid": 267761,
+"ns": 0,
+"title": "WikiJournal of Medicine/Does the packaging of health information affect the assessment of its reliability? A randomized controlled trial protocol",
+"pageprops": {
+"wikibase_item": "Q100657786"
+}
+},
+{
+"pageid": 269289,
+"ns": 0,
+"title": "WikiJournal of Medicine/Alternative androgen pathways",
+"pageprops": {
+"wikibase_item": "Q100737840"
+}
+},
+{
+"pageid": 269912,
+"ns": 0,
+"title": "WikiJournal of Medicine/Extract of Laurus nobilis attenuates inflammation and epithelial ulcerations in an experimental model of inflammatory bowel disease",
+"pageprops": {
+"wikibase_item": "Q102344224"
+}
+},
+{
+"pageid": 270881,
+"ns": 0,
+"title": "WikiJournal of Medicine/Resources for the Assessment and Treatment of Substance Use Disorder in Adolescents",
+"pageprops": {
+"wikibase_item": "Q104417487"
+}
+},
+{
+"pageid": 274493,
+"ns": 0,
+"title": "WikiJournal of Medicine/Incidental Finding of Complete Bilateral Persistent Sciatic Arteries",
+"pageprops": {
+"wikibase_item": "Q106911977"
+}
+},
+{
+"pageid": 275146,
+"ns": 0,
+"title": "WikiJournal of Medicine/History of penicillin",
+"pageprops": {
+"wikibase_item": "Q107303937"
+}
+},
+{
+"pageid": 281960,
+"ns": 0,
+"title": "WikiJournal of Medicine/Body image disturbance in eating disorders",
+"pageprops": {
+"wikibase_item": "Q111013524"
+}
+},
+{
+"pageid": 288752,
+"ns": 0,
+"title": "WikiJournal of Medicine/Impact of xenogenic mesenchymal stem cells secretome on a humoral component of the immune system",
+"pageprops": {
+"wikibase_item": "Q115703404"
+}
+},
+{
+"pageid": 163034,
+"ns": 0,
+"title": "WikiJournal of Medicine/Tubal pregnancy with embryo",
+"pageprops": {
+"wikibase_item": "Q44115165"
+}
+},
+{
+"pageid": 169052,
+"ns": 0,
+"title": "WikiJournal of Medicine/Ultrasonography of a cervical pregnancy",
+"pageprops": {
+"wikibase_item": "Q44276856"
+}
+},
+{
+"pageid": 170537,
+"ns": 0,
+"title": "WikiJournal of Medicine/Table of pediatric medical conditions and findings named after foods",
+"pageprops": {
+"wikibase_item": "Q44277105"
+}
+},
+{
+"pageid": 170799,
+"ns": 0,
+"title": "WikiJournal of Medicine/The Year of the Elephant",
+"pageprops": {
+"wikibase_item": "Q44277128"
+}
+},
+{
+"pageid": 211116,
+"ns": 0,
+"title": "WikiJournal of Medicine/The Cerebellum",
+"pageprops": {
+"wikibase_item": "Q44001486"
+}
+},
+{
+"pageid": 216213,
+"ns": 0,
+"title": "WikiJournal of Medicine/The Hippocampus",
+"pageprops": {
+"wikibase_item": "Q43997714"
+}
+},
+{
+"pageid": 224189,
+"ns": 0,
+"title": "WikiJournal of Science/Spaces in mathematics",
+"pageprops": {
+"wikibase_item": "Q55120290"
+}
+},
+{
+"pageid": 224304,
+"ns": 0,
+"title": "WikiJournal of Medicine/Vitamin D as an adjunct for acute community-acquired pneumonia among infants and children: systematic review and meta-analysis",
+"pageprops": {
+"wikibase_item": "Q43997183"
+}
+},
+{
+"pageid": 229658,
+"ns": 0,
+"title": "WikiJournal of Science/Radiocarbon dating",
+"pageprops": {
+"wikibase_item": "Q55120317"
+}
+},
+{
+"pageid": 230458,
+"ns": 0,
+"title": "WikiJournal of Science/Lead: properties, history, and applications",
+"pageprops": {
+"wikibase_item": "Q56050531"
+}
+},
+{
+"pageid": 231947,
+"ns": 0,
+"title": "WikiJournal of Science/ShK toxin: history, structure and therapeutic applications for autoimmune diseases",
+"pageprops": {
+"wikibase_item": "Q55120296"
+}
+},
+{
+"pageid": 232030,
+"ns": 0,
+"title": "WikiJournal of Science/Lysine: biosynthesis, catabolism and roles",
+"pageprops": {
+"wikibase_item": "Q55120301"
+}
+},
+{
+"pageid": 233356,
+"ns": 0,
+"title": "WikiJournal of Science/A card game for Bell's theorem and its loopholes",
+"pageprops": {
+"wikibase_item": "Q55120315"
+}
+},
+{
+"pageid": 234127,
+"ns": 0,
+"title": "WikiJournal of Science/Baryonyx",
+"pageprops": {
+"wikibase_item": "Q63252951"
+}
+},
+{
+"pageid": 234977,
+"ns": 0,
+"title": "WikiJournal of Science/Peripatric speciation",
+"pageprops": {
+"wikibase_item": "Q56553060"
+}
+},
+{
+"pageid": 235704,
+"ns": 0,
+"title": "WikiJournal of Science/Paranthodon",
+"pageprops": {
+"wikibase_item": "Q83852037"
+}
+},
+{
+"pageid": 236855,
+"ns": 0,
+"title": "WikiJournal of Science/Ice drilling methods",
+"pageprops": {
+"wikibase_item": "Q63133851"
+}
+},
+{
+"pageid": 238236,
+"ns": 0,
+"title": "WikiJournal of Science/Grainyhead-like Genes in Regulating Development and Genetic Defects",
+"pageprops": {
+"wikibase_item": "Q81334143"
+}
+},
+{
+"pageid": 241306,
+"ns": 0,
+"title": "WikiJournal of Science/Binary search algorithm",
+"pageprops": {
+"wikibase_item": "Q81434400"
+}
+},
+{
+"pageid": 241385,
+"ns": 0,
+"title": "WikiJournal of Medicine/Western African Ebola virus epidemic",
+"pageprops": {
+"wikibase_item": "Q63740114"
+}
+},
+{
+"pageid": 242176,
+"ns": 0,
+"title": "WikiJournal of Science/RIG-I like receptors",
+"pageprops": {
+"wikibase_item": "Q62604415"
+}
+},
+{
+"pageid": 243062,
+"ns": 0,
+"title": "WikiJournal of Science/Can each number be specified by a finite text?",
+"pageprops": {
+"wikibase_item": "Q81333757"
+}
+},
+{
+"pageid": 243899,
+"ns": 0,
+"title": "WikiJournal of Science/Non-canonical base pairing",
+"pageprops": {
+"wikibase_item": "Q39049436"
+}
+},
+{
+"pageid": 245007,
+"ns": 0,
+"title": "WikiJournal of Science/Lysenin",
+"pageprops": {
+"wikibase_item": "Q76846397"
+}
+},
+{
+"pageid": 245802,
+"ns": 0,
+"title": "WikiJournal of Medicine/What are Systematic Reviews?",
+"pageprops": {
+"wikibase_item": "Q99440266"
+}
+},
+{
+"pageid": 250817,
+"ns": 0,
+"title": "WikiJournal of Science/Earth-grazing meteoroid of 13 October 1990",
+"pageprops": {
+"wikibase_item": "Q94495834"
+}
+},
+{
+"pageid": 251423,
+"ns": 0,
+"title": "WikiJournal of Science/A broad introduction to RNA-Seq",
+"pageprops": {
+"wikibase_item": "Q100146647"
+}
+},
+{
+"pageid": 260022,
+"ns": 0,
+"title": "WikiJournal of Science/E-extension in Nepal: brief overview in Nepalese agriculture",
+"pageprops": {
+"wikibase_item": "Q99485817"
+}
+},
+{
+"pageid": 260221,
+"ns": 0,
+"title": "WikiJournal of Science/Arabinogalactan-proteins",
+"pageprops": {
+"wikibase_item": "Q99557488"
+}
+},
+{
+"pageid": 260317,
+"ns": 0,
+"title": "WikiJournal of Science/Beak and feather disease virus: biology and resultant disease",
+"pageprops": {
+"wikibase_item": "Q99541269"
+}
+},
+{
+"pageid": 261724,
+"ns": 0,
+"title": "WikiJournal of Medicine/Working with Bipolar Disorder During the COVID-19 Pandemic: Both Crisis and Opportunity",
+"pageprops": {
+"wikibase_item": "Q99676980"
+}
+},
+{
+"pageid": 264346,
+"ns": 0,
+"title": "WikiJournal of Science/Affine symmetric group",
+"pageprops": {
+"wikibase_item": "Q100400684"
+}
+},
+{
+"pageid": 265805,
+"ns": 0,
+"title": "WikiJournal of Medicine/Viewer interaction with YouTube videos about hysterectomy recovery",
+"pageprops": {
+"wikibase_item": "Q99496970"
+}
+},
+{
+"pageid": 266980,
+"ns": 0,
+"title": "WikiJournal of Science/Evolved human male preferences for female body shape",
+"pageprops": {
+"wikibase_item": "Q100400677"
+}
+},
+{
+"pageid": 270478,
+"ns": 0,
+"title": "WikiJournal of Science/Perspectives on the social license of the forest products industry from rural Michigan, United States",
+"pageprops": {
+"wikibase_item": "Q104049454"
+}
+},
+{
+"pageid": 270734,
+"ns": 0,
+"title": "WikiJournal of Science/A Survey on Internet Protocol version 4 (IPv4)",
+"pageprops": {
+"wikibase_item": "Q104661268"
+}
+},
+{
+"pageid": 271843,
+"ns": 0,
+"title": "WikiJournal of Medicine/The Kivu Ebola Epidemic",
+"pageprops": {
+"wikibase_item": "Q105411509"
+}
+},
+{
+"pageid": 281920,
+"ns": 0,
+"title": "WikiJournal of Science/Multiple object tracking",
+"pageprops": {
+"wikibase_item": "Q115162234"
+}
+},
+{
+"pageid": 284111,
+"ns": 0,
+"title": "WikiJournal of Science/Black-and-yellow broadbill",
+"pageprops": {
+"wikibase_item": "Q112671406"
+}
+},
+{
+"pageid": 284864,
+"ns": 0,
+"title": "WikiJournal of Science/Black-and-red broadbill",
+"pageprops": {
+"wikibase_item": "Q112943149"
+}
+},
+{
+"pageid": 289889,
+"ns": 0,
+"title": "WikiJournal of Medicine/Where experts and amateurs meet: the ideological hobby of medical volunteering on Wikipedia",
+"pageprops": {
+"wikibase_item": "Q115703462"
+}
+},
+{
+"pageid": 292329,
+"ns": 0,
+"title": "WikiJournal of Science/Design effect",
+"pageprops": {
+"wikibase_item": "Q116768211"
+}
+},
+{
+"pageid": 292337,
+"ns": 0,
+"title": "WikiJournal of Science/MALT1",
+"pageprops": {
+"wikibase_item": "Q116768205"
+}
+},
+{
+"pageid": 292377,
+"ns": 0,
+"title": "WikiJournal of Science/Bioclogging",
+"pageprops": {
+"wikibase_item": "Q116782181"
+}
+},
+{
+"pageid": 292723,
+"ns": 0,
+"title": "WikiJournal of Science/Poisson manifold",
+"pageprops": {
+"wikibase_item": "Q117054291"
+}
+},
+{
+"pageid": 295371,
+"ns": 0,
+"title": "WikiJournal of Science/Popular Pet Reptile, the Leopard Gecko (Eublepharis macularius), Spontaneously Uses Running Wheel– Is It Locomotion Play?",
+"pageprops": {
+"wikibase_item": "Q118936609"
+}
+},
+{
+"pageid": 298784,
+"ns": 0,
+"title": "WikiJournal of Science/Brace Roots",
+"pageprops": {
+"wikibase_item": "Q122688735"
+}
+},
+{
+"pageid": 312486,
+"ns": 0,
+"title": "WikiJournal of Science/Hypericum sechmenii",
+"pageprops": {
+"wikibase_item": "Q131333897"
+}
+},
+{
+"pageid": 324196,
+"ns": 0,
+"title": "WikiJournal of Science/Diffeology",
+"pageprops": {
+"wikibase_item": "Q137667600"
+}
+},
+{
+"pageid": 326182,
+"ns": 0,
+"title": "WikiJournal of Science/Pentagram map",
+"pageprops": {
+"wikibase_item": "Q140033580"
+}
+},
+{
+"pageid": 237237,
+"ns": 0,
+"title": "WikiJournal of Science/Virtual colony count",
+"pageprops": {
+"wikibase_item": "Q86161728"
+}
+},
+{
+"pageid": 241812,
+"ns": 0,
+"title": "WikiJournal of Science/Teladorsagia circumcincta",
+"pageprops": {
+"wikibase_item": "Q63328534"
+}
+},
+{
+"pageid": 245880,
+"ns": 0,
+"title": "WikiJournal of Science/The TIM barrel fold",
+"pageprops": {
+"wikibase_item": "Q87400003"
+}
+},
+{
+"pageid": 248290,
+"ns": 0,
+"title": "WikiJournal of Science/Widgiemoolthalite",
+"pageprops": {
+"wikibase_item": "Q81440318"
+}
+},
+{
+"pageid": 266906,
+"ns": 0,
+"title": "WikiJournal of Science/Structural Model of Bacteriophage T4",
+"pageprops": {
+"wikibase_item": "Q100272642"
+}
+},
+{
+"pageid": 271292,
+"ns": 0,
+"title": "WikiJournal of Science/The effect of local millet drink (Kunu) on the testis and epididymis of adult male wistar rats",
+"pageprops": {
+"wikibase_item": "Q104785241"
+}
+},
+{
+"pageid": 272437,
+"ns": 0,
+"title": "WikiJournal of Science/“Collect, acquire, analyze, report, and disseminate statistical data related to the science and engineering enterprise…”: The National Center for Science and Engineering Statistics",
+"pageprops": {
+"wikibase_item": "Q105951724"
+}
+},
+{
+"pageid": 302668,
+"ns": 0,
+"title": "WikiJournal of Science/The Himalayan fossil hoax",
+"pageprops": {
+"wikibase_item": "Q130230166"
+}
+}
+]
+}

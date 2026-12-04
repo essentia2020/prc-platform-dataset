@@ -1,4 +1,4 @@
-# Classification scheme — PRC Platform Dataset 1.5.0
+# Classification scheme — PRC Platform Dataset 1.6.0
 
 This document defines the inclusion criteria, the two classification axes,
 the register-row conventions and the controlled vocabularies used in
@@ -33,17 +33,86 @@ numbers.
    posts it only after a decision does not. Conventional pre-publication
    peer review fails this criterion and is recorded as a comparator
    (`comparator: true`), never as a register row.
+   An editor's check of a submission before it is posted without peer
+   review is screening, not evaluation in the sense of this criterion, even
+   when the editor may decline the submission (D-088). The ruling is made
+   per service and recorded in the row's `configuration_note`; the scheme
+   does not yet define the boundary by the content of the check.
 2. **Public evaluation or curation output.** The platform or service
-   produces review reports, recommendations, assessments, approval statuses
-   or curation statements that are publicly accessible and attributable to
-   the platform or service.
+   produces review reports, recommendations, assessments, approval
+   statuses or curation statements that are publicly accessible and
+   attributable to the platform or service. An output qualifies when
+   three conditions hold together: it is public, it is evaluative in
+   content, and it is tied to the service's process (D-085). Evidence of
+   the third condition is a distinct record type for reviews or
+   assessments, a structure or template set by the service, requirements
+   on reviewers or their invitation or approval by the service,
+   identifiers of the output, or an assessment or status issued by the
+   service on the work. Openness to any registered user is no obstacle.
+   A service's description of its comment section as peer review is not
+   sufficient. The output need not be produced for every work, and it
+   need not be written by people: an output produced by software
+   satisfies the criterion and is recorded with
+   `evaluation_mode: automated` (D-079).
 3. **Verifiable workflow.** The publish–review–curate arrangement is
-   documented on the platform's own website at the verification date and can
-   be classified on both axes below, possibly with `provisional: true`.
+   documented in the service's own source at the verification date and
+   can be classified on both axes below, possibly with
+   `provisional: true`. A service's own source is a resource under the
+   operator's control: its website, its repository, a group profile it
+   maintains, or an archived copy of its website with the snapshot date.
+   A journal article is not an own source, even when written by the
+   project. Archived copies are admitted only for exclusions and for
+   closed or dormant services (D-090).
 
 Availability of Crossref or Sciety records is **not** an inclusion criterion.
 It determines `register_status` (`quantified` / `register_only`), not
 membership in the register.
+
+A candidate that cannot be assessed is recorded in
+`config/excluded_candidates.yaml` with `verification_status:
+not_verifiable` and the criterion that could not be confirmed; one not
+yet assessed is `pending` with an empty `failed_criterion`.
+`comparator: true` is used only with `failed_criterion: 1`.
+
+Evidence required of a candidate under criteria 1 and 2 (D-100), and what
+makes a result of evaluation public (D-101):
+
+- A work is public before evaluation when it has been published: as a
+  preprint, as another open version or as a journal article.
+- At least one dated result of evaluation must be found on the candidate's
+  own site or in an archived copy of it. Results written by the operator
+  of the service alone do not suffice.
+- The procedure must be described on the same site or in an archived copy
+  of it.
+- A candidate that fails the second or the third of these rules is
+  recorded in `config/excluded_candidates.yaml` under criterion 2 with
+  `not_verifiable`; that status is recorded only when no dated result was
+  found. The year of the last result of evaluation found is recorded as
+  the end year of a closed or dormant service.
+- A result of evaluation is public only when its text is read without
+  payment. Registration that is free of charge is not an obstacle to
+  reading. For a service that opened its evaluations later, the model
+  begins on the date of opening.
+
+An entry of a search source that is not a review or curation service is
+not entered in that file. It receives the outcome `not_candidate` in
+`docs/candidate_log.csv` with one of nine bases (D-102):
+
+| Basis | Meaning |
+|---|---|
+| `journal_experiment` | a trial or programme of a journal or publisher |
+| `research_study` | a study of peer review |
+| `proposal` | a design that was not put into operation |
+| `tool` | software or infrastructure that organises no evaluation of its own |
+| `conventional_journal` | a journal with conventional peer review for which no public evaluation of works was found |
+| `test_records` | records registered for testing; no service stands behind them |
+| `supporting_organisation` | a funder, a library or an infrastructure organisation that runs no evaluation service |
+| `publisher_journal_reports` | a publisher whose `peer-review` records are reports of its own journals under conventional review; single journals of such a publisher may still qualify |
+| `non_review_record` | a record of the type `peer-review` that is not an evaluation of a submitted work |
+
+Only an entry with the basis `tool` is also entered in
+`config/excluded_candidates.yaml`, under criterion 2, and only when the
+source presents it as a review service.
 
 ## Axis 1 — who initiates the evaluation (`initiation_class`)
 
@@ -91,17 +160,32 @@ Decision rules applied in this release:
   version of record that requires a review threshold) is classified by the
   rule that governs that step (`approval_threshold`), and the optional nature
   is recorded in `configuration_note`.
-- A row whose configuration cannot be resolved from the platform's own
+- A row whose configuration cannot be resolved from the service's own
   documentation keeps `provisional: true`, is excluded from
   configuration-stratified aggregates and is listed as an open question.
+  The same holds for a row whose configuration is ruled conditionally,
+  pending a stated check (D-082, D-091).
 - Clear `provisional` when a classification ruling is made; medium or low
-  confidence alone does not set it. D-013 explicitly retains the VeriXiv
-  flag until Crossref review deposits are confirmed.
+  confidence alone does not set it. A conditional ruling keeps the flag
+  until its stated check is made (D-091). The VeriXiv flag kept by D-013
+  was cleared by D-071.
 - JMIRx Med is `core_publish_first` (medium), `overlay_journal`, by D-016:
   no public discussion precedes its decision. This row-specific ruling
   qualifies the general definition above; the configuration-derived
   `binding_publication_decision` is not an independent observation of
   whether an editorial acceptance decision exists.
+- The Episciences row (`episciences_published_review_reports`) is
+  `core_publish_first` (medium), `overlay_journal`, by D-082, after
+  D-016: the preprint is public before review, no public discussion
+  precedes the editorial decision, and reports are released with or after
+  the accepted article. No class fits the arrangement exactly. The ruling
+  is conditional: `provisional: true` until the practice is confirmed for
+  at least one journal of the row and the time at which reports become
+  public is established. The probe of 2026-11-19 and 2026-11-20 confirmed
+  the practice for two journals; the flag stays because the time of
+  disclosure is not established.
+- A row-specific ruling of this kind is made per row; D-016 and D-082 do
+  not extend to other journals with an editorial decision.
 - MetaROR is `review_or_curation_service` (high), `review_service`, by
   D-070: it evaluates preprints posted elsewhere and issues reports and an
   editorial assessment without hosting the work or taking a publication
@@ -119,6 +203,8 @@ rows (for example two Qeios rows, linked by `organisation_id = qeios`) when
 different counting events are observed. Series are comparable over time
 within a row, never between rows, and rows of one organisation are never
 summed.
+Organisations are counted as distinct `organisation_id` values; the
+identifier is a register key and does not assert a legal entity (D-090).
 
 Each row declares its event map:
 
@@ -129,7 +215,7 @@ Each row declares its event map:
 | `model_note` | Documented workflow or venue changes and decisions; site-renaming history is recorded here. |
 | `coverage_start_year` | First eligible observation year; may be unset only with an explicit run-derived policy, never interpreted as zero. |
 | `coverage_end_year` | Last year of the series; `null` for an open series ending at `analysis_cutoff_date`. |
-| `data_source` | `crossref` / `sciety` / `both` / `none`. |
+| `data_source` | `crossref` / `sciety` / `both` / `joss_catalogue` (D-104) / `wikiversity` (D-105) / `none`. |
 | `eligibility_events` | Event(s) a work must have, dated on or before the cutoff and present in the completed retrieval, to be included. |
 | `counting_event` | `first_public_posting` / `earliest_qualifying_evaluation` / `final_article`. |
 | `counting_event_date_field` | Source date field(s), in priority order, used for the counting event. |
@@ -143,12 +229,32 @@ Initial mandatory event rules:
 | Hosted publish-first work | Public posting and any additional row-specific condition | First public posting |
 | Qeios hosted works | First public posting plus at least one qualifying review | First public posting |
 | VeriXiv | First preprint posting plus at least one qualifying public review | First preprint posting |
+| The Scientific Review | First public posting plus at least one qualifying review (the platform's "substantive review"; comments with restricted visibility do not count) | First public posting |
+| Research Ideas and Outcomes, article types without mandatory review | Publication in the journal plus at least one public review after publication | First public posting |
+| ResearchHub funding proposals | First public posting of the proposal plus at least one public review written by a human reviewer under the review programme; evaluations labelled "AI Review" do not qualify (D-091) | First public posting |
+| Replication Research; Psicológica | Published article that underwent the journal's public review workflow | Final article (D-091) |
 | Gates Open Research | v1 publication in the series ending 2024 | v1 publication |
 | External review service, including Qeios external works | Qualifying public evaluation of an already-public target | Earliest qualifying evaluation |
 | Sciety review or curation service | Qualifying docmap evaluation output | Earliest qualifying evaluation output |
 | SciPost | Published work that underwent the public-refereeing workflow | Final article `issued` date |
 | Copernicus interactive review | Entry into public discussion for a hand-verified journal | Discussion-preprint posting |
 | MedEd Publish | Eligible version-1 or base posting | First posting / base-record `issued` date |
+
+The rows added in 1.6.0 are `register_only`, except three that are
+counted: `ucl_open_environment` (D-095), `joss` (D-104) and `wikijournal`
+(D-105). The event rules of the register-only rows are
+stated so that the requirement of a qualifying evaluation is derived
+from `eligibility_events` (D-036) once a selector is declared.
+For a register-only row `coverage_start_year` equals `launch_year`
+(D-091); where the service states no launch year, the year of its
+earliest dated output is used, and for a journal that adopted the model
+later, the year from which the model applies.
+
+Two rows may draw on one repository when their records can be told
+apart: `psicologica` counts manuscripts of the journal, and
+`digital_csic_review_module` counts only reviews invited by authors of
+works outside the journal (D-086, after the two Qeios rows of D-001).
+The records are told apart by the collection of the reviewed work.
 
 ## Evidence fields (per row)
 
@@ -165,6 +271,9 @@ Initial mandatory event rules:
 | `review_to_object_relation` | `crossref_is_review_of` / `sciety_docmap` / `both` / `none` / `unknown` | Machine-readable link from evaluation to work. |
 | `public_author_response` | `true` / `false` / `unknown` | Authors' responses are published alongside reviews. |
 | `review_has_doi` | `true` / `false` / `unknown` | Evaluation outputs receive DOIs. |
+| `editorial_decision_observed` | `binary` / `none` / `unknown` | Whether the service's own pages document an accept/reject or recommend/reject decision by editors or recommenders. Observed, not derived from the configuration (D-069). |
+| `review_disclosure_timing` | `during_review` / `with_acceptance` / `none` / `unknown` | When reports become public: before or independently of any decision, only with an accepted version, or never. Observed (D-069). |
+| `evaluation_mode` | `human` / `automated` | Whether the row's evaluation outputs are written by people or produced by software. Automated rows are reported separately and belong to no class, configuration or all-rows group (D-079). |
 | `data_status` | `machine_readable` / `not_machine_readable` / `defunct` / `partial_coverage` | Reason behind `register_status`; required when `register_only`. |
 | `status` | `active` / `dormant` / `closed` | Operating status at `verified_on`. |
 | `evidence_url`, `verified_on` | URLs; ISO date | Platform-website evidence and access date. |
@@ -199,6 +308,7 @@ rejects any row whose values fall outside them. `discipline_scope` uses
 `life_sciences`, `physical_sciences`, `social_sciences`, `metaresearch`,
 `multidisciplinary` (extendable only through `register_meta`). `country_of_operator` is free
 text (the country of the operating legal entity).
+`evaluation_mode` uses `human` and `automated`.
 
 ## Reference
 

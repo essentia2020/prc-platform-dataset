@@ -1,0 +1,533 @@
+{
+  "run_id": "run_20261102_01",
+  "record_year_checks": {
+    "2012": {
+      "all_record_lines": 226,
+      "record_lines_by_entity_type": {
+        "evaluation_record": 154,
+        "work_record": 72
+      },
+      "distinct_ids_including_blank_all_records": 72,
+      "blank_canonical_id_lines": 154,
+      "record_lines": 72,
+      "distinct_canonical_work_ids": 71,
+      "outcomes": {
+        "included=true; in_eligible_range=false; counting_year=2012; exclusion_reason=": 71
+      },
+      "exceptions": []
+    },
+    "2013": {
+      "all_record_lines": 1008,
+      "record_lines_by_entity_type": {
+        "evaluation_record": 676,
+        "work_record": 332
+      },
+      "distinct_ids_including_blank_all_records": 297,
+      "blank_canonical_id_lines": 676,
+      "record_lines": 332,
+      "distinct_canonical_work_ids": 296,
+      "outcomes": {
+        "included=true; in_eligible_range=false; counting_year=2012; exclusion_reason=": 7,
+        "included=true; in_eligible_range=true; counting_year=2013; exclusion_reason=": 289
+      },
+      "exceptions": [
+        {
+          "canonical_work_id": "doi:10.12688/f1000research.1-19",
+          "counted": false,
+          "work": {
+            "included": "true",
+            "in_eligible_range": "false",
+            "counting_year": "2012",
+            "exclusion_reason": "",
+            "counting_record_id": "10.12688/f1000research.1-19.v1",
+            "counting_event_date_raw": "2012-10-01",
+            "date_order_ambiguous": "false",
+            "tie_break_source": ""
+          },
+          "records": [
+            {
+              "source_record_id": "10.12688/f1000research.1-19.v1",
+              "issued": "2012-10-01",
+              "event_date_raw": "2012-10-01",
+              "record_flag": "",
+              "exclusion_reason": "",
+              "title": "A domain sequence approach to pangenomics: applications to Escherichia coli"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-19.v2",
+              "issued": "2013-05-29",
+              "event_date_raw": "2013-05-29",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "A domain sequence approach to pangenomics: applications to Escherichia coli"
+            }
+          ]
+        },
+        {
+          "canonical_work_id": "doi:10.12688/f1000research.1-21",
+          "counted": false,
+          "work": {
+            "included": "true",
+            "in_eligible_range": "false",
+            "counting_year": "2012",
+            "exclusion_reason": "",
+            "counting_record_id": "10.12688/f1000research.1-21.v1",
+            "counting_event_date_raw": "2012-10-02",
+            "date_order_ambiguous": "false",
+            "tie_break_source": ""
+          },
+          "records": [
+            {
+              "source_record_id": "10.12688/f1000research.1-21.v1",
+              "issued": "2012-10-02",
+              "event_date_raw": "2012-10-02",
+              "record_flag": "",
+              "exclusion_reason": "",
+              "title": "Terminal investment induced by a bacteriophage in a rhizosphere bacterium"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-21.v2",
+              "issued": "2013-05-20",
+              "event_date_raw": "2013-05-20",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "Terminal investment induced by a bacteriophage in a rhizosphere bacterium"
+            }
+          ]
+        },
+        {
+          "canonical_work_id": "doi:10.12688/f1000research.1-22",
+          "counted": false,
+          "work": {
+            "included": "true",
+            "in_eligible_range": "false",
+            "counting_year": "2012",
+            "exclusion_reason": "",
+            "counting_record_id": "10.12688/f1000research.1-22.v1",
+            "counting_event_date_raw": "2012-10-03",
+            "date_order_ambiguous": "false",
+            "tie_break_source": ""
+          },
+          "records": [
+            {
+              "source_record_id": "10.12688/f1000research.1-22.v1",
+              "issued": "2012-10-03",
+              "event_date_raw": "2012-10-03",
+              "record_flag": "",
+              "exclusion_reason": "",
+              "title": "A rare variation of hydranencephaly: case report"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-22.v2",
+              "issued": "2013-01-30",
+              "event_date_raw": "2013-01-30",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "A rare variation of hydranencephaly: case report"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-22.v3",
+              "issued": "2014-01-30",
+              "event_date_raw": "2014-01-30",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "A rare variation of hydranencephaly: case report"
+            }
+          ]
+        },
+        {
+          "canonical_work_id": "doi:10.12688/f1000research.1-25",
+          "counted": false,
+          "work": {
+            "included": "true",
+            "in_eligible_range": "false",
+            "counting_year": "2012",
+            "exclusion_reason": "",
+            "counting_record_id": "10.12688/f1000research.1-25.v1",
+            "counting_event_date_raw": "2012-10-09",
+            "date_order_ambiguous": "false",
+            "tie_break_source": ""
+          },
+          "records": [
+            {
+              "source_record_id": "10.12688/f1000research.1-25.v2",
+              "issued": "2013-03-14",
+              "event_date_raw": "2013-03-14",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "Longhorned beetle (Coleoptera: Cerambycidae) diversity in a fragmented temperate forest landscape"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-25.v1",
+              "issued": "2012-10-09",
+              "event_date_raw": "2012-10-09",
+              "record_flag": "",
+              "exclusion_reason": "",
+              "title": "Longhorned beetle (Coleoptera: Cerambycidae) diversity in a fragmented temperate forest landscape"
+            }
+          ]
+        },
+        {
+          "canonical_work_id": "doi:10.12688/f1000research.1-62",
+          "counted": false,
+          "work": {
+            "included": "true",
+            "in_eligible_range": "false",
+            "counting_year": "2012",
+            "exclusion_reason": "",
+            "counting_record_id": "10.12688/f1000research.1-62.v1",
+            "counting_event_date_raw": "2012-12-07",
+            "date_order_ambiguous": "false",
+            "tie_break_source": ""
+          },
+          "records": [
+            {
+              "source_record_id": "10.12688/f1000research.1-62.v2",
+              "issued": "2013-04-26",
+              "event_date_raw": "2013-04-26",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "F1FoATP synthase a-subunit of Stenotrophomonas sp. DL18 from Indian Soda Lake, Lonar: a brief report"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-62.v1",
+              "issued": "2012-12-07",
+              "event_date_raw": "2012-12-07",
+              "record_flag": "",
+              "exclusion_reason": "",
+              "title": "F1FoATP synthase a-subunit of Stenotrophomonas sp. DL18 from Indian Soda Lake, Lonar: a brief report"
+            }
+          ]
+        },
+        {
+          "canonical_work_id": "doi:10.12688/f1000research.1-64",
+          "counted": false,
+          "work": {
+            "included": "true",
+            "in_eligible_range": "false",
+            "counting_year": "2012",
+            "exclusion_reason": "",
+            "counting_record_id": "10.12688/f1000research.1-64.v1",
+            "counting_event_date_raw": "2012-12-13",
+            "date_order_ambiguous": "false",
+            "tie_break_source": ""
+          },
+          "records": [
+            {
+              "source_record_id": "10.12688/f1000research.1-64.v2",
+              "issued": "2013-03-07",
+              "event_date_raw": "2013-03-07",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "Case Report: Capecitabine-induced radiation recall phenomenon: a case report"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-64.v1",
+              "issued": "2012-12-13",
+              "event_date_raw": "2012-12-13",
+              "record_flag": "",
+              "exclusion_reason": "",
+              "title": "Capecitabine-induced radiation recall phenomenon: a case report"
+            }
+          ]
+        },
+        {
+          "canonical_work_id": "doi:10.12688/f1000research.1-67",
+          "counted": false,
+          "work": {
+            "included": "true",
+            "in_eligible_range": "false",
+            "counting_year": "2012",
+            "exclusion_reason": "",
+            "counting_record_id": "10.12688/f1000research.1-67.v1",
+            "counting_event_date_raw": "2012-12-17",
+            "date_order_ambiguous": "false",
+            "tie_break_source": ""
+          },
+          "records": [
+            {
+              "source_record_id": "10.12688/f1000research.1-67.v1",
+              "issued": "2012-12-17",
+              "event_date_raw": "2012-12-17",
+              "record_flag": "",
+              "exclusion_reason": "",
+              "title": "Respiratory functions of conservancy workers working in solid waste management sector of Chennai, India"
+            },
+            {
+              "source_record_id": "10.12688/f1000research.1-67.v2",
+              "issued": "2013-06-19",
+              "event_date_raw": "2013-06-19",
+              "record_flag": "later_version",
+              "exclusion_reason": "",
+              "title": "Respiratory functions of conservancy workers working in solid waste management sector of Chennai, India"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "interim_2012": {
+    "record_lines": 72,
+    "distinct_dois": 72,
+    "distinct_canonical_work_ids": 71
+  },
+  "raw_walk_checks": [
+    {
+      "label": "selected",
+      "manifest": "C:\\Projects\\prc-check\\data\\manifests\\run_20261102_01\\crossref__works__10.12688__journal-article__w01.manifest.jsonl",
+      "walk_state": "complete",
+      "walk_reason": "terminal page and item-total check satisfied",
+      "pages_checked": 32,
+      "volume_number_all_years": {
+        "record_lines": 545,
+        "distinct_dois": 545,
+        "distinct_canonical_work_ids": 422
+      },
+      "volume_number_by_issued_year": {
+        "2012": {
+          "record_lines": 72,
+          "distinct_dois": 72,
+          "distinct_canonical_work_ids": 71
+        },
+        "2013": {
+          "record_lines": 332,
+          "distinct_dois": 332,
+          "distinct_canonical_work_ids": 296
+        },
+        "2014": {
+          "record_lines": 127,
+          "distinct_dois": 127,
+          "distinct_canonical_work_ids": 108
+        },
+        "2015": {
+          "record_lines": 10,
+          "distinct_dois": 10,
+          "distinct_canonical_work_ids": 8
+        },
+        "2016": {
+          "record_lines": 2,
+          "distinct_dois": 2,
+          "distinct_canonical_work_ids": 2
+        },
+        "2017": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        },
+        "2019": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        }
+      },
+      "raw_2012_duplicate_dois": {},
+      "raw_2012_not_in_interim_any_year": [],
+      "raw_2012_in_interim_but_not_issued_2012": [],
+      "interim_2012_not_in_this_raw_volume_number_2012": [],
+      "interim_2012_not_in_processed_2012": [],
+      "processed_2012_not_in_interim_2012": []
+    },
+    {
+      "label": "historical_w01",
+      "manifest": "C:\\Projects\\prc-check\\data\\manifests\\run_20261026_01\\crossref__works__10.12688__journal-article__w01.manifest.jsonl",
+      "walk_state": "failed",
+      "walk_reason": "accepted item total 30163 differs from first-page total-results 30184 (delta -21, tolerance 0); total-results moved during the walk ([29390, 30184])",
+      "pages_checked": 31,
+      "volume_number_all_years": {
+        "record_lines": 545,
+        "distinct_dois": 545,
+        "distinct_canonical_work_ids": 422
+      },
+      "volume_number_by_issued_year": {
+        "2012": {
+          "record_lines": 72,
+          "distinct_dois": 72,
+          "distinct_canonical_work_ids": 71
+        },
+        "2013": {
+          "record_lines": 332,
+          "distinct_dois": 332,
+          "distinct_canonical_work_ids": 296
+        },
+        "2014": {
+          "record_lines": 127,
+          "distinct_dois": 127,
+          "distinct_canonical_work_ids": 108
+        },
+        "2015": {
+          "record_lines": 10,
+          "distinct_dois": 10,
+          "distinct_canonical_work_ids": 8
+        },
+        "2016": {
+          "record_lines": 2,
+          "distinct_dois": 2,
+          "distinct_canonical_work_ids": 2
+        },
+        "2017": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        },
+        "2019": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        }
+      },
+      "raw_2012_duplicate_dois": {},
+      "raw_2012_not_in_interim_any_year": [],
+      "raw_2012_in_interim_but_not_issued_2012": [],
+      "interim_2012_not_in_this_raw_volume_number_2012": [],
+      "interim_2012_not_in_processed_2012": [],
+      "processed_2012_not_in_interim_2012": []
+    },
+    {
+      "label": "historical_w02",
+      "manifest": "C:\\Projects\\prc-check\\data\\manifests\\run_20261026_01\\crossref__works__10.12688__journal-article__w02.manifest.jsonl",
+      "walk_state": "complete",
+      "walk_reason": "terminal page and item-total check satisfied",
+      "pages_checked": 31,
+      "volume_number_all_years": {
+        "record_lines": 545,
+        "distinct_dois": 545,
+        "distinct_canonical_work_ids": 422
+      },
+      "volume_number_by_issued_year": {
+        "2012": {
+          "record_lines": 72,
+          "distinct_dois": 72,
+          "distinct_canonical_work_ids": 71
+        },
+        "2013": {
+          "record_lines": 332,
+          "distinct_dois": 332,
+          "distinct_canonical_work_ids": 296
+        },
+        "2014": {
+          "record_lines": 127,
+          "distinct_dois": 127,
+          "distinct_canonical_work_ids": 108
+        },
+        "2015": {
+          "record_lines": 10,
+          "distinct_dois": 10,
+          "distinct_canonical_work_ids": 8
+        },
+        "2016": {
+          "record_lines": 2,
+          "distinct_dois": 2,
+          "distinct_canonical_work_ids": 2
+        },
+        "2017": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        },
+        "2019": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        }
+      },
+      "raw_2012_duplicate_dois": {},
+      "raw_2012_not_in_interim_any_year": [],
+      "raw_2012_in_interim_but_not_issued_2012": [],
+      "interim_2012_not_in_this_raw_volume_number_2012": [],
+      "interim_2012_not_in_processed_2012": [],
+      "processed_2012_not_in_interim_2012": []
+    },
+    {
+      "label": "historical_20261027_w01",
+      "manifest": "C:\\Projects\\prc-check\\data\\manifests\\run_20261027_01\\crossref__works__10.12688__journal-article__w01.manifest.jsonl",
+      "walk_state": "complete",
+      "walk_reason": "terminal page and item-total check satisfied",
+      "pages_checked": 32,
+      "volume_number_all_years": {
+        "record_lines": 545,
+        "distinct_dois": 545,
+        "distinct_canonical_work_ids": 422
+      },
+      "volume_number_by_issued_year": {
+        "2012": {
+          "record_lines": 72,
+          "distinct_dois": 72,
+          "distinct_canonical_work_ids": 71
+        },
+        "2013": {
+          "record_lines": 332,
+          "distinct_dois": 332,
+          "distinct_canonical_work_ids": 296
+        },
+        "2014": {
+          "record_lines": 127,
+          "distinct_dois": 127,
+          "distinct_canonical_work_ids": 108
+        },
+        "2015": {
+          "record_lines": 10,
+          "distinct_dois": 10,
+          "distinct_canonical_work_ids": 8
+        },
+        "2016": {
+          "record_lines": 2,
+          "distinct_dois": 2,
+          "distinct_canonical_work_ids": 2
+        },
+        "2017": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        },
+        "2019": {
+          "record_lines": 1,
+          "distinct_dois": 1,
+          "distinct_canonical_work_ids": 1
+        }
+      },
+      "raw_2012_duplicate_dois": {},
+      "raw_2012_not_in_interim_any_year": [],
+      "raw_2012_in_interim_but_not_issued_2012": [],
+      "interim_2012_not_in_this_raw_volume_number_2012": [],
+      "interim_2012_not_in_processed_2012": [],
+      "processed_2012_not_in_interim_2012": []
+    }
+  ],
+  "errors": [],
+  "pooled_2012_check": {
+    "traces_read": 4,
+    "per_trace": {
+      "selected": {
+        "record_lines": 72,
+        "distinct_dois": 72,
+        "distinct_canonical_work_ids": 71
+      },
+      "historical_w01": {
+        "record_lines": 72,
+        "distinct_dois": 72,
+        "distinct_canonical_work_ids": 71
+      },
+      "historical_w02": {
+        "record_lines": 72,
+        "distinct_dois": 72,
+        "distinct_canonical_work_ids": 71
+      },
+      "historical_20261027_w01": {
+        "record_lines": 72,
+        "distinct_dois": 72,
+        "distinct_canonical_work_ids": 71
+      }
+    },
+    "pooled": {
+      "record_lines": 288,
+      "distinct_dois": 72,
+      "distinct_canonical_work_ids": 71
+    },
+    "doi_occurrence_histogram": {
+      "4": 72
+    },
+    "identical_doi_multisets": true,
+    "matches_four_copies_of_selected": true,
+    "basis": "accepted-page occurrences pooled across distinct walk manifests; failed traces are included for historical reconciliation only, not as the selected complete population"
+  }
+}

@@ -3,8 +3,10 @@ MIT License
 Copyright (c) 2026 Dmitry Kochetkov
 
 Scope: this licence applies to the code in the directories src/, tools/ and
-tests/. Configuration, processed data, reports and documentation are licensed
-separately under LICENSE-DATA (CC BY 4.0).
+tests/, to the scripts under data/probes/ and to pyproject.toml,
+requirements.txt and requirements-lock.txt. Configuration, processed data,
+probe outputs, reports and documentation are licensed separately under
+LICENSE-DATA (CC BY 4.0).
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -8,6 +8,8 @@ def test_stage_order_is_fixed():
         "extract_crossref_works",
         "extract_crossref_peer_reviews",
         "extract_sciety_evaluations",
+        "extract_joss_catalogue",
+        "extract_wikiversity_reviewed",
         "normalise",
         "analyse",
         "openalex_diagnostics",

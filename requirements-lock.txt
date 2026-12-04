@@ -1,0 +1,31 @@
+# Exact package pins of the environment in which the test suite was run on
+# 2026-12-04: Python 3.14.3, Windows, output of `pip freeze`.
+# requirements.txt states the minimum; this file states what was installed.
+# Install with: pip install -r requirements-lock.txt
+certifi==2026.10.19
+charset-normalizer==3.5.2
+colorama==0.4.6; sys_platform == "win32"
+contourpy==1.4.0
+cycler==0.12.1
+execnet==2.1.2
+fonttools==4.67.0
+idna==3.20
+iniconfig==2.3.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.4
+packaging==26.3
+pandas==3.0.6
+pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.1.1
+pytest-xdist==3.8.0
+python-dateutil==2.9.0.post0
+PyYAML==6.0.3
+requests==2.34.2
+seaborn==0.13.2
+six==1.17.0
+tzdata==2026.5
+urllib3==2.8.0

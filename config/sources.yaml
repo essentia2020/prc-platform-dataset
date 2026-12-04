@@ -1,6 +1,7 @@
 # Data sources — endpoints, query templates, rate limits and terms of use.
 #
-# Only the two sources below are used for counting.  Responses stored under
+# Crossref, Sciety and the catalogue of JOSS (D-104) are used for counting;
+# OpenAlex is diagnostic only (D-066).  Responses stored under
 # data/raw/ are subject to the terms recorded here (see README "Licensing").
 
 sources:
@@ -77,7 +78,9 @@ sources:
       # whole page (the enumeration is returned by the API itself on an
       # invalid select value and is pinned in tests/test_request_rejection.py).
       # `subtype` is not selectable and is therefore not retrieved.
-      select_fields: [DOI, type, title, prefix, member, container-title, group-title, created, deposited, issued, posted, published-online, published-print, indexed, relation]
+      # `update-to` is retrieved for the assessment of notices named in D-076;
+      # it stays in the stored pages and enters no interim column.
+      select_fields: [DOI, type, title, prefix, member, container-title, group-title, created, deposited, issued, posted, published-online, published-print, indexed, relation, update-to]
     record_types: [journal-article, posted-content, peer-review]
     rate_limit:
       pool: polite
@@ -151,6 +154,123 @@ sources:
       renamed or re-ingested. Each run stores the unfiltered index response
       immutably (scope index__all) and records per group whether it is
       present there (index_coverage in the run manifest).
+
+  joss_catalogue:
+    # Admitted through a selector declared on a register row that names the
+    # catalogue of published papers of the service itself. The catalogue is
+    # read for that row only; it never discovers services and never
+    # attributes records to another row. No row is counted from it until
+    # the row is quantified in config/platforms.yaml.
+    name: Journal of Open Source Software, catalogue of published papers
+    base_url: https://joss.theoj.org
+    endpoints:
+      published: /papers/published.json
+    query_templates:
+      # The address without `page` did not answer in the probes of
+      # 2026-11-23 and 2026-11-24; every request carries the page number.
+      published_page: /papers/published.json?page={page}
+    pagination:
+      mode: page_number
+      first_page: 1
+      page_size: 20
+      max_pages: 2000
+      max_walk_attempts: 3
+      completion_rule: two_empty_pages_then_first_page_unchanged
+      note: >-
+        The catalogue is ordered from the newest paper to the oldest and
+        states no total. Pages are read from the first until two consecutive
+        pages with an empty list; every page before the last non-empty one
+        must hold page_size records, and no record may follow an empty
+        page. A paper published during the walk moves every later
+        record one position down, which repeats a record and loses none;
+        the first page is therefore read again after the walk, and the walk
+        is complete only when that page is unchanged and no DOI occurs
+        twice. Otherwise a new walk is made. No tolerance applies.
+    reference_count:
+      # Number of journal articles of the journal in Crossref, read without
+      # records after every walk attempt. The row is blocked when the
+      # catalogue holds fewer records than this number; a larger catalogue
+      # is expected, because the Crossref record of a paper is made after
+      # the paper enters the catalogue (3,810 and 3,809 on 2026-11-23).
+      # No Crossref record enters a count of the row.
+      source: crossref
+      issn: "2475-9066"
+      record_type: journal-article
+      url_template: https://api.crossref.org/works?filter=issn:{issn},type:{record_type}&rows=0&mailto={mailto}
+      rule: catalogue_records_not_fewer
+    rate_limit:
+      max_requests_per_second: 1
+      note: Unauthenticated public endpoint; one request per page.
+    licence: >-
+      JOSS papers are published under CC BY 4.0 with copyright retained by
+      the authors. No separate licence statement for the catalogue listing
+      was found (read 2026-12-02); this dataset stores the DOI, the title,
+      the dates and the state of each record only.
+    coverage_limits: >-
+      Published papers only: submissions withdrawn or rejected after review
+      are not listed. The date of the first public review is not in the
+      catalogue.
+    reproducibility: >-
+      The catalogue reflects the current state of the journal. Every
+      response is stored immutably and listed in the walk manifests.
+
+  wikiversity:
+    # Admitted through a selector declared on a register row that names the
+    # pages of the service itself (as joss_catalogue). The pages are read
+    # for that row only; the source never discovers services and never
+    # attributes records to another row. No row is counted from it until
+    # the row is quantified in config/platforms.yaml.
+    name: Wikiversity, pages of WikiJournal with a public review
+    base_url: https://en.wikiversity.org
+    endpoints:
+      api: /w/api.php
+    query_templates:
+      # Discussion pages that use the review template; a continued request
+      # repeats the query and adds the continuation parameters of the answer.
+      review_pages: /w/api.php?action=query&format=json&formatversion=2&list=embeddedin&eititle={template}&einamespace=1&eilimit={limit}&eifilterredir=nonredirects
+      # Wikidata item of each article page, for a batch of page titles.
+      item_ids: /w/api.php?action=query&format=json&formatversion=2&prop=pageprops&ppprop=wikibase_item&redirects=1&titles={titles}
+    pagination:
+      mode: continuation
+      page_limit: 500
+      titles_per_request: 20
+      max_walk_attempts: 3
+      completion_rule: no_continuation_then_first_page_unchanged
+      note: >-
+        The list of pages is read until an answer carries no continuation;
+        its first page is then read again, and the walk is complete only
+        when that page lists the same pages in the same order and no page
+        occurs twice. Otherwise a new walk is made. No tolerance applies.
+    wikidata:
+      # Statements of the items named by the pages, by item id only; no
+      # search and no selection is made in Wikidata.
+      url_template: https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids={ids}
+      ids_per_request: 50
+      doi_property: P356
+    crossref:
+      # Journal articles under the prefix of the journals; the record of a
+      # DOI named by Wikidata gives the date of the work. A record that no
+      # listed work names enters no count.
+      url_template: https://api.crossref.org/works?filter=prefix:{doi_prefix},type:{record_type}&rows={rows}&cursor={cursor}&mailto={mailto}
+      record_type: journal-article
+      rows: 1000
+    rate_limit:
+      max_requests_per_second: 1
+      note: Unauthenticated public endpoints; one request per page or batch.
+    licence: >-
+      Wikiversity text is licensed under CC BY-SA and GFDL; Wikidata
+      structured data is available under CC0; Crossref metadata as stated
+      for the source crossref (read 2026-12-02). This dataset stores page
+      titles, item ids, DOIs and dates only; no page text is requested or
+      stored.
+    coverage_limits: >-
+      Works whose discussion page uses the review template only. A work
+      without a Wikidata item, without a DOI there or without a Crossref
+      record of that DOI is listed with its state and is not counted.
+    reproducibility: >-
+      The pages, the items and the records reflect the current state of the
+      three services. Every response is stored immutably and listed in the
+      walk manifests.
 
   openalex:
     # D-066: diagnostic source only. Nothing retrieved here enters

@@ -30,8 +30,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Mapping
 
-from ..extract.selectors import (REVIEW_RECORD_TYPE, compile_crossref_selector, crossref_scopes,
-                                 sciety_scopes)
+from ..extract.selectors import (JOSS_SOURCE, REVIEW_RECORD_TYPE, WIKIVERSITY_SOURCE, compile_crossref_selector,
+                                 crossref_scopes, joss_scopes, sciety_scopes, wikiversity_scopes)
 from .manifest import load_run_manifest, run_manifest_path
 
 EXTRACTION_STATUSES = ("complete", "incomplete", "failed")
@@ -109,6 +109,14 @@ def row_scopes(row: Mapping[str, Any]) -> tuple[list[str], list[str]]:
     if isinstance(sciety_block, Mapping) and row.get("data_source") in ("sciety", "both"):
         keys = [f"sciety/{s.scope_id}" for s in sciety_scopes([row])]
         (cross if sciety_block.get("role") == "cross_check" else primary).extend(keys)
+    if row.get("data_source") == JOSS_SOURCE:
+        # The walk of the catalogue is the only counting scope; the second reading of
+        # page 1 is a stability probe whose result is part of the status of the walk.
+        primary.extend(f"{JOSS_SOURCE}/{s.scope_id}" for s in joss_scopes([row]))
+    if row.get("data_source") == WIKIVERSITY_SOURCE:
+        # The list of reviewed pages is the only counting scope; the status of its entry in the
+        # run manifest already includes the recheck, the item ids, the statements and the records.
+        primary.extend(f"{WIKIVERSITY_SOURCE}/{s.scope_id}" for s in wikiversity_scopes([row]))
     return primary, cross
 
 

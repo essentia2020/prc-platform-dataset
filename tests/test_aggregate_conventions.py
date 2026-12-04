@@ -73,11 +73,12 @@ def test_partial_coverage_row_keeps_its_coverage_in_the_cutoff_year():
 
 
 def test_provisional_rows_leave_headline_tables_but_stay_in_register():
-    """D-071 cleared every provisional flag; the gate is exercised on a copy with one flag re-set."""
+    """D-082 keeps one register_only row provisional; the gate is exercised on a copy with a quantified row flagged."""
     import copy
 
     rows = load_platforms()
-    assert not any(r["provisional"] for r in rows)
+    assert {r["row_id"] for r in rows if r["provisional"]} == {"episciences_published_review_reports", "orvium", "journal_of_the_academy_of_public_health",
+                                                             "grassroots_journals", "wikijournal"}
     kept = {r["row_id"] for r in headline_rows(rows)}
     assert "verixiv" in kept
     register_only = {r["row_id"] for r in rows if r["register_status"] == "register_only"}

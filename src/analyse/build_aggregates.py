@@ -41,6 +41,7 @@ from typing import Any, Iterable, Mapping
 from ..common.aggregates import (AggregateError, Cell, cell_for, check_no_group_total, headline_rows,
                                  is_partial_year, sum_row_series, year_label)
 from ..common.config import RunConfig
+from ..common.cross_row_pairs import build_cross_row_pairs, relation_edges
 from ..common.dates import DateInterval, cutoff_status, parse_partial_date
 from ..common.eligibility import (EXCLUSION_REASONS, EventRecord, WorkDecision, binding_decision, choose_earliest,
                                   decide_work)
@@ -146,6 +147,8 @@ class RowAnalysis:
     evaluation_ids_by_year: dict[int, set[str]] = field(default_factory=dict)   # dated evaluations on/before cutoff
     selector_no_match: bool = False         # complete scopes, zero matching records (D-047): never a zero
     source_not_covering: bool = False       # zero records and the source does not carry the group (D-058)
+    relation_edges: list[tuple[str, str, str]] = field(default_factory=list)  # pair relations of work records
+    work_record_ids: dict[str, set[str]] = field(default_factory=dict)  # canonical id -> work-record DOIs
 
     @property
     def publishable(self) -> bool:
@@ -278,6 +281,9 @@ def analyse_row(row: Mapping[str, Any], state: RowState, records: list[Mapping[s
         kind = rec["row_entity_type"]
         if kind == "work_record":
             works_by_id[rec["canonical_work_id"]].append(rec)
+            analysis.work_record_ids.setdefault(rec["canonical_work_id"], set()).add(rec["source_record_id"])
+            analysis.relation_edges.extend((rec["canonical_work_id"], kind_, target)
+                                           for kind_, target in relation_edges(rec.get("relation_json", "")))
         elif kind == "evaluation_record":
             evaluations[(rec["source"], rec["review_record_id"])] = rec  # type: ignore[index]
         elif kind == "evaluation_relation":
@@ -328,6 +334,12 @@ def analyse_row(row: Mapping[str, Any], state: RowState, records: list[Mapping[s
         else:
             decision = decide_work(counting_event=counting_event, postings=postings, evaluations=eval_events,
                                    finals=finals, cutoff=cutoff, requires_evaluation=needs_eval, title=title)
+        if (decision.included and work_recs
+                and all(r.get("record_flag") == "correction_notice" for r in work_recs)):
+            # D-076: a work made only of notice records stays in the record layer
+            # and in the works file, but is not a counted work.
+            decision = WorkDecision(included=False, exclusion_reason="correction_notice",
+                                    n_evaluation_records=decision.n_evaluation_records)
         posting, _, _ = choose_earliest(postings) if postings else (None, False, "")
         qualifying = [e for e in eval_events if cutoff_status(e.interval, cutoff) == "included"]
         review, _, _ = choose_earliest(qualifying) if qualifying else (None, False, "")
@@ -360,6 +372,8 @@ def analyse_row(row: Mapping[str, Any], state: RowState, records: list[Mapping[s
                 e["canonical_evaluation_id"] or e["review_record_id"])
     analysis.diagnostics["n_withdrawn_records"] = sum(
         1 for recs in works_by_id.values() for r in recs if r.get("record_flag") == "withdrawn")
+    analysis.diagnostics["n_correction_notice_records"] = sum(
+        1 for recs in works_by_id.values() for r in recs if r.get("record_flag") == "correction_notice")
     analysis.diagnostics["n_malformed_doi_records"] = sum(
         1 for rec in records if rec.get("identifier_flag"))
     analysis.diagnostics["n_companion_item_records"] = sum(
@@ -543,7 +557,8 @@ def _group_cells(analyses: list[RowAnalysis], cells: dict[str, dict[int, Cell]],
 
 
 def _dedup_cells(analyses: list[RowAnalysis], cells: dict[str, dict[int, Cell]], years: list[int], cutoff: date,
-                 key: str | None, by_row: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+                 key: str | None, by_row: list[dict[str, Any]] | None = None,
+                 work_key=None) -> list[dict[str, Any]]:
     """``deduplicated`` series: a canonical work counts once per group at its earliest counting year.
 
     With ``key=None`` (all rows) and a ``by_row`` list, the same ``earliest``
@@ -558,13 +573,14 @@ def _dedup_cells(analyses: list[RowAnalysis], cells: dict[str, dict[int, Cell]],
         groups[str(a.row[key]) if key else "all"].append(a)
     out = []
     for value in sorted(groups):
+        kf = work_key or (lambda cwid: cwid)  # cross-row pairs share one key
         earliest: dict[str, tuple[int, str, str]] = {}
         for a in groups[value]:
             for w in a.counted_works():
                 item = (int(w.counting_year), w.counting_record.interval.start.isoformat() if w.counting_record
                         and w.counting_record.interval else "", a.row_id)
-                if w.canonical_work_id not in earliest or item < earliest[w.canonical_work_id]:
-                    earliest[w.canonical_work_id] = item
+                if kf(w.canonical_work_id) not in earliest or item < earliest[kf(w.canonical_work_id)]:
+                    earliest[kf(w.canonical_work_id)] = item
         per_year: dict[int, int] = defaultdict(int)
         per_year_class: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
         per_year_row: dict[int, dict[str, int]] = defaultdict(lambda: defaultdict(int))
@@ -610,7 +626,7 @@ def _write_table(tables_root: Path, name: str, columns: list[str], rows: list[Ma
              + (f"; year {cutoff.year} is year_to_date (not annualised)." if partial else "."),
              f"Additivity: `{additivity}`." + (" No all-row total is published in this table." if additivity != "deduplicated"
                                                 or "all_rows" not in name else ""),
-             f"Snapshot: last selected Crossref/Sciety walk completed {snapshot or 'n/a'}.",
+             f"Snapshot: last selected walk of a counting source completed {snapshot or 'n/a'}.",
              "Empty cells are not zeros: see `observation_status` and `extraction_status` in the CSV.",
              ]
     if note:
@@ -704,8 +720,15 @@ def update_data_quality_log(path: Path, analyses: dict[str, RowAnalysis], manife
                 "Kept as flagged relation lines; never joined to a work.", "none on counts",
                 f"records_{a.row_id}.csv (record_flag)")
         observe(a, "withdrawn_record", d.get("n_withdrawn_records", 0),
-                "Work records titled WITHDRAWN.", "Record dropped before eligibility.", "lowers the row count",
-                f"records_{a.row_id}.csv (record_flag=withdrawn)")
+                "Work records titled WITHDRAWN or prefixed [Withdrawn].", "Record dropped before eligibility.",
+                "lowers the row count", f"records_{a.row_id}.csv (record_flag=withdrawn)")
+        observe(a, "correction_notice_record", d.get("n_correction_notice_records", 0),
+                "Journal-article records whose title marks a separate correction, corrigendum, erratum, "
+                "retraction or expression-of-concern notice (D-076).",
+                "Record kept with record_flag=correction_notice; a work made only of such records is listed "
+                "in works_included.csv with exclusion_reason=correction_notice.",
+                "lowers the row count where the work was otherwise counted",
+                f"records_{a.row_id}.csv (record_flag=correction_notice)")
         observe(a, SELECTOR_NO_MATCH, 1 if a.selector_no_match else 0,
                 "All primary scopes complete but the row's selector matched no work and no evaluation record "
                 "(owner prefix, DOI pattern or record type mismatch).",
@@ -751,6 +774,32 @@ def update_data_quality_log(path: Path, analyses: dict[str, RowAnalysis], manife
                     f"Coverage start resolved from the run: first observed counting year "
                     f"{d['coverage_start_resolved_from_run']} (model_since to be set in the register).",
                     "Years before the observed start are not_applicable; no zero filling.", "defines the eligible range")
+        for key in sorted(a.state.primary_scopes):
+            # A catalogue of published papers states the state of each record; a paper
+            # retracted after publication was published and stays counted.
+            check = ((manifest.get("scopes") or {}).get(key) or {}).get("catalogue_check") or {}
+            other = {str(s): int(n) for s, n in sorted((check.get("states") or {}).items()) if s != "accepted"}
+            observe(a, "other", sum(other.values()),
+                    "Catalogue records whose state is not `accepted` ("
+                    + ", ".join(f"{s or 'empty'}: {n}" for s, n in other.items())
+                    + "); a paper retracted by the journal after publication is of this kind.",
+                    "Counted by the date of publication: the paper was published and reviewed in public. "
+                    "The state is kept in the interim file of the catalogue and is not a record flag.",
+                    "none on counts",
+                    f"joss_catalogue_works__{a.row_id}.csv (state); run manifest: catalogue_check of {key}")
+            # A work listed on Wikiversity is counted only when the Wikidata item of its page names a
+            # DOI of the journals and Crossref holds a dated record of that DOI.
+            listed = ((manifest.get("scopes") or {}).get(key) or {}).get("wikiversity_check") or {}
+            unmatched = {str(s): int(n) for s, n in sorted((listed.get("states") or {}).items()) if s != "matched"}
+            observe(a, "other", sum(unmatched.values()),
+                    "Listed works without a dated Crossref record of a DOI named by the Wikidata item of the page ("
+                    + ", ".join(f"{s or 'empty'}: {n}" for s, n in unmatched.items())
+                    + "): the page names no item, the item names no DOI of the journals, Crossref holds no "
+                    "record or no date for it, or two works share the DOI.",
+                    "Not counted and not written to the record file; kept in the interim file of the row "
+                    "with the state.",
+                    "lowers the row count",
+                    f"wikiversity_works__{a.row_id}.csv (state); run manifest: wikiversity_check of {key}")
     write_csv(path, DQ_COLUMNS, rows)
     return rows
 
@@ -772,7 +821,7 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
     if manifest.get("analysis_cutoff_date") and manifest["analysis_cutoff_date"] != cutoff.isoformat():
         raise AnalysisError(f"run manifest cutoff {manifest['analysis_cutoff_date']} differs from config "
                             f"{cutoff.isoformat()}; one cutoff per run_id")
-    snapshot = retrieval_snapshot(manifest)  # latest selected Crossref/Sciety walk, not the last manifest write
+    snapshot = retrieval_snapshot(manifest)  # latest selected walk of a counting source, not the last manifest write
     attribution = manifest.get("attribution") or {}
 
     analyses: dict[str, RowAnalysis] = {}
@@ -822,6 +871,11 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
     qeios_overlap = [cw for cw, ws in included_by_work.items() if {w.row_id for w in ws} >= set(QEIOS_PAIR)]
     if qeios_overlap:
         raise AggregateError(f"Qeios rows share {len(qeios_overlap)} included work(s), e.g. {qeios_overlap[:3]}")
+    # counted works of different rows linked by Crossref preprint/version relations count once when deduplicated
+    cross_pairs = build_cross_row_pairs(
+        {a.row_id: {w.canonical_work_id for w in a.counted_works()} for a in analyses.values()},
+        {a.row_id: a.work_record_ids for a in analyses.values()},
+        {a.row_id: a.relation_edges for a in analyses.values()})
 
     years = list(range(min(int(a.eligible_start or a.row.get("launch_year") or cutoff.year)
                            for a in analyses.values() if a.row.get("register_status") == "quantified"),
@@ -847,16 +901,19 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
         check_no_group_total(name, "row_summed", [key])
         _write_table(tables_root, name, [key, *CELL_COLUMNS, *GROUP_LIST_COLUMNS],
                      _group_cells(headline, cells, years, cutoff, key), cutoff=cutoff, additivity="row_summed",
-                     snapshot=snapshot, note="Provisional and register-only rows are excluded from this table.",
+                     snapshot=snapshot, note="Provisional rows, register-only rows and rows with automated evaluation "
+                          "(D-079) are excluded from this table.",
                      footnotes=True)
     for key, name in (("initiation_class", "unique_works_by_class_year"),
                       ("prc_configuration", "unique_works_by_configuration_year")):
         _write_table(tables_root, name, [key, *CELL_COLUMNS, *GROUP_LIST_COLUMNS],
-                     _dedup_cells(headline, cells, years, cutoff, key), cutoff=cutoff, additivity="deduplicated",
+                     _dedup_cells(headline, cells, years, cutoff, key, work_key=cross_pairs.key),
+                     cutoff=cutoff, additivity="deduplicated",
                      snapshot=snapshot, footnotes=True,
                      note="A canonical work counts once per group, in the year of its earliest counting event.")
     all_rows_by_row: list[dict[str, Any]] = []
-    all_rows = _dedup_cells(headline, cells, years, cutoff, None, by_row=all_rows_by_row)
+    all_rows = _dedup_cells(headline, cells, years, cutoff, None, by_row=all_rows_by_row,
+                          work_key=cross_pairs.key)
     _write_table(tables_root, "unique_works_all_rows_year",
                  [*CELL_COLUMNS, "n_author_initiated_by_earliest_event", "n_community_initiated_by_earliest_event",
                   "n_mixed_by_earliest_event", *GROUP_LIST_COLUMNS], all_rows, cutoff=cutoff, additivity="deduplicated",
@@ -895,6 +952,8 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
             "last_year_with_data": yrs[-1] if (publishable and yrs) else "",
             "unique_works_to_cutoff": len({w.canonical_work_id for w in counted}) if publishable else "",
             "n_works_excluded": len(a.works) - len(inc) if publishable else "",
+            "n_correction_notice_works": sum(
+                1 for w in a.works if w.decision.exclusion_reason == "correction_notice") if publishable else "",
             "n_works_outside_eligible_range": len(inc) - len(counted) if publishable else "",
         })
     _write_table(tables_root, "register_summary", list(summary_rows[0].keys()), summary_rows, cutoff=cutoff,
@@ -903,7 +962,8 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
                       "coverage start, a selector that matched no record (selector_no_match) or a source that "
                       "does not cover the group (source_not_covering). `unique_works_to_cutoff`, "
                       "`first_year_with_data` and `last_year_with_data` cover the eligible range only; included "
-                      "works counted outside it are reported in `n_works_outside_eligible_range` (D-060).")
+                      "works counted outside it are reported in `n_works_outside_eligible_range` (D-060). "
+                      "`n_correction_notice_works` counts the works excluded as separate notices (D-076).")
 
     # coverage matrix
     coverage_rows = []
@@ -920,7 +980,10 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
 
     # overlap (reported, never removed)
     overlap_rows = []
-    for cw, ws in sorted(counted_by_work.items()):
+    overlap_groups: dict[str, list[WorkAnalysis]] = defaultdict(list)
+    for cw, ws in counted_by_work.items():
+        overlap_groups[cross_pairs.key(cw)].extend(ws)
+    for cw, ws in sorted(overlap_groups.items()):
         if len({w.row_id for w in ws}) < 2:
             continue
         earliest = min(ws, key=lambda w: (w.counting_record.interval.start if w.counting_record and
@@ -928,14 +991,18 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
         # D-041: a relation-asserted preprint/article pair carries the side(s)
         # observed; every other overlap rests on canonical_work_id equality.
         bases = sorted({b for w in ws for b in (w.correspondence_basis or "").split(";") if b})
+        bases = sorted(set(bases) | set(cross_pairs.basis(cw)))
         overlap_rows.append({"canonical_work_id": cw, "row_ids": "; ".join(sorted({w.row_id for w in ws})),
                              "n_rows": len({w.row_id for w in ws}), "earliest_row_id": earliest.row_id,
-                             "earliest_year": earliest.counting_year,
+                             "earliest_year": earliest.counting_year, "paired_work_id": cross_pairs.partner(cw),
                              "correspondence_basis": "; ".join(bases) if bases else "canonical_work_id"})
     _write_table(tables_root, "cross_platform_overlap",
-                 ["canonical_work_id", "row_ids", "n_rows", "earliest_row_id", "earliest_year", "correspondence_basis"],
+                 ["canonical_work_id", "row_ids", "n_rows", "earliest_row_id", "earliest_year", "correspondence_basis",
+                  "paired_work_id"],
                  overlap_rows, cutoff=cutoff, additivity="row_series", snapshot=snapshot,
-                 note="Overlap is reported, not removed; the Qeios pair must be absent here (hard check).")
+                 note="Overlap is reported, not removed; a cross-row pair asserted by a Crossref relation "
+                      "(D-092) is one line, keyed by one identifier, with the other in `paired_work_id`; "
+                      "the Qeios pair must be absent here (hard check).")
 
     # Qeios indicators (§8.10)
     _write_table(tables_root, "qeios_indicators_by_year", ["year", "year_label", "new_hosted_works",
@@ -981,6 +1048,7 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
                        "partial_known_scope_years": sorted(a.partial_known_scope_years),
                        "diagnostics": a.diagnostics} for a in analyses.values()},
         "n_data_quality_issues_observed": sum(1 for r in dq_rows if r["status"] == "observed"),
+        "cross_row_pairs": cross_pairs.summary(),
     }
     (processed_root / "analysis_manifest.json").write_text(
         json.dumps(analysis_manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")

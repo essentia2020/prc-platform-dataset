@@ -28,7 +28,7 @@ def test_every_row_defines_the_event_map(register_data):
     for row in register_data["platforms"]:
         for name in EVENT_MAP_FIELDS:
             assert name in row, f"{row['row_id']}: missing {name}"
-        assert row["data_source"] in ("crossref", "sciety", "both", "none")
+        assert row["data_source"] in ("crossref", "sciety", "both", "joss_catalogue", "wikiversity", "none")
         assert row["register_status"] in ("quantified", "register_only")
 
 
@@ -110,15 +110,61 @@ def test_observed_editorial_features_are_declared_and_in_vocabulary():
     assert "review_disclosure_timing" in register.PLATFORM_COLUMNS
 
 
-def test_alliance_pending_candidates_are_recorded():
-    """D-072: eight PRC Alliance members recorded as pending candidates, not assessed."""
-    from src.common.register import load_excluded
+ALLIANCE_IDS = {"openrxiv", "research_ideas_and_outcomes", "replication_research", "the_scientific_review",
+                "knowledge_commons", "openscholar", "digital_csic", "openlab_ecuador"}
+ALLIANCE_NOT_ASSESSED: set[str] = set()
+PENDING_IDS = {"fteval", "jxprag", "movement_sport_sciences", "compositionality"}
 
-    pending = {c["candidate_id"]: c for c in load_excluded() if c["verification_status"] == "pending"}
-    assert set(pending) == {"openrxiv", "research_ideas_and_outcomes", "replication_research",
-                            "the_scientific_review", "knowledge_commons", "openscholar", "digital_csic",
-                            "openlab_ecuador"}
+
+def test_alliance_candidates_are_assessed_and_pending_set_is_pinned():
+    """D-080, D-094: the eight candidates of D-072 are assessed; four records are pending."""
+    excluded = {c["candidate_id"]: c for c in register.load_excluded()}
+    rows = {r["row_id"] for r in register.load_platforms()}
+    for cid in (ALLIANCE_IDS - ALLIANCE_NOT_ASSESSED) & set(excluded):
+        assert excluded[cid]["verification_status"] != "pending", cid
+    pending = {cid: c for cid, c in excluded.items() if c["verification_status"] == "pending"}
+    assert set(pending) == PENDING_IDS
     for c in pending.values():
         assert c["failed_criterion"] is None and c["comparator"] is False
-        assert "https://publish-review-curate.org/members/" in c["evidence_url"]
-        assert c["verified_on"] == "2026-11-05"
+    for row_id in ("replication_research", "the_scientific_review", "digital_csic_review_module",
+                   "rio_voluntary_review"):
+        assert row_id in rows
+
+
+def test_evaluation_mode_is_declared_and_in_vocabulary():
+    """D-079."""
+    meta = register.load_yaml(register.PLATFORMS_YAML)["register_meta"]
+    assert set(meta["evaluation_modes"]) == {"human", "automated"}
+    assert "evaluation_mode" in register.PLATFORM_COLUMNS
+    rows = register.load_platforms()
+    automated = {r["row_id"] for r in rows if r["evaluation_mode"] == "automated"}
+    assert automated == {"screenit", "qed_science_the_one_percent", "llmxive_reviewed_preprints", "airaxiv"}
+    for r in rows:
+        if r["row_id"] in automated:
+            assert r["register_status"] == "register_only"  # no automated series is quantified
+
+
+def test_automated_rows_are_outside_headline_rows():
+    """D-079: a quantified automated row would stay out of every group."""
+    from src.common.aggregates import headline_rows, is_automated
+    assert is_automated({"evaluation_mode": "automated"})
+    assert not is_automated({"evaluation_mode": "human"})
+    assert not is_automated({})  # rows written before D-079
+    rows = [
+        {"row_id": "a", "register_status": "quantified", "provisional": False, "evaluation_mode": "human"},
+        {"row_id": "b", "register_status": "quantified", "provisional": False, "evaluation_mode": "automated"},
+        {"row_id": "c", "register_status": "register_only", "provisional": False, "evaluation_mode": "human"},
+    ]
+    assert [r["row_id"] for r in headline_rows(rows)] == ["a"]
+
+
+def test_register_counts_are_pinned():
+    rows = register.load_platforms()
+    assert len(rows) == 75
+    assert len({r["organisation_id"] for r in rows}) == 57
+    assert sum(r["register_status"] == "quantified" for r in rows) == 45
+    assert sum(r["register_status"] == "register_only" for r in rows) == 30
+    excluded = register.load_excluded()
+    assert len(excluded) == 51
+    assert sum(bool(c["comparator"]) for c in excluded) == 6
+    assert sum(c["verification_status"] == "pending" for c in excluded) == 4

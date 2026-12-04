@@ -1,0 +1,534 @@
+{
+  "profile": "tabular-data-package",
+  "name": "prc-platform-dataset",
+  "title": "PRC Platform Dataset: register tables, analytical tables and data-quality log",
+  "description": "Machine-readable schema of the CSV tables. This file states names, order, types and controlled values of the columns, with a one-line description of each; docs/data_dictionary.md gives the full definitions. An empty cell is a missing value.",
+  "licenses": [
+    {"name": "CC-BY-4.0", "title": "Creative Commons Attribution 4.0 International", "path": "https://creativecommons.org/licenses/by/4.0/"}
+  ],
+  "contributors": [
+    {"title": "Dmitry Kochetkov", "role": "author", "path": "https://orcid.org/0000-0001-7890-7532", "organization": "Centre for Science and Technology Studies (CWTS), Leiden University"}
+  ],
+  "version": "1.6.0",
+  "homepage": "https://github.com/essentia2020/prc-platform-dataset",
+  "resources": [
+    {
+      "name": "platforms",
+      "path": "config/platforms.csv",
+      "description": "Register rows; data dictionary, section 2.1.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_label", "description": "Name of the register row.", "type": "string"},
+          {"name": "organisation_id", "description": "Identifier of the organisation that operates the service; shared by the rows of one organisation.", "type": "string"},
+          {"name": "organisation_name", "description": "Name of the operating organisation.", "type": "string"},
+          {"name": "prc_role", "description": "Role of the service in the Publish-Review-Curate model.", "type": "string", "constraints": {"enum": ["integrated_platform", "review_service", "curation_service", "overlay_journal"]}},
+          {"name": "status", "description": "Whether the service is active, dormant or closed.", "type": "string", "constraints": {"enum": ["active", "dormant", "closed"]}},
+          {"name": "launch_year", "description": "Year in which the service was launched.", "type": "integer"},
+          {"name": "model_since", "description": "Year since which the service has worked under the model described by the row; empty when not set.", "type": "integer"},
+          {"name": "model_note", "description": "Notes on the workflow, on renamings of the site and on changes of venue.", "type": "string"},
+          {"name": "coverage_start_year", "description": "First year of the series of the row; empty when the start is derived from the run.", "type": "integer"},
+          {"name": "coverage_end_year", "description": "Last year of the series of the row; empty for a series open to the cutoff.", "type": "integer"},
+          {"name": "discipline_scope", "description": "Disciplinary scope of the service.", "type": "string", "constraints": {"enum": ["life_sciences", "physical_sciences", "social_sciences", "metaresearch", "multidisciplinary"]}},
+          {"name": "country_of_operator", "description": "Country of the operating organisation.", "type": "string"},
+          {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"enum": ["author_initiated", "community_initiated", "mixed"]}},
+          {"name": "classification_confidence", "description": "Confidence of the assignment of initiation_class.", "type": "string", "constraints": {"enum": ["high", "medium", "low"]}},
+          {"name": "classification_note", "description": "Grounds for the assignment of initiation_class.", "type": "string"},
+          {"name": "prc_configuration", "description": "Second axis of the classification: workflow configuration.", "type": "string", "constraints": {"enum": ["core_publish_first", "approval_threshold", "hybrid_public_discussion", "review_or_curation_service"]}},
+          {"name": "configuration_confidence", "description": "Confidence of the assignment of prc_configuration.", "type": "string", "constraints": {"enum": ["high", "medium", "low"]}},
+          {"name": "configuration_note", "description": "Grounds for the assignment of prc_configuration.", "type": "string"},
+          {"name": "provisional", "description": "True when the classification of the row is provisional; provisional rows are left out of the group tables.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "publish_arrangement", "description": "Where the works are published: by the service itself, on an external preprint server or in a partner journal.", "type": "string", "constraints": {"enum": ["platform_own", "external_preprint_server", "partner_journal", "none", "unknown"]}},
+          {"name": "review_arrangement", "description": "Who carries out the review.", "type": "string", "constraints": {"enum": ["platform_own", "external_preprint_server", "partner_journal", "none", "unknown"]}},
+          {"name": "curation_arrangement", "description": "Who carries out the curation.", "type": "string", "constraints": {"enum": ["platform_own", "external_preprint_server", "partner_journal", "none", "unknown"]}},
+          {"name": "output_types", "description": "Types of public output of the service, joined by '; '.", "type": "string"},
+          {"name": "public_review_reports", "description": "Recognition signal: the text of reviews or evaluations of a work can be read without payment.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "approval_status_public", "description": "Recognition signal: the work receives a public verdict on it as a whole, taken from a stated scale or given as a named mark.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "summary_assessment", "description": "Recognition signal: the service publishes a short assessment of the work, written by editors or by the service.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "reviewer_identity_disclosed", "description": "Whether the identity of reviewers is disclosed.", "type": "string", "constraints": {"enum": ["always", "optional", "never", "unknown"]}},
+          {"name": "version_linked_review", "description": "Recognition signal: a review names the version of the work that it concerns.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "review_to_object_relation", "description": "Machine-readable relation that links a review to the reviewed work.", "type": "string", "constraints": {"enum": ["crossref_is_review_of", "sciety_docmap", "both", "none", "unknown"]}},
+          {"name": "public_author_response", "description": "Recognition signal: replies of authors to the reviews are public.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "review_has_doi", "description": "Recognition signal: reviews or evaluations carry a DOI of their own.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "editorial_decision_observed", "description": "Whether the pages of the service document an accept/reject or recommend/reject decision by editors or recommenders; an observed field.", "type": "string", "constraints": {"enum": ["binary", "none", "unknown"]}},
+          {"name": "review_disclosure_timing", "description": "When review reports become public in relation to a publication decision; an observed field.", "type": "string", "constraints": {"enum": ["during_review", "with_acceptance", "none", "unknown"]}},
+          {"name": "evaluation_mode", "description": "Whether evaluations are made by people or automatically; rows with automated evaluation enter no class total and no grand total.", "type": "string", "constraints": {"enum": ["human", "automated"]}},
+          {"name": "data_source", "description": "Source from which the row is counted.", "type": "string", "constraints": {"enum": ["crossref", "sciety", "both", "joss_catalogue", "wikiversity", "none"]}},
+          {"name": "register_status", "description": "Whether the row is counted (quantified) or only listed in the register (register_only).", "type": "string", "constraints": {"enum": ["quantified", "register_only"]}},
+          {"name": "data_status", "description": "Machine-readability of the records of the service.", "type": "string", "constraints": {"enum": ["machine_readable", "not_machine_readable", "defunct", "partial_coverage"]}},
+          {"name": "doi_prefix", "description": "Crossref DOI prefix of the records of the row.", "type": "string"},
+          {"name": "doi_pattern", "description": "Regular expression that selects the DOIs of the row.", "type": "string"},
+          {"name": "doi_version_pattern", "description": "Regular expression whose first group is the version-free stem of a DOI.", "type": "string"},
+          {"name": "sciety_group_slug", "description": "Slug of the group of the service on Sciety.", "type": "string"},
+          {"name": "extraction_selector", "description": "Selector of the records of the row in its sources, as compact JSON.", "type": "string"},
+          {"name": "eligibility_events", "description": "Events that make a work eligible for the row, joined by '; '.", "type": "string"},
+          {"name": "counting_event", "description": "Event whose date places a work in a year of the series.", "type": "string", "constraints": {"enum": ["first_public_posting", "earliest_qualifying_evaluation", "final_article"]}},
+          {"name": "counting_event_date_field", "description": "Source field or fields, in order of priority, that give the date of the counting event.", "type": "string"},
+          {"name": "evidence_url", "description": "Pages of the service that support the register fields, joined by '; '.", "type": "string"},
+          {"name": "verified_on", "description": "Date on which the register fields were last verified against the evidence.", "type": "date"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["row_id"]
+      }
+    },
+    {
+      "name": "excluded-candidates",
+      "path": "config/excluded_candidates.csv",
+      "description": "Audited candidates that are not register rows; data dictionary, section 2.2.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "candidate_id", "description": "Identifier of the audited candidate.", "type": "string", "constraints": {"required": true}},
+          {"name": "candidate_name", "description": "Name of the candidate.", "type": "string"},
+          {"name": "operator", "description": "Organisation that operates the candidate.", "type": "string"},
+          {"name": "candidate_type", "description": "Kind of service or venue, in free text.", "type": "string"},
+          {"name": "reassess_by", "description": "Condition on which the candidate is assessed again; empty when none is set.", "type": "string"},
+          {"name": "failed_criterion", "description": "Number of the inclusion criterion that the candidate does not meet (1, 2 or 3); empty while the assessment is pending.", "type": "integer", "constraints": {"enum": [1, 2, 3]}},
+          {"name": "comparator", "description": "True when the candidate is kept as a comparator; only with failed_criterion 1.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "verification_status", "description": "State of the verification of the candidate.", "type": "string", "constraints": {"enum": ["verified", "pending", "not_verifiable"]}},
+          {"name": "reason", "description": "Reason for the exclusion.", "type": "string"},
+          {"name": "machine_readable_source", "description": "Where records of the evaluations of the candidate were found; none means that the checks made found none, unknown that it was not established.", "type": "string", "constraints": {"enum": ["crossref", "sciety", "both", "none", "unknown"]}},
+          {"name": "evidence_url", "description": "Pages that support the assessment, joined by '; '.", "type": "string"},
+          {"name": "verified_on", "description": "Date on which the assessment was last verified.", "type": "date"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["candidate_id"]
+      }
+    },
+    {
+      "name": "candidate-log",
+      "path": "docs/candidate_log.csv",
+      "description": "One line per entry of a search source; data dictionary, section 2.3.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "source_id", "description": "Identifier of the search source in search_log.csv.", "type": "string", "constraints": {"required": true}},
+          {"name": "entry", "description": "Name of the entry as the source gives it; unique within a source.", "type": "string", "constraints": {"required": true}},
+          {"name": "entry_url", "description": "Address of the entry in the source.", "type": "string"},
+          {"name": "outcome", "description": "Outcome of the assessment of the entry.", "type": "string", "constraints": {"enum": ["register_row", "excluded", "covered_by_row", "not_candidate", "not_verifiable", "pending"]}},
+          {"name": "outcome_id", "description": "row_id or candidate_id to which the outcome refers; several values are separated by ';'.", "type": "string"},
+          {"name": "basis", "description": "Ground of the outcome: the failed criterion of an excluded entry or the kind of a not_candidate entry; otherwise empty.", "type": "string", "constraints": {"enum": ["criterion_1", "criterion_2", "criterion_3", "journal_experiment", "research_study", "proposal", "tool", "conventional_journal", "test_records", "supporting_organisation", "publisher_journal_reports", "non_review_record"]}},
+          {"name": "evidence_url", "description": "Page that supports the outcome.", "type": "string"},
+          {"name": "checked_on", "description": "Date on which the entry was checked.", "type": "date"},
+          {"name": "note", "description": "Free-text note.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["source_id", "entry"]
+      }
+    },
+    {
+      "name": "search-log",
+      "path": "docs/search_log.csv",
+      "description": "One line per search source; data dictionary, section 2.4.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "source_id", "description": "Identifier of the search source; link_round for the round of links of the stopping rule.", "type": "string", "constraints": {"required": true}},
+          {"name": "source", "description": "Name of the search source.", "type": "string"},
+          {"name": "source_url", "description": "Address of the source; empty for link_round.", "type": "string"},
+          {"name": "entry_unit", "description": "What one entry of the source is.", "type": "string"},
+          {"name": "read_on", "description": "Date on which the list of the source was read.", "type": "date"},
+          {"name": "read_in_full", "description": "True when the list of the source was read in full.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "entries_read", "description": "Number of entries read; the sum of the six outcome counters.", "type": "integer"},
+          {"name": "register_row", "description": "Number of entries of the source with the outcome register_row.", "type": "integer"},
+          {"name": "excluded", "description": "Number of entries of the source with the outcome excluded.", "type": "integer"},
+          {"name": "covered_by_row", "description": "Number of entries of the source with the outcome covered_by_row.", "type": "integer"},
+          {"name": "not_candidate", "description": "Number of entries of the source with the outcome not_candidate.", "type": "integer"},
+          {"name": "not_verifiable", "description": "Number of entries of the source with the outcome not_verifiable.", "type": "integer"},
+          {"name": "pending", "description": "Number of entries of the source with the outcome pending.", "type": "integer"},
+          {"name": "note", "description": "Free-text note.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["source_id"]
+      }
+    },
+    {
+      "name": "data-quality-log",
+      "path": "data/processed/data_quality_log.csv",
+      "description": "Data-quality log: preset entries and the run rows of every run; data dictionary, section 5.3.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "issue_id", "description": "Identifier of the entry: DQ-<nnn> for preset rows, DQ-<run_id>-<nnn> and DQ-<run_id>-oa-<nnn> for run rows.", "type": "string", "constraints": {"required": true}},
+          {"name": "row_id", "description": "Register row that the entry concerns, or all.", "type": "string", "constraints": {"required": true}},
+          {"name": "issue_type", "description": "Kind of the issue.", "type": "string", "constraints": {"required": true, "enum": ["deposition_discontinuity", "no_review_records", "partial_source_coverage", "placeholder_relation", "retrospective_deposit", "date_semantics", "missing_event_date", "ambiguous_cutoff_date", "malformed_doi", "withdrawn_record", "correction_notice_record", "selector_no_match", "source_not_covering", "companion_record", "openalex_volume_check", "openalex_pair_signal", "other"]}},
+          {"name": "description", "description": "Neutral description of the issue.", "type": "string"},
+          {"name": "evidence", "description": "URL, record identifier, file or test that supports the entry.", "type": "string"},
+          {"name": "effect_on_counts", "description": "Expected direction and scope of the effect on the counts.", "type": "string"},
+          {"name": "handling", "description": "How the pipeline treats the affected records.", "type": "string"},
+          {"name": "n_records_affected", "description": "Number of records affected; filled for run rows, and for a preset row only when it records a count observed in a dated probe or run named in evidence.", "type": "integer"},
+          {"name": "status", "description": "State of the entry; resolved marks an entry whose verification is complete (the row is kept).", "type": "string", "constraints": {"enum": ["template", "observed", "resolved"]}},
+          {"name": "origin", "description": "preset (hand-written, never modified by a run) or run (written by the analysis or the OpenAlex diagnostics stage).", "type": "string", "constraints": {"enum": ["preset", "run"]}},
+          {"name": "run_id", "description": "Run that observed the issue; run rows only.", "type": "string"},
+          {"name": "walk_id", "description": "Selected walks of the row as 'scope=walk_id' joined by '; '; run rows only.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["issue_id"]
+      }
+    },
+    {
+      "name": "coverage-matrix",
+      "path": "reports/tables/coverage_matrix.csv",
+      "description": "Coverage of each register row by year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string", "constraints": {"enum": ["complete", "year_to_date", "partial_coverage", "partial_known_scope", "no_data", "not_applicable"]}},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row in the run.", "type": "string", "constraints": {"enum": ["complete", "incomplete", "failed", "not_applicable"]}},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string", "constraints": {"enum": ["observable", "partial_known_scope", "unknown_scope", "pending_run", "selector_no_match", "source_not_covering", "not_observable"]}},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string", "constraints": {"enum": ["observed", "observed_zero", "not_observable", "register_only", "not_applicable"]}},
+          {"name": "note", "description": "Explanation of a partial_known_scope cell (yearly lower bound) or of an unresolved coverage start.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["row_id", "year"]
+      }
+    },
+    {
+      "name": "cross-platform-overlap",
+      "path": "reports/tables/cross_platform_overlap.csv",
+      "description": "Works counted in more than one register row; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "canonical_work_id", "description": "Canonical identifier of a work counted in more than one register row.", "type": "string", "constraints": {"required": true}},
+          {"name": "row_ids", "description": "Rows that count the work, joined by '; '.", "type": "string"},
+          {"name": "n_rows", "description": "Number of rows that count the work.", "type": "integer"},
+          {"name": "earliest_row_id", "description": "Row that holds the earliest counting event of the work.", "type": "string"},
+          {"name": "earliest_year", "description": "Year of the earliest counting event of the work.", "type": "integer"},
+          {"name": "correspondence_basis", "description": "Ground on which the rows are taken to count one work: identity of the canonical identifier, or the Crossref relations or documented correspondence that link two identifiers.", "type": "string"},
+          {"name": "paired_work_id", "description": "The other identifier of a cross-row pair; empty on every other line.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["canonical_work_id"]
+      }
+    },
+    {
+      "name": "evidence-features-by-platform",
+      "path": "reports/tables/evidence_features_by_platform.csv",
+      "description": "Evidence fields of the register rows; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_label", "description": "Name of the register row.", "type": "string"},
+          {"name": "organisation_id", "description": "Identifier of the organisation that operates the service; shared by the rows of one organisation.", "type": "string"},
+          {"name": "prc_role", "description": "Role of the service in the Publish-Review-Curate model.", "type": "string", "constraints": {"enum": ["integrated_platform", "review_service", "curation_service", "overlay_journal"]}},
+          {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"enum": ["author_initiated", "community_initiated", "mixed"]}},
+          {"name": "classification_confidence", "description": "Confidence of the assignment of initiation_class.", "type": "string", "constraints": {"enum": ["high", "medium", "low"]}},
+          {"name": "prc_configuration", "description": "Second axis of the classification: workflow configuration.", "type": "string", "constraints": {"enum": ["core_publish_first", "approval_threshold", "hybrid_public_discussion", "review_or_curation_service"]}},
+          {"name": "configuration_confidence", "description": "Confidence of the assignment of prc_configuration.", "type": "string", "constraints": {"enum": ["high", "medium", "low"]}},
+          {"name": "binding_publication_decision", "description": "Derived from prc_configuration: true for hybrid_public_discussion, otherwise false; empty for provisional rows.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "provisional", "description": "True when the classification of the row is provisional.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "publish_arrangement", "description": "Where the works are published: by the service itself, on an external preprint server or in a partner journal.", "type": "string", "constraints": {"enum": ["platform_own", "external_preprint_server", "partner_journal", "none", "unknown"]}},
+          {"name": "review_arrangement", "description": "Who carries out the review.", "type": "string", "constraints": {"enum": ["platform_own", "external_preprint_server", "partner_journal", "none", "unknown"]}},
+          {"name": "curation_arrangement", "description": "Who carries out the curation.", "type": "string", "constraints": {"enum": ["platform_own", "external_preprint_server", "partner_journal", "none", "unknown"]}},
+          {"name": "output_types", "description": "Types of public output of the service, joined by '; '.", "type": "string"},
+          {"name": "public_review_reports", "description": "Recognition signal: the text of reviews or evaluations of a work can be read without payment.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "approval_status_public", "description": "Recognition signal: the work receives a public verdict on it as a whole, taken from a stated scale or given as a named mark.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "summary_assessment", "description": "Recognition signal: the service publishes a short assessment of the work, written by editors or by the service.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "version_linked_review", "description": "Recognition signal: a review names the version of the work that it concerns.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "public_author_response", "description": "Recognition signal: replies of authors to the reviews are public.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "review_has_doi", "description": "Recognition signal: reviews or evaluations carry a DOI of their own.", "type": "string", "constraints": {"enum": ["true", "false", "unknown"]}},
+          {"name": "reviewer_identity_disclosed", "description": "Whether the identity of reviewers is disclosed.", "type": "string", "constraints": {"enum": ["always", "optional", "never", "unknown"]}},
+          {"name": "review_to_object_relation", "description": "Machine-readable relation that links a review to the reviewed work.", "type": "string", "constraints": {"enum": ["crossref_is_review_of", "sciety_docmap", "both", "none", "unknown"]}},
+          {"name": "editorial_decision_observed", "description": "Whether the pages of the service document an accept/reject or recommend/reject decision by editors or recommenders; an observed field.", "type": "string", "constraints": {"enum": ["binary", "none", "unknown"]}},
+          {"name": "review_disclosure_timing", "description": "When review reports become public in relation to a publication decision; an observed field.", "type": "string", "constraints": {"enum": ["during_review", "with_acceptance", "none", "unknown"]}},
+          {"name": "register_status", "description": "Whether the row is counted (quantified) or only listed in the register (register_only).", "type": "string", "constraints": {"enum": ["quantified", "register_only"]}},
+          {"name": "data_status", "description": "Machine-readability of the records of the service.", "type": "string", "constraints": {"enum": ["machine_readable", "not_machine_readable", "defunct", "partial_coverage"]}},
+          {"name": "data_source", "description": "Source from which the row is counted.", "type": "string", "constraints": {"enum": ["crossref", "sciety", "both", "joss_catalogue", "wikiversity", "none"]}}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["row_id"]
+      }
+    },
+    {
+      "name": "qeios-indicators-by-year",
+      "path": "reports/tables/qeios_indicators_by_year.csv",
+      "description": "Indicators of the two Qeios rows by year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "year", "description": "Calendar year.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "new_hosted_works", "description": "Hosted works by year of first posting on or before the cutoff; withdrawn works excluded, a review not required.", "type": "integer"},
+          {"name": "hosted_works_with_review", "description": "Hosted works of the year that have a review.", "type": "integer"},
+          {"name": "review_dois", "description": "Distinct review identifiers dated in the year, both Qeios rows.", "type": "integer"},
+          {"name": "external_works_reviewed", "description": "Works outside Qeios that received a Qeios review in the year.", "type": "integer"},
+          {"name": "events_registered_after_cutoff_counted", "description": "Included events whose Crossref created date is after the cutoff.", "type": "integer"},
+          {"name": "events_redeposited_after_cutoff_counted", "description": "Included events whose Crossref deposited date is after the cutoff; the deposit may be an update.", "type": "integer"},
+          {"name": "extraction_status", "description": "State of the extraction of the two Qeios rows; the indicators are blank until both are complete.", "type": "string", "constraints": {"enum": ["complete", "incomplete", "failed", "not_applicable"]}}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["year"]
+      }
+    },
+    {
+      "name": "register-summary",
+      "path": "reports/tables/register_summary.csv",
+      "description": "One line per register row with the totals of the run; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "organisation_id", "description": "Identifier of the organisation that operates the service; shared by the rows of one organisation.", "type": "string"},
+          {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"enum": ["author_initiated", "community_initiated", "mixed"]}},
+          {"name": "classification_confidence", "description": "Confidence of the assignment of initiation_class.", "type": "string", "constraints": {"enum": ["high", "medium", "low"]}},
+          {"name": "prc_configuration", "description": "Second axis of the classification: workflow configuration.", "type": "string", "constraints": {"enum": ["core_publish_first", "approval_threshold", "hybrid_public_discussion", "review_or_curation_service"]}},
+          {"name": "configuration_confidence", "description": "Confidence of the assignment of prc_configuration.", "type": "string", "constraints": {"enum": ["high", "medium", "low"]}},
+          {"name": "register_status", "description": "Whether the row is counted (quantified) or only listed in the register (register_only).", "type": "string", "constraints": {"enum": ["quantified", "register_only"]}},
+          {"name": "effective_register_status", "description": "register_status after the run-derived fallback for Copernicus; equal to register_status otherwise.", "type": "string", "constraints": {"enum": ["quantified", "register_only"]}},
+          {"name": "data_status", "description": "Machine-readability of the records of the service.", "type": "string", "constraints": {"enum": ["machine_readable", "not_machine_readable", "defunct", "partial_coverage"]}},
+          {"name": "data_source", "description": "Source from which the row is counted.", "type": "string", "constraints": {"enum": ["crossref", "sciety", "both", "joss_catalogue", "wikiversity", "none"]}},
+          {"name": "provisional", "description": "True when the classification of the row is provisional.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row in the run.", "type": "string", "constraints": {"enum": ["complete", "incomplete", "failed", "not_applicable"]}},
+          {"name": "eligible_start_year", "description": "First year of the eligible range of the row.", "type": "integer"},
+          {"name": "eligible_end_year", "description": "Last year of the eligible range of the row.", "type": "integer"},
+          {"name": "first_year_with_data", "description": "First year of the eligible range with a counted work.", "type": "integer"},
+          {"name": "last_year_with_data", "description": "Last year of the eligible range with a counted work.", "type": "integer"},
+          {"name": "unique_works_to_cutoff", "description": "Works of the row counted in the eligible range up to the cutoff.", "type": "integer"},
+          {"name": "n_works_excluded", "description": "Works of the row that are not counted.", "type": "integer"},
+          {"name": "n_correction_notice_works", "description": "Works excluded as correction notices.", "type": "integer"},
+          {"name": "n_works_outside_eligible_range", "description": "Included works whose counting year lies outside the eligible range; they enter no cell.", "type": "integer"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["row_id"]
+      }
+    },
+    {
+      "name": "unique-works-all-rows-by-row-year",
+      "path": "reports/tables/unique_works_all_rows_by_row_year.csv",
+      "description": "Attribution of the deduplicated all-rows series to rows; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"enum": ["author_initiated", "community_initiated", "mixed"]}},
+          {"name": "prc_configuration", "description": "Second axis of the classification: workflow configuration.", "type": "string", "constraints": {"enum": ["core_publish_first", "approval_threshold", "hybrid_public_discussion", "review_or_curation_service"]}},
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "count", "description": "Works whose earliest counting event among all rows lies in this row and year; empty when the cell of the row is not observable.", "type": "integer"},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row or of the member rows in the run.", "type": "string", "constraints": {"enum": ["complete", "incomplete", "failed", "not_applicable"]}},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string", "constraints": {"enum": ["observable", "partial_known_scope", "unknown_scope", "pending_run", "selector_no_match", "source_not_covering", "not_observable"]}},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string", "constraints": {"enum": ["observed", "observed_zero", "not_observable", "register_only", "not_applicable"]}},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string", "constraints": {"enum": ["complete", "year_to_date", "partial_coverage", "partial_known_scope", "no_data", "not_applicable"]}},
+          {"name": "temporal_coverage_status", "description": "Whether the year is covered completely, partially or cannot be assessed.", "type": "string", "constraints": {"enum": ["complete", "partial", "not_assessable"]}},
+          {"name": "additivity", "description": "How the cells may be added: row_series (one row), row_summed (rows summed; a work in several rows counts once per row) or deduplicated (each canonical work once).", "type": "string", "constraints": {"enum": ["row_series", "row_summed", "deduplicated"]}}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["row_id", "year"]
+      }
+    },
+    {
+      "name": "unique-works-all-rows-year",
+      "path": "reports/tables/unique_works_all_rows_year.csv",
+      "description": "Deduplicated works of all rows by year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "count", "description": "Works of all rows, each canonical work counted once, in the year of its earliest counting event; empty when the cell is not published.", "type": "integer"},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row or of the member rows in the run.", "type": "string"},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string"},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string"},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string"},
+          {"name": "temporal_coverage_status", "description": "Whether the year is covered completely, partially or cannot be assessed.", "type": "string"},
+          {"name": "additivity", "description": "How the cells may be added: row_series (one row), row_summed (rows summed; a work in several rows counts once per row) or deduplicated (each canonical work once).", "type": "string", "constraints": {"enum": ["row_series", "row_summed", "deduplicated"]}},
+          {"name": "n_author_initiated_by_earliest_event", "description": "Works of the cell whose earliest counting event lies in an author_initiated row.", "type": "integer"},
+          {"name": "n_community_initiated_by_earliest_event", "description": "Works of the cell whose earliest counting event lies in a community_initiated row.", "type": "integer"},
+          {"name": "n_mixed_by_earliest_event", "description": "Works of the cell whose earliest counting event lies in a mixed row.", "type": "integer"},
+          {"name": "blocking_rows", "description": "Member rows that make the cell blank, as 'row_id:status' joined by '; '; non-empty exactly when the cell is blank.", "type": "string"},
+          {"name": "lower_bound_rows", "description": "Counted member rows with partial coverage, as 'row_id:status' joined by '; '; when non-empty the cell is a lower bound.", "type": "string"},
+          {"name": "excluded_rows", "description": "Quantified member rows that the source does not carry and that are not counted, as 'row_id:status' joined by '; '.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["year"]
+      }
+    },
+    {
+      "name": "unique-works-by-class-year",
+      "path": "reports/tables/unique_works_by_class_year.csv",
+      "description": "Deduplicated works by initiation class and year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"required": true}},
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "count", "description": "Works of the class, each canonical work counted once, in the year of its earliest counting event among the rows of the class; empty when the cell is not published.", "type": "integer"},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row or of the member rows in the run.", "type": "string"},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string"},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string"},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string"},
+          {"name": "temporal_coverage_status", "description": "Whether the year is covered completely, partially or cannot be assessed.", "type": "string"},
+          {"name": "additivity", "description": "How the cells may be added: row_series (one row), row_summed (rows summed; a work in several rows counts once per row) or deduplicated (each canonical work once).", "type": "string", "constraints": {"enum": ["row_series", "row_summed", "deduplicated"]}},
+          {"name": "blocking_rows", "description": "Member rows that make the cell blank, as 'row_id:status' joined by '; '; non-empty exactly when the cell is blank.", "type": "string"},
+          {"name": "lower_bound_rows", "description": "Counted member rows with partial coverage, as 'row_id:status' joined by '; '; when non-empty the cell is a lower bound.", "type": "string"},
+          {"name": "excluded_rows", "description": "Quantified member rows that the source does not carry and that are not counted, as 'row_id:status' joined by '; '.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["initiation_class", "year"]
+      }
+    },
+    {
+      "name": "unique-works-by-configuration-year",
+      "path": "reports/tables/unique_works_by_configuration_year.csv",
+      "description": "Deduplicated works by configuration and year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "prc_configuration", "description": "Second axis of the classification: workflow configuration.", "type": "string", "constraints": {"required": true}},
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "count", "description": "Works of the configuration, each canonical work counted once, in the year of its earliest counting event among the rows of the configuration; empty when the cell is not published.", "type": "integer"},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row or of the member rows in the run.", "type": "string"},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string"},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string"},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string"},
+          {"name": "temporal_coverage_status", "description": "Whether the year is covered completely, partially or cannot be assessed.", "type": "string"},
+          {"name": "additivity", "description": "How the cells may be added: row_series (one row), row_summed (rows summed; a work in several rows counts once per row) or deduplicated (each canonical work once).", "type": "string", "constraints": {"enum": ["row_series", "row_summed", "deduplicated"]}},
+          {"name": "blocking_rows", "description": "Member rows that make the cell blank, as 'row_id:status' joined by '; '; non-empty exactly when the cell is blank.", "type": "string"},
+          {"name": "lower_bound_rows", "description": "Counted member rows with partial coverage, as 'row_id:status' joined by '; '; when non-empty the cell is a lower bound.", "type": "string"},
+          {"name": "excluded_rows", "description": "Quantified member rows that the source does not carry and that are not counted, as 'row_id:status' joined by '; '.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["prc_configuration", "year"]
+      }
+    },
+    {
+      "name": "works-by-class-year",
+      "path": "reports/tables/works_by_class_year.csv",
+      "description": "Works summed over rows by initiation class and year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"required": true}},
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "count", "description": "Works summed over the rows of the class; a work in several rows counts once per row; empty when the cell is not published.", "type": "integer"},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row or of the member rows in the run.", "type": "string"},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string"},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string"},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string"},
+          {"name": "temporal_coverage_status", "description": "Whether the year is covered completely, partially or cannot be assessed.", "type": "string"},
+          {"name": "additivity", "description": "How the cells may be added: row_series (one row), row_summed (rows summed; a work in several rows counts once per row) or deduplicated (each canonical work once).", "type": "string", "constraints": {"enum": ["row_series", "row_summed", "deduplicated"]}},
+          {"name": "blocking_rows", "description": "Member rows that make the cell blank, as 'row_id:status' joined by '; '; non-empty exactly when the cell is blank.", "type": "string"},
+          {"name": "lower_bound_rows", "description": "Counted member rows with partial coverage, as 'row_id:status' joined by '; '; when non-empty the cell is a lower bound.", "type": "string"},
+          {"name": "excluded_rows", "description": "Quantified member rows that the source does not carry and that are not counted, as 'row_id:status' joined by '; '.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["initiation_class", "year"]
+      }
+    },
+    {
+      "name": "works-by-configuration-year",
+      "path": "reports/tables/works_by_configuration_year.csv",
+      "description": "Works summed over rows by configuration and year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "prc_configuration", "description": "Second axis of the classification: workflow configuration.", "type": "string", "constraints": {"required": true}},
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "count", "description": "Works summed over the rows of the configuration; a work in several rows counts once per row; empty when the cell is not published.", "type": "integer"},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row or of the member rows in the run.", "type": "string"},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string"},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string"},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string"},
+          {"name": "temporal_coverage_status", "description": "Whether the year is covered completely, partially or cannot be assessed.", "type": "string"},
+          {"name": "additivity", "description": "How the cells may be added: row_series (one row), row_summed (rows summed; a work in several rows counts once per row) or deduplicated (each canonical work once).", "type": "string", "constraints": {"enum": ["row_series", "row_summed", "deduplicated"]}},
+          {"name": "blocking_rows", "description": "Member rows that make the cell blank, as 'row_id:status' joined by '; '; non-empty exactly when the cell is blank.", "type": "string"},
+          {"name": "lower_bound_rows", "description": "Counted member rows with partial coverage, as 'row_id:status' joined by '; '; when non-empty the cell is a lower bound.", "type": "string"},
+          {"name": "excluded_rows", "description": "Quantified member rows that the source does not carry and that are not counted, as 'row_id:status' joined by '; '.", "type": "string"}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["prc_configuration", "year"]
+      }
+    },
+    {
+      "name": "works-by-row-year",
+      "path": "reports/tables/works_by_row_year.csv",
+      "description": "Works of each register row by year; data dictionary, section 6.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
+          {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
+          {"name": "count", "description": "Works of the row counted in the year; empty when the cell is not observable.", "type": "integer"},
+          {"name": "partial_year", "description": "True for the cutoff year, which is covered to the cutoff date only.", "type": "boolean", "trueValues": ["true"], "falseValues": ["false"]},
+          {"name": "extraction_status", "description": "State of the extraction of the row or of the member rows in the run.", "type": "string", "constraints": {"enum": ["complete", "incomplete", "failed", "not_applicable"]}},
+          {"name": "source_observability_status", "description": "Whether the source lets the row be observed in the run.", "type": "string", "constraints": {"enum": ["observable", "partial_known_scope", "unknown_scope", "pending_run", "selector_no_match", "source_not_covering", "not_observable"]}},
+          {"name": "observation_status", "description": "Whether the cell is observed, an observed zero, not observable, register-only or not applicable.", "type": "string", "constraints": {"enum": ["observed", "observed_zero", "not_observable", "register_only", "not_applicable"]}},
+          {"name": "coverage", "description": "Coverage status of the cell.", "type": "string", "constraints": {"enum": ["complete", "year_to_date", "partial_coverage", "partial_known_scope", "no_data", "not_applicable"]}},
+          {"name": "temporal_coverage_status", "description": "Whether the year is covered completely, partially or cannot be assessed.", "type": "string", "constraints": {"enum": ["complete", "partial", "not_assessable"]}},
+          {"name": "additivity", "description": "How the cells may be added: row_series (one row), row_summed (rows summed; a work in several rows counts once per row) or deduplicated (each canonical work once).", "type": "string", "constraints": {"enum": ["row_series", "row_summed", "deduplicated"]}}
+        ],
+        "missingValues": [""],
+        "primaryKey": ["row_id", "year"]
+      }
+    }
+  ]
+}

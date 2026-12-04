@@ -504,3 +504,142 @@ def sciety_scopes(rows: Iterable[Mapping[str, Any]]) -> list[ScietyScope]:
             group_id = block.get("group_id") if len(slugs) == 1 else None
             out.append(ScietyScope(str(row["row_id"]), slug, group_id, role))
     return out
+
+
+JOSS_SOURCE = "joss_catalogue"
+JOSS_SCOPE_ID = "published__all"
+JOSS_RECHECK_SCOPE_ID = "published__first_page_recheck"
+
+
+@dataclass(frozen=True)
+class JossScope:
+    """The catalogue of published papers declared by one register row."""
+    row_id: str
+    catalogue_url: str
+    doi_regex: re.Pattern
+    role: str = "primary"
+
+    @property
+    def scope_id(self) -> str:
+        return JOSS_SCOPE_ID
+
+    @property
+    def recheck_scope_id(self) -> str:
+        return JOSS_RECHECK_SCOPE_ID
+
+    def doi_matches(self, doi: str) -> bool:
+        return bool(self.doi_regex.match(doi))
+
+
+def joss_scopes(rows: Iterable[Mapping[str, Any]]) -> list[JossScope]:
+    """Rows counted from the catalogue: ``data_source`` and selector block both required.
+
+    A block on a row with another ``data_source`` is inert, so the block can
+    be written before the row is quantified.  The catalogue belongs to one
+    service; a second row declaring it is an error.
+    """
+    out: list[JossScope] = []
+    for row in rows:
+        if row.get("data_source") != JOSS_SOURCE:
+            continue
+        block = (row.get("extraction_selector") or {}).get(JOSS_SOURCE)
+        if not isinstance(block, Mapping):
+            raise SelectorError(f"row {row.get('row_id')} declares the source {JOSS_SOURCE} without a selector")
+        url = str(block.get("catalogue_url") or "").strip()
+        if not url:
+            raise SelectorError(f"row {row.get('row_id')}: {JOSS_SOURCE} selector without catalogue_url")
+        pattern = _compile(block.get("doi_regex"))
+        if pattern is None:
+            raise SelectorError(f"row {row.get('row_id')}: {JOSS_SOURCE} selector without doi_regex")
+        out.append(JossScope(str(row["row_id"]), url, pattern, str(block.get("role") or "primary")))
+    if len(out) > 1:
+        raise SelectorError(f"{JOSS_SOURCE} is declared by more than one row: {[s.row_id for s in out]}")
+    return out
+
+
+WIKIVERSITY_SOURCE = "wikiversity"
+WIKIVERSITY_LIST_SCOPE_ID = "review_pages__all"
+WIKIVERSITY_RECHECK_SCOPE_ID = "review_pages__first_page_recheck"
+WIKIVERSITY_ITEMS_SCOPE_ID = "item_ids__by_page"
+WIKIVERSITY_STATEMENTS_SCOPE_ID = "statements__by_item"
+WIKIVERSITY_CROSSREF_SCOPE_ID = "crossref__journal_articles"
+_TALK_PREFIX = "Talk:"
+
+
+@dataclass(frozen=True)
+class WikiversityScope:
+    """The reviewed pages of the journals declared by one register row."""
+    row_id: str
+    api_url: str
+    review_template: str
+    journals: tuple[str, ...]
+    excluded_page_prefixes: tuple[str, ...]
+    doi_prefix: str
+    doi_regex: re.Pattern
+    role: str = "primary"
+
+    @property
+    def scope_id(self) -> str:
+        return WIKIVERSITY_LIST_SCOPE_ID
+
+    @property
+    def recheck_scope_id(self) -> str:
+        return WIKIVERSITY_RECHECK_SCOPE_ID
+
+    def doi_matches(self, doi: str) -> bool:
+        return bool(self.doi_regex.match(doi))
+
+    def work_page(self, discussion_title: str) -> str | None:
+        """Title of the article page of a listed discussion page.
+
+        ``None`` for a page under an excluded prefix.  A page that is not a
+        discussion page, has no sub-page name or lies under a prefix the row
+        does not name is an error: no foreign page is silently discarded.
+        """
+        if not discussion_title.startswith(_TALK_PREFIX):
+            raise SelectorError(f"row {self.row_id}: {discussion_title!r} is not a discussion page")
+        subject = discussion_title[len(_TALK_PREFIX):]
+        head, _, tail = subject.partition("/")
+        if head in self.excluded_page_prefixes:
+            return None
+        if head not in self.journals:
+            raise SelectorError(f"row {self.row_id}: {discussion_title!r} lies under a prefix the row does not name")
+        if not tail.strip():
+            raise SelectorError(f"row {self.row_id}: {discussion_title!r} names no article")
+        return subject
+
+
+def wikiversity_scopes(rows: Iterable[Mapping[str, Any]]) -> list[WikiversityScope]:
+    """Rows counted from Wikiversity: ``data_source`` and selector block both required.
+
+    A block on a row with another ``data_source`` is inert, so the block can
+    be written before the row is quantified.  The pages belong to one
+    service; a second row declaring the source is an error.
+    """
+    out: list[WikiversityScope] = []
+    for row in rows:
+        if row.get("data_source") != WIKIVERSITY_SOURCE:
+            continue
+        label = f"row {row.get('row_id')}"
+        block = (row.get("extraction_selector") or {}).get(WIKIVERSITY_SOURCE)
+        if not isinstance(block, Mapping):
+            raise SelectorError(f"{label} declares the source {WIKIVERSITY_SOURCE} without a selector")
+        values = {}
+        for key in ("api_url", "review_template", "doi_prefix"):
+            values[key] = str(block.get(key) or "").strip()
+            if not values[key]:
+                raise SelectorError(f"{label}: {WIKIVERSITY_SOURCE} selector without {key}")
+        journals = tuple(j.strip() for j in _as_list(block.get("journals")) if j.strip())
+        if not journals:
+            raise SelectorError(f"{label}: {WIKIVERSITY_SOURCE} selector without journals")
+        excluded = tuple(p.strip() for p in _as_list(block.get("excluded_page_prefixes")) if p.strip())
+        if set(journals) & set(excluded):
+            raise SelectorError(f"{label}: {WIKIVERSITY_SOURCE} selector names a journal among excluded_page_prefixes")
+        pattern = _compile(block.get("doi_regex"))
+        if pattern is None:
+            raise SelectorError(f"{label}: {WIKIVERSITY_SOURCE} selector without doi_regex")
+        out.append(WikiversityScope(str(row["row_id"]), values["api_url"], values["review_template"], journals,
+                                    excluded, values["doi_prefix"], pattern, str(block.get("role") or "primary")))
+    if len(out) > 1:
+        raise SelectorError(f"{WIKIVERSITY_SOURCE} is declared by more than one row: {[s.row_id for s in out]}")
+    return out

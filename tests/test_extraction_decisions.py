@@ -248,8 +248,11 @@ def test_coverage_partial_scope_keeps_partial_year_independent():
     assert cell.source_observability_status == "partial_known_scope"
 
 
-def test_researchhub_reassessment_is_scheduled():
-    assert next(r for r in load_excluded() if r["candidate_id"] == "researchhub")["reassess_by"] == "documentation_stabilised_before_release_freeze"
+def test_researchhub_is_a_register_row():
+    """D-089 supersedes D-033: the reassessment is done."""
+    from src.common.register import load_platforms
+    assert all(r["candidate_id"] != "researchhub" for r in load_excluded())
+    assert any(r["row_id"] == "researchhub_funding_proposals" for r in load_platforms())
 
 
 def test_sciety_pagination_keeps_filter_and_request_sidecar(tmp_path):

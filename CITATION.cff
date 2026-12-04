@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this dataset or its code, please cite it using the metadata below."
 type: dataset
-title: "PRC Platform Dataset 1.5.0"
-version: "1.5.0"
-doi: "10.5281/zenodo.24015301"
-date-released: "2026-11-07"
+title: "PRC Platform Dataset 1.6.0"
+version: "1.6.0"
+doi: "10.5281/zenodo.24815426"
+date-released: "2026-12-04"
 authors:
   - family-names: Kochetkov
     given-names: Dmitry
@@ -19,8 +19,9 @@ abstract: >-
   Publish-Review-Curate (PRC) platforms. Platforms are classified on two
   independent axes (who initiates the evaluation; workflow configuration) and
   described by a register of evidence fields. Counts are derived from the
-  Crossref REST API and Sciety docmaps and are organised as observation
-  series per register row and year.
+  Crossref REST API and Sciety docmaps and, for two rows, from the JOSS
+  catalogue and from Wikiversity with Wikidata; they are organised as
+  observation series per register row and year.
 keywords:
   - publish-review-curate
   - preprint review

@@ -84,13 +84,21 @@ def cell_for(*, row_id: str, year: int, cutoff: date, register_status: str, extr
                 "partial_known_scope" if partial_known_scope else "observable")
 
 
+def is_automated(row: Mapping[str, object]) -> bool:
+    """D-079: rows whose evaluation outputs are produced by software are
+    reported as row series only and belong to no class, configuration or
+    all-rows group."""
+    return str(row.get("evaluation_mode") or "human") == "automated"
+
+
 def headline_rows(rows: Iterable[Mapping[str, object]]) -> list[Mapping[str, object]]:
     """Rows eligible for configuration- and class-stratified aggregates.
 
-    Provisional rows and register-only rows are excluded; they stay in the
-    register summary and the coverage matrix.
+    Provisional rows, register-only rows and automated rows (D-079) are
+    excluded; they stay in the register summary and the coverage matrix.
     """
-    return [r for r in rows if not r.get("provisional") and r.get("register_status") == "quantified"]
+    return [r for r in rows if not r.get("provisional") and r.get("register_status") == "quantified"
+            and not is_automated(r)]
 
 
 def sum_row_series(cells: Iterable[Cell]) -> int | None:
