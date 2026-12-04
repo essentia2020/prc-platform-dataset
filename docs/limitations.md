@@ -64,8 +64,8 @@ in the title stay counted (20 works, DQ-025).
   lower bound labelled `partial_known_scope` (DQ-010); an incoming Crossref
   peer-review relation is sufficient even without a journal title or
   `is-preprint-of` in the preprint record. The yearly unattributed
-  EGUsphere totals rise sharply in the cutoff year (run_20261026_01:
-  13 / 2 / 5 / 15 / 561 for 2022–2026): a discussion preprint acquires its
+  EGUsphere totals rise sharply in the cutoff year (run_20261201_01:
+  13 / 2 / 5 / 15 / 547 for 2022–2026): a discussion preprint acquires its
   journal signal only when the final article or its review relations are
   deposited, so the most recent year is dominated by publication lag rather
   than by a change in attribution quality.
@@ -76,7 +76,7 @@ in the title stay counted (20 works, DQ-025).
   deposits Reviewed Preprints as `posted-content` and the version of record
   of the same stem as `journal-article`; the prefix also carries the
   journal's pre-model articles (journal-article only, 2012 onwards;
-  16,075 stems in run_20261027_01), which are not Reviewed Preprints and are
+  16,084 stems in run_20261201_01), which are not Reviewed Preprints and are
   excluded as `no_posting_record`. Access Microbiology deposits the preprint
   as `posted-content` with an empty container-title and the accepted
   versions and version of record as `journal-article`; conference abstracts
