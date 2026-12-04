@@ -338,7 +338,8 @@ docs/        analysis_plan.md, data_dictionary.md, decisions.md, limitations.md,
              search_log.csv and candidate_log.csv (the search for register
              candidates and its outcomes),
              reviews/ (responses to the external review and the internal
-             pre-submission review, 2026-11-05)
+             pre-submission review, 2026-11-05; response to the internal
+             review of 2026-12-02)
 src/         run_pipeline.py; common/ (config, register, identifiers, log, dates,
              http, raw_store, manifest, walk, interim, eligibility, aggregates,
              correspondence, preprint_pairs, cross_row_pairs, run_state,
