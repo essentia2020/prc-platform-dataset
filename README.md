@@ -346,7 +346,8 @@ src/         run_pipeline.py; common/ (config, register, identifiers, log, dates
              extract/ (selectors, crossref_common, crossref_works,
              crossref_peer_reviews, sciety_evaluations, joss_catalogue,
              wikiversity_reviewed, openalex_diagnostics),
-             normalise/, analyse/, report/
+             normalise/ (clean_and_normalise, sciety_integrity), analyse/
+             (build_aggregates), report/ (make_reports)
 tools/       audit_text.py (repository text audit), check_register_prefixes.py
              (owner-prefix and member check of the register against Crossref),
              check_walk_shape.py (post-run cursor-walk shape check against the
