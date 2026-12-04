@@ -372,20 +372,24 @@ The repository tracks configuration, documentation, the data-quality log,
 the page manifests, the published tables and figures and `reports/CHECKSUMS.txt`
 (D-056). Harvested records are not tracked: for each run they are deposited
 as a release archive. Release 1.6.0 deposits the S13-validated snapshot of
-`run_20261201_01` as `prc-platform-dataset_run_20261201_01_v1.6.0.zip`:
-the interim files `data/interim/*`, the record files
+`run_20261201_01` (data baseline 106e4bd) as
+`prc-platform-dataset_run_20261201_01_v1.6.0.zip` (104,424,834 bytes): 804
+payload files — `data/interim/*` (101 CSV files plus `.gitkeep`),
 `data/processed/records_*.csv`, `works_included.csv`,
-`normalisation_summary.json`, `analysis_manifest.json` and a copy of
-`data/manifests/run_20261201_01/`, plus `SHA256SUMS.txt` with the digest
-of each file. The data-quality log is kept in the repository only.
+`normalisation_summary.json`, `analysis_manifest.json` (48 files) and a copy
+of `data/manifests/run_20261201_01/` (654 files) — plus `SHA256SUMS.txt`
+with the digest of each file (805 ZIP members). The same sums and the sum of
+the archive itself are in
+`reports/release_archive_run_20261201_01_v1.6.0.sha256`. Archive SHA-256:
+`f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`.
+The data-quality log is kept in the repository only.
 Zenodo DOI of this archive:
 [10.5281/zenodo.24815426](https://doi.org/10.5281/zenodo.24815426)
 (reserved; resolves once the record is published); all versions of the
 dataset: [10.5281/zenodo.23812672](https://doi.org/10.5281/zenodo.23812672).
-The archive is built by `tools/build_release_archive.py` against the S13
-evidence of the data baseline: snapshot and evidence hashes are checked
-before and after the build, the ZIP is re-extracted and every payload hash
-is verified.
+The archive was built by `tools/build_release_archive.py` against the S13
+evidence of 106e4bd: snapshot and evidence hashes checked before and after
+the build, the ZIP re-extracted and every payload hash verified.
 
 The archives of the preceding runs remain available and unchanged:
 `run_20261102_01` under

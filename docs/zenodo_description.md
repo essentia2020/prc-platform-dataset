@@ -3,8 +3,9 @@
 Text for the description field of the Zenodo record that holds the release
 archive of a run. The values below are those of the 1.6.0 archive of
 `run_20261201_01` (DOI 10.5281/zenodo.24815426) and match `README.md`,
-Data availability. For a later archive, update the archive name, the DOI
-and the paragraph on the archives of the preceding runs.
+Data availability. For a later archive, update the archive name, the file
+count, the SHA-256 digest, the DOI and the paragraph on the archives of the
+preceding runs.
 The text is plain prose because the Zenodo description field renders only
 simple HTML; links are written in full.
 
@@ -23,8 +24,9 @@ documentation, the published tables and figures and the decision log are in
 the repository https://github.com/essentia2020/prc-platform-dataset (tag of
 this release).
 
-Contents of the archive (file
-`prc-platform-dataset_run_20261201_01_v1.6.0.zip`): the record files
+Contents of the archive (805 ZIP members, file
+`prc-platform-dataset_run_20261201_01_v1.6.0.zip`, SHA-256
+f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff): the record files
 `data/processed/records_<row_id>.csv` (one line per work record, evaluation
 record and evaluation relation), `works_included.csv` (one line per work,
 included or excluded, with the counting event and the exclusion reason),
@@ -34,7 +36,8 @@ included or excluded, with the counting event and the exclusion reason),
 each file. Raw HTTP responses are not deposited; the manifests record every
 accepted page.
 
-This archive is the S13-validated snapshot of `run_20261201_01`. A run id
+This archive is the S13-validated snapshot of `run_20261201_01` (data
+baseline 106e4bd). A run id
 can span documented extensions, so the release version, the baseline commit
 and the archive hash identify the snapshot. The archives of the preceding
 runs remain available and unchanged: `run_20261102_01` under

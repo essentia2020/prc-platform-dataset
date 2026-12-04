@@ -1443,6 +1443,27 @@ history rewrite is involved (D-004, D-042): the files were never committed.
   lineage word in the 278c356 commit message; four R3 citations in
   f39664c:`docs/register_construction.md` that predate their allow-list
   entries). The decision above is unchanged.
+- Note 2026-12-04 (archive of `run_20261201_01` built, verified and bound
+  to a reserved DOI): the archive
+  `prc-platform-dataset_run_20261201_01_v1.6.0.zip` was built by
+  `tools/build_release_archive.py` from the snapshot that S13 validated at
+  106e4bd (101 interim files and 90 downstream files identical, no network
+  request, protected inputs unchanged). 804 payload files (interim 102
+  including `.gitkeep`, processed 48, manifests 654), 805 ZIP members,
+  104,424,834 bytes, SHA-256
+  `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`; 845
+  distinct source hashes verified unchanged before and after the build;
+  every extracted payload hash verified; the data-quality log is a
+  protected input and stays in Git only. Zenodo: a new-version draft
+  within concept 10.5281/zenodo.23812672 was created and its version DOI
+  10.5281/zenodo.24815426 reserved on 2026-12-04, before the build, so
+  the external checksum file
+  `reports/release_archive_run_20261201_01_v1.6.0.sha256` carries the DOI
+  in its header from the start. The verification report
+  `S1-archive-verification-v1.6.0.json` is kept outside Git. The records
+  of `run_20261102_01` and `run_20261027_01` are untouched. The history
+  scan reports the same five acknowledged findings of record. The decision
+  above is unchanged.
 
 ## D-057: Windowed retrieval for `works__10.5256__peer-review` (D-045 option c)
 Two shape-consistent walks of this scope on 2026-10-27 (31 non-empty pages and an

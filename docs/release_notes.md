@@ -23,6 +23,9 @@ Run `run_20261201_01`; analysis cutoff 2026-09-30. The last walk of a counting s
 - Correction of the data dictionary: CSV files carry no comment line. Until this correction the dictionary described a `# snapshot` line at the head of every analytical table; the tables did not carry it. The cutoff, the additivity and the snapshot time are stated at the head of the Markdown twin of each table.
 - The data dictionary now describes the columns `paired_work_id` and `reassess_by` and the values of `machine_readable_source`.
 
+### Archive and identifiers
+`prc-platform-dataset_run_20261201_01_v1.6.0.zip`: 804 payload files (+ `SHA256SUMS.txt`), 104,424,834 bytes, SHA-256 `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`; per-file sums in `reports/release_archive_run_20261201_01_v1.6.0.sha256` (SHA-256 `9d88d973a7b861f9c3263e2bae86b404dfa89626a26d360af16a46fc04640647`, 804 payload entries). Data baseline 106e4bd: the independent re-run S13 on this commit is PASS (101 interim files and 90 downstream files identical, no network request). Zenodo DOI 10.5281/zenodo.24815426 (reserved on the draft on 2026-12-04), all versions 10.5281/zenodo.23812672. The archives of `run_20261102_01` and `run_20261027_01` remain unchanged. `CITATION.cff` carries `date-released: 2026-12-04`.
+
 ## 1.5.0
 
 Run `run_20261102_01`, data baseline 9affb3c, docs baseline e9fdcba.
