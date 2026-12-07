@@ -1,4 +1,4 @@
-# Decision log — PRC Platform Dataset 1.6.0
+# Decision log — PRC Platform Dataset 1.6.1
 
 Numbered record of every design, classification and process decision. 
 Each entry states the date, the question, the options considered, the 
@@ -1464,6 +1464,25 @@ history rewrite is involved (D-004, D-042): the files were never committed.
   of `run_20261102_01` and `run_20261027_01` are untouched. The history
   scan reports the same five acknowledged findings of record. The decision
   above is unchanged.
+- Note 2026-12-07 (archive of release 1.6.1): the release corrects
+  documentation only. The archive
+  `prc-platform-dataset_run_20261201_01_v1.6.1.zip` was built by
+  `tools/build_release_archive.py` from the same snapshot and the same S13
+  evidence of 106e4bd. It is identical, byte for byte, to the archive of
+  2026-12-04: 804 payload files, 805 ZIP members, 104,424,834 bytes,
+  SHA-256
+  `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`. S13
+  was repeated on 1f2ab10 on 2026-12-07 with the interim files of the
+  snapshot as reference: PASS (101 interim files and 90 downstream files
+  identical, no network request). Zenodo: a new-version draft within
+  concept 10.5281/zenodo.23812672 was created and its version DOI
+  10.5281/zenodo.24916446 reserved on 2026-12-07, before the build; the
+  external checksum file
+  `reports/release_archive_run_20261201_01_v1.6.1.sha256` (SHA-256
+  `9e49f4aa3e5c2dde7964765f33ac674c1e7c49be836d5e78a2599a79ab76c1f8`)
+  carries the DOI in its header. The record 10.5281/zenodo.24815426
+  remains available and unchanged. The verification report
+  `S1-archive-verification-v1.6.1.json` is kept outside Git.
 
 ## D-057: Windowed retrieval for `works__10.5256__peer-review` (D-045 option c)
 Two shape-consistent walks of this scope on 2026-10-27 (31 non-empty pages and an
@@ -3024,6 +3043,11 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   https://zenodo.org/records/20084922;
   https://manager.episciences.org/mss/news/index;
   https://www.ccsd.cnrs.fr/en/publish-review-curate-prc/ (2026-11-19).
+- **Note of 2026-12-07:** `config/classification_scheme.md` named the row
+  `core_publish_first` (medium) until this date, while the register, the
+  table of the README and `register_summary.csv` carry low, as decided
+  after the probe. The scheme is corrected to low in release 1.6.1. No
+  count, table or figure changes.
 
 ## D-083: EMBO Press and Peerage of Science excluded under criterion 1
 

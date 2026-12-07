@@ -1,4 +1,4 @@
-# Data dictionary — PRC Platform Dataset 1.6.0 (schema)
+# Data dictionary — PRC Platform Dataset 1.6.1 (schema)
 
 This document defines every file family of the dataset: file-name pattern,
 one line per column with name, type, allowed values, source field and an
@@ -73,7 +73,7 @@ One line per register row (observation series). Lists are joined with `; `;
 | `doi_pattern` | regex or empty | selects the row's DOIs | `^10\.32388/` |
 | `doi_version_pattern` | regex or empty | group 1 = canonical stem | `^(10\.32388/[a-z0-9]+)(?:\.\d+)?$` |
 | `sciety_group_slug` | string or empty | slug in `https://sciety.org/groups/<slug>` | `prereview` |
-| `extraction_selector` | JSON | keys `crossref` and/or `sciety`; `crossref` holds `prefix` (owner prefix or list) and/or `issn` (journal ISSN; requires `doi_regex` or `container_titles`), `record_types`, optional `scope_keys` (record type → `prefix`/`issn`, required when both keys are declared; peer-review scopes are always prefix-based), `doi_regex`, `container_titles` (for work records the two are alternative signals, as for review records: a DOI matching `doi_regex` is in scope whatever its container-title, a record under the walked prefix or ISSN whose container-title is listed is in scope whatever its DOI; with `prefix`/`issn` alone the container-title is the required discriminator — D-060), `review_doi_prefix` (prefix or list of owner prefixes walked for review records), `review_doi_regex`, `evaluation_record_types` with `evaluation_doi_regex` (evaluation records deposited under a work type, e.g. PCI recommendations as `journal-article`), `companion_title_regex` (work-type records that are review reports or author responses, excluded as `companion_item`), `sample_work_doi`, `sample_review_doi` (one known DOI each for `tools/check_register_prefixes.py`), `journals`, `target_filter`, `notes` | `{"crossref":{…}}` |
+| `extraction_selector` | JSON | keys `crossref`, `sciety`, `joss_catalogue` (row `joss`, D-104) and `wikiversity` (row `wikijournal`, D-105); `crossref` holds `prefix` (owner prefix or list) and/or `issn` (journal ISSN; requires `doi_regex` or `container_titles`), `record_types`, optional `scope_keys` (record type → `prefix`/`issn`, required when both keys are declared; peer-review scopes are always prefix-based), `doi_regex`, `container_titles` (for work records the two are alternative signals, as for review records: a DOI matching `doi_regex` is in scope whatever its container-title, a record under the walked prefix or ISSN whose container-title is listed is in scope whatever its DOI; with `prefix`/`issn` alone the container-title is the required discriminator — D-060), `review_doi_prefix` (prefix or list of owner prefixes walked for review records), `review_doi_regex`, `evaluation_record_types` with `evaluation_doi_regex` (evaluation records deposited under a work type, e.g. PCI recommendations as `journal-article`), `companion_title_regex` (work-type records that are review reports or author responses, excluded as `companion_item`), `sample_work_doi`, `sample_review_doi` (one known DOI each for `tools/check_register_prefixes.py`), `journals`, `target_filter`, `notes` | `{"crossref":{…}}` |
 | `eligibility_events` | list | free text per event | `first public posting; ≥1 qualifying review` |
 | `counting_event` | enum | `first_public_posting`, `earliest_qualifying_evaluation`, `final_article` | `first_public_posting` |
 | `counting_event_date_field` | string | source field priority | `posted -> issued` |
@@ -374,7 +374,7 @@ or the partition difference.
 
 | Field | Type | Allowed values | Meaning |
 |---|---|---|---|
-| `run_id`, `walk_id`, `scope`, `source` | string | `source`: `crossref` / `sciety` | identity of the walk |
+| `run_id`, `walk_id`, `scope`, `source` | string | `source`: `crossref` / `sciety` / `joss_catalogue` / `wikiversity` / `openalex` | identity of the walk |
 | `page` | integer | ≥ 1 | page number |
 | `accepted_attempt` | integer | ≥ 1 | attempt whose response was accepted |
 | `response_path` | string | relative to the raw store root | `crossref/works__scipost/run_x/w01/page_3/attempt_1.response.json.gz` |

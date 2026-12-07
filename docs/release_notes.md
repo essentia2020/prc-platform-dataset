@@ -1,5 +1,22 @@
 # Release notes
 
+## 1.6.1
+
+Documentation release of 2026-12-07. Run `run_20261201_01`; no harvest was made, and no count, table, figure or record file changes.
+
+### Corrections
+- `config/classification_scheme.md`: the Episciences row is `core_publish_first` (low), as in the register since the probe of 2026-11-19 and 2026-11-20 (D-082); the scheme said medium.
+- `docs/limitations.md`: of the 6 comparators among the excluded candidates, five publish review reports; Peerage of Science reviewed unpublished manuscripts in closed review under a non-disclosure agreement (D-083).
+- `docs/data_dictionary.md`: the keys `joss_catalogue` and `wikiversity` of `extraction_selector`, and the values `joss_catalogue`, `wikiversity` and `openalex` of `source` in the walk manifests.
+- `docs/analysis_plan.md`: the sources admitted for counting; JOSS and WikiJournal in the table of counting events; the second owner prefix of the reviews of Open Research Europe (note of 2026-12-02 to D-048); The Unjournal, MetaROR and Review Commons are in Figure 8; D-038 as the rule of deduplication; the heading of the implementation map.
+- `config/classification_scheme.md` and `config/excluded_candidates.yaml`: general statements name the sources admitted for counting; two section comments of the excluded candidates.
+- `config/platforms.yaml`: the selector note of `verixiv` states that the provisional flag was cleared (D-071); `config/platforms.csv` is regenerated.
+- The Zenodo record of 2026-12-04 is published; the notes said that its DOI was reserved.
+- Added after the tag of 2026-12-04: `docs/reviews/2026-12_internal_review_response.md`.
+
+### Archive and identifiers
+`prc-platform-dataset_run_20261201_01_v1.6.1.zip`: 804 payload files (+ `SHA256SUMS.txt`), 104,424,834 bytes, SHA-256 `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`. The archive is identical, byte for byte, to the one deposited on 2026-12-04 (10.5281/zenodo.24815426), which remains available. Per-file sums in `reports/release_archive_run_20261201_01_v1.6.1.sha256` (SHA-256 `9e49f4aa3e5c2dde7964765f33ac674c1e7c49be836d5e78a2599a79ab76c1f8`, 804 payload entries). The archive was built against the S13 evidence of the data baseline 106e4bd; S13 was repeated on 1f2ab10 on 2026-12-07 and is PASS (101 interim files and 90 downstream files identical, no network request). Zenodo DOI 10.5281/zenodo.24916446, all versions 10.5281/zenodo.23812672. `CITATION.cff` carries `date-released: 2026-12-07`.
+
 ## 1.6.0
 
 Run `run_20261201_01`; analysis cutoff 2026-09-30. The last walk of a counting source of the run completed on 2026-12-01.
@@ -25,7 +42,7 @@ Run `run_20261201_01`; analysis cutoff 2026-09-30. The last walk of a counting s
 - The data dictionary now describes the columns `paired_work_id` and `reassess_by` and the values of `machine_readable_source`.
 
 ### Archive and identifiers
-`prc-platform-dataset_run_20261201_01_v1.6.0.zip`: 804 payload files (+ `SHA256SUMS.txt`), 104,424,834 bytes, SHA-256 `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`; per-file sums in `reports/release_archive_run_20261201_01_v1.6.0.sha256` (SHA-256 `9d88d973a7b861f9c3263e2bae86b404dfa89626a26d360af16a46fc04640647`, 804 payload entries). Data baseline 106e4bd: the independent re-run S13 on this commit is PASS (101 interim files and 90 downstream files identical, no network request). Zenodo DOI 10.5281/zenodo.24815426 (reserved on the draft on 2026-12-04), all versions 10.5281/zenodo.23812672. The archives of `run_20261102_01` and `run_20261027_01` remain unchanged. `CITATION.cff` carries `date-released: 2026-12-04`.
+`prc-platform-dataset_run_20261201_01_v1.6.0.zip`: 804 payload files (+ `SHA256SUMS.txt`), 104,424,834 bytes, SHA-256 `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`; per-file sums in `reports/release_archive_run_20261201_01_v1.6.0.sha256` (SHA-256 `9d88d973a7b861f9c3263e2bae86b404dfa89626a26d360af16a46fc04640647`, 804 payload entries). Data baseline 106e4bd: the independent re-run S13 on this commit is PASS (101 interim files and 90 downstream files identical, no network request). Zenodo DOI 10.5281/zenodo.24815426 (published on 2026-12-04), all versions 10.5281/zenodo.23812672. The archives of `run_20261102_01` and `run_20261027_01` remain unchanged. `CITATION.cff` carries `date-released: 2026-12-04`.
 
 ## 1.5.0
 

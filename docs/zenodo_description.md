@@ -1,8 +1,8 @@
 # Zenodo description — draft for the release record
 
 Text for the description field of the Zenodo record that holds the release
-archive of a run. The values below are those of the 1.6.0 archive of
-`run_20261201_01` (DOI 10.5281/zenodo.24815426) and match `README.md`,
+archive of a run. The values below are those of the 1.6.1 archive of
+`run_20261201_01` (DOI 10.5281/zenodo.24916446) and match `README.md`,
 Data availability. For a later archive, update the archive name, the file
 count, the SHA-256 digest, the DOI and the paragraph on the archives of the
 preceding runs.
@@ -11,7 +11,7 @@ simple HTML; links are written in full.
 
 ---
 
-PRC Platform Dataset 1.6.0 — release archive of run `run_20261201_01`.
+PRC Platform Dataset 1.6.1 — release archive of run `run_20261201_01`.
 
 An open, reproducible dataset of research works flowing through
 Publish-Review-Curate (PRC) platforms. Platforms are classified on two
@@ -25,7 +25,7 @@ the repository https://github.com/essentia2020/prc-platform-dataset (tag of
 this release).
 
 Contents of the archive (805 ZIP members, file
-`prc-platform-dataset_run_20261201_01_v1.6.0.zip`, SHA-256
+`prc-platform-dataset_run_20261201_01_v1.6.1.zip`, SHA-256
 f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff): the record files
 `data/processed/records_<row_id>.csv` (one line per work record, evaluation
 record and evaluation relation), `works_included.csv` (one line per work,
@@ -39,7 +39,10 @@ accepted page.
 This archive is the S13-validated snapshot of `run_20261201_01` (data
 baseline 106e4bd). A run id
 can span documented extensions, so the release version, the baseline commit
-and the archive hash identify the snapshot. The archives of the preceding
+and the archive hash identify the snapshot. The archive is identical, byte
+for byte, to the one deposited for this run on 2026-12-04 under
+https://doi.org/10.5281/zenodo.24815426; this release corrects
+documentation only. The archives of the preceding
 runs remain available and unchanged: `run_20261102_01` under
 https://doi.org/10.5281/zenodo.24015301 (its first deposit, of 2026-11-02,
 under https://doi.org/10.5281/zenodo.23891928) and `run_20261027_01` under

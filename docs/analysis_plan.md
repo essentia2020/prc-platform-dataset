@@ -1,4 +1,4 @@
-# Analysis plan — PRC Platform Dataset 1.6.0
+# Analysis plan — PRC Platform Dataset 1.6.1
 
 ## Research questions
 
@@ -11,7 +11,7 @@
    workflow configurations (axis 2: core publish-first, approval threshold,
    hybrid public discussion, review or curation service)?
 4. **Coverage.** Which PRC services are verifiable but not quantifiable from
-   Crossref or Sciety, and how does that limit the picture?
+   the sources read, and how does that limit the picture?
 5. **Transparency features.** Which recognition and transparency features
    (public reports, reviewer identity, author response, DOIs for reviews)
    does each platform exhibit?
@@ -39,9 +39,11 @@ deduplication use the canonical identifier.
   evaluation or curation output; verifiable workflow). Comparators and
   unverifiable candidates are listed in `config/excluded_candidates.yaml`.
 - **Quantification** (`register_status = quantified`) requires a
-  reproducible extraction selector and qualifying records in Crossref or
-  Sciety; otherwise the row is `register_only` and all analytical values
-  stay blank (never zero).
+  reproducible extraction selector and qualifying records in a source
+  admitted for counting: Crossref, Sciety or, for a row that names it,
+  the catalogue or list of the service itself (`joss`, D-104;
+  `wikijournal`, D-105); otherwise the row is `register_only` and all
+  analytical values stay blank (never zero).
 - **Work-level inclusion** applies the event-history rule: a work is included
   only when every event required by its row-specific eligibility rule has an
   event date on or before `analysis_cutoff_date` and the relevant metadata
@@ -62,6 +64,8 @@ Event-date priority:
 | Earliest qualifying review | Crossref `peer-review` | `issued` |
 | Earliest qualifying review | Sciety evaluation | evaluation `published` |
 | Final article | `journal-article` | `issued` |
+| Final article | catalogue record of JOSS (`catalogue_record`; row `joss`, D-104) | `published_at` |
+| Final article | work listed on Wikiversity (`listed_work`; row `wikijournal`, D-105) | `issued` |
 
 Incomplete dates are closed calendar intervals (`2024` → whole year,
 `2024-05` → whole month). A work is included when
@@ -211,7 +215,10 @@ with specific methodology:
   deposited, from every owner prefix the venue uses for them (D-048):
   10.21956 for most venues, 10.5256 for F1000Research, 10.68336 for Open
   Research Europe (works and reviews; the 10.21956/10.12688 DOI strings of
-  that venue are owned by member 13904). NIHR Open Research is registered
+  that venue are owned by member 13904, except three review records
+  created on 2026-10-30 that member 2560 owns under 10.21956; the row
+  declares both owner prefixes for reviews, note of 2026-12-02 to D-048,
+  DQ-027). NIHR Open Research is registered
   under 10.3310, shared with the NIHR Journals Library, and is selected by
   stem regex (D-047). Seven further venues on the F1000 infrastructure
   (D-052) are rows selected by stem or, for Digital Twin, by ISSN after
@@ -336,21 +343,21 @@ twin carries one footnote per blank cell and one per lower-bound cell.
    number for number. That figure counts submissions per platform as
    OpenAlex records them, so a work reviewed on two platforms, or posted
    and then evaluated, enters each platform's bar; Figure 8 counts each
-   work once, in the row of its earliest counting event, from Crossref and
-   Sciety records under the register's counting rules (D-040) and only for
+   work once, in the row of its earliest counting event (D-038), from the
+   records of the counting sources under the register's counting rules and
+   only for
    rows observable in the run. Its totals are therefore lower, and a
    segment is the row's share of the deduplicated total, not the row's own
    series (that series is `works_by_row_year.csv` and Figure 1). The
-   Unjournal (D-063), MetaROR (D-064) and Review Commons (D-065) enter
-   Figure 8 from the first run after those decisions (Crossref peer-review
-   records as primary source); until then they are named among the
-   excluded rows in the footer.
+   Unjournal (D-063), MetaROR (D-064) and Review Commons (D-065) are in
+   Figure 8: they are counted from Crossref peer-review records as primary
+   source.
 
 All figures are recomputed from `data/processed/` tables; no hard-coded
 values. Legend swatches are plain: hatches describe cells (partial year,
 lower bound), never categories. Small multiples use independent y-axes.
 
-## Implementation map (Stages 4–7)
+## Implementation map
 
 | Rule | Module | Test file |
 |---|---|---|
@@ -409,6 +416,7 @@ contributes to (D-038, D-039).
 **Register coverage** is systematic: every verified PRC platform or service
 appears in `config/platforms.yaml`, including those with
 `data_status = not_machine_readable` or `defunct`. **Quantitative coverage**
-is restricted to rows with reproducible machine-readable records in Crossref
-or Sciety. The two are reported separately (`register_summary.csv`,
+is restricted to rows with reproducible machine-readable records in a source
+admitted for counting (Crossref, Sciety, the JOSS catalogue, Wikiversity).
+The two are reported separately (`register_summary.csv`,
 `coverage_matrix.csv`) and are never conflated in text or figures.

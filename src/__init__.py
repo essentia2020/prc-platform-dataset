@@ -1,4 +1,4 @@
-"""PRC Platform Dataset 1.6.0 — source package.
+"""PRC Platform Dataset 1.6.1 — source package.
 
 Sub-packages follow the fixed stage order declared in ``src/run_pipeline.py``:
 ``extract`` -> ``normalise`` (conditional) -> ``analyse`` -> ``report``.
@@ -6,4 +6,4 @@ Sub-packages follow the fixed stage order declared in ``src/run_pipeline.py``:
 identifier normalisation and the structured logger shared by all stages.
 """
 
-__version__ = "1.6.0"
+__version__ = "1.6.1"

@@ -34,6 +34,17 @@ allowlist:
   - rule_id: R2
     file: docs/decisions.md
     literal: "  1.5.0, or be excluded before the release freeze?"
+  # ---- R2: historical mentions of the deposit of 2026-12-04 ------------------
+  # Reviewed exact full-line spans only (2026-12-07).
+  - rule_id: R2
+    file: docs/decisions.md
+    literal: "  reversed. In release 1.6.0 the two automated rows (ScreenIT; the QED"
+  - rule_id: R2
+    file: docs/decisions.md
+    literal: "  2026-11-21 it is assessed in release 1.6.0 together with the five"
+  - rule_id: R2
+    file: docs/decisions.md
+    literal: "- **Date:** 2026-11-23 (ruling of 2026-11-21 to assess them in 1.6.0)"
   # ---- R2: journal title in D-097 -------------------------------------------
   # Reviewed exact full-line span only (2026-11-23). The matched word is part
   # of the title of a journal under the SciPost prefix.

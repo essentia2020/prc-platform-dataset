@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this dataset or its code, please cite it using the metadata below."
 type: dataset
-title: "PRC Platform Dataset 1.6.0"
-version: "1.6.0"
-doi: "10.5281/zenodo.24815426"
-date-released: "2026-12-04"
+title: "PRC Platform Dataset 1.6.1"
+version: "1.6.1"
+doi: "10.5281/zenodo.24916446"
+date-released: "2026-12-07"
 authors:
   - family-names: Kochetkov
     given-names: Dmitry

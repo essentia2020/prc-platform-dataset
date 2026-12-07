@@ -1,4 +1,4 @@
-# PRC Platform Dataset 1.6.0
+# PRC Platform Dataset 1.6.1
 
 An open, reproducible dataset of research works flowing through
 Publish–Review–Curate (PRC) platforms. Platforms are classified on two
@@ -373,21 +373,25 @@ logs/        extraction_<run_id>.jsonl (outside Git)
 The repository tracks configuration, documentation, the data-quality log,
 the page manifests, the published tables and figures and `reports/CHECKSUMS.txt`
 (D-056). Harvested records are not tracked: for each run they are deposited
-as a release archive. Release 1.6.0 deposits the S13-validated snapshot of
+as a release archive. Release 1.6.1 deposits the S13-validated snapshot of
 `run_20261201_01` (data baseline 106e4bd) as
-`prc-platform-dataset_run_20261201_01_v1.6.0.zip` (104,424,834 bytes): 804
+`prc-platform-dataset_run_20261201_01_v1.6.1.zip` (104,424,834 bytes): 804
 payload files — `data/interim/*` (101 CSV files plus `.gitkeep`),
 `data/processed/records_*.csv`, `works_included.csv`,
 `normalisation_summary.json`, `analysis_manifest.json` (48 files) and a copy
 of `data/manifests/run_20261201_01/` (654 files) — plus `SHA256SUMS.txt`
 with the digest of each file (805 ZIP members). The same sums and the sum of
 the archive itself are in
-`reports/release_archive_run_20261201_01_v1.6.0.sha256`. Archive SHA-256:
+`reports/release_archive_run_20261201_01_v1.6.1.sha256`. Archive SHA-256:
 `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`.
 The data-quality log is kept in the repository only.
+The archive is identical, byte for byte, to the one deposited for this run
+on 2026-12-04
+([10.5281/zenodo.24815426](https://doi.org/10.5281/zenodo.24815426)),
+which remains available; this release corrects documentation only.
 Zenodo DOI of this archive:
-[10.5281/zenodo.24815426](https://doi.org/10.5281/zenodo.24815426)
-(reserved; resolves once the record is published); all versions of the
+[10.5281/zenodo.24916446](https://doi.org/10.5281/zenodo.24916446);
+all versions of the
 dataset: [10.5281/zenodo.23812672](https://doi.org/10.5281/zenodo.23812672).
 The archive was built by `tools/build_release_archive.py` against the S13
 evidence of 106e4bd: snapshot and evidence hashes checked before and after
@@ -435,8 +439,8 @@ Citation metadata is in `CITATION.cff`. Source code and documentation:
 archive of each run is on Zenodo (see Data availability). The dataset is a supplement to the seminar presentation listed there under
 `references` (`isSupplementTo`; seminar page with the recording:
 <https://www.universiteitleiden.nl/en/events/2026/09/crossing-the-chasm-the-publish-review-curate-model-and-the-future-of-peer-review>);
-the dataset DOI 10.5281/zenodo.24815426 and the publication date
-2026-12-04 of the 1.6.0 archive are recorded in `CITATION.cff`.
+the dataset DOI 10.5281/zenodo.24916446 and the publication date
+2026-12-07 of the 1.6.1 archive are recorded in `CITATION.cff`.
 
 ## Authorship and tooling
 

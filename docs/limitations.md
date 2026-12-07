@@ -1,4 +1,4 @@
-# Limitations — PRC Platform Dataset 1.6.0
+# Limitations — PRC Platform Dataset 1.6.1
 
 ## Source coverage
 
@@ -270,8 +270,10 @@ is closed; it is read from archived copies of the pages of the journal.
 **Candidates outside the register.** `config/excluded_candidates.yaml`
 holds 51 records; each states the criterion that is not met, the reason
 and the pages read. The table gives their state on 2026-11-30. Criterion
-1 is not met by 8 records, 6 of them comparators (conventional review
-before publication with published reports); criterion 2 is not met by 27
+1 is not met by 8 records, 6 of them comparators: five with conventional
+review before publication and published reports, and Peerage of Science,
+which reviewed unpublished manuscripts in closed review under a
+non-disclosure agreement (D-083); criterion 2 is not met by 27
 and could not be verified for 10; criterion 3 could not be verified for
 2. Four records are pending: three journals whose announced public
 reports or commentaries were not yet observed, and one pilot of open

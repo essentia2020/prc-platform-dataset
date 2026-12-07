@@ -9,7 +9,7 @@
   "contributors": [
     {"title": "Dmitry Kochetkov", "role": "author", "path": "https://orcid.org/0000-0001-7890-7532", "organization": "Centre for Science and Technology Studies (CWTS), Leiden University"}
   ],
-  "version": "1.6.0",
+  "version": "1.6.1",
   "homepage": "https://github.com/essentia2020/prc-platform-dataset",
   "resources": [
     {

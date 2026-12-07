@@ -1,4 +1,4 @@
-# Classification scheme — PRC Platform Dataset 1.6.0
+# Classification scheme — PRC Platform Dataset 1.6.1
 
 This document defines the inclusion criteria, the two classification axes,
 the register-row conventions and the controlled vocabularies used in
@@ -64,7 +64,7 @@ numbers.
    project. Archived copies are admitted only for exclusions and for
    closed or dormant services (D-090).
 
-Availability of Crossref or Sciety records is **not** an inclusion criterion.
+Availability of records in a source admitted for counting (Crossref, Sciety, the JOSS catalogue, Wikiversity) is **not** an inclusion criterion.
 It determines `register_status` (`quantified` / `register_only`), not
 membership in the register.
 
@@ -175,7 +175,7 @@ Decision rules applied in this release:
   `binding_publication_decision` is not an independent observation of
   whether an editorial acceptance decision exists.
 - The Episciences row (`episciences_published_review_reports`) is
-  `core_publish_first` (medium), `overlay_journal`, by D-082, after
+  `core_publish_first` (low), `overlay_journal`, by D-082, after
   D-016: the preprint is public before review, no public discussion
   precedes the editorial decision, and reports are released with or after
   the accepted article. No class fits the arrangement exactly. The ruling
@@ -183,7 +183,9 @@ Decision rules applied in this release:
   at least one journal of the row and the time at which reports become
   public is established. The probe of 2026-11-19 and 2026-11-20 confirmed
   the practice for two journals; the flag stays because the time of
-  disclosure is not established.
+  disclosure is not established. The confidence is low, because the share
+  of articles with a confirmed report is below 80 per cent in both
+  journals.
 - A row-specific ruling of this kind is made per row; D-016 and D-082 do
   not extend to other journals with an editorial decision.
 - MetaROR is `review_or_curation_service` (high), `review_service`, by
@@ -219,7 +221,7 @@ Each row declares its event map:
 | `eligibility_events` | Event(s) a work must have, dated on or before the cutoff and present in the completed retrieval, to be included. |
 | `counting_event` | `first_public_posting` / `earliest_qualifying_evaluation` / `final_article`. |
 | `counting_event_date_field` | Source date field(s), in priority order, used for the counting event. |
-| `extraction_selector` | Crossref owner prefix and/or journal ISSN, record types and DOI patterns and/or Sciety group slug used by `src/extract/`. An `issn` selector is used where the Crossref `prefix` filter (current owner) does not isolate the row; it always comes with a `doi_regex`. |
+| `extraction_selector` | Crossref owner prefix and/or journal ISSN, record types and DOI patterns and/or Sciety group slug used by `src/extract/`; for the rows `joss` and `wikijournal`, the keys `joss_catalogue` (D-104) and `wikiversity` (D-105). An `issn` selector is used where the Crossref `prefix` filter (current owner) does not isolate the row; it always comes with a `doi_regex`. |
 | `register_status` | `quantified` (reproducible selector and qualifying records) / `register_only` (eligible, but no adequate machine-readable selector). |
 
 Initial mandatory event rules:

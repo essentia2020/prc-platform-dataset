@@ -12,9 +12,9 @@ try:
 except ImportError:  # pragma: no cover
     import audit_text as at  # type: ignore[no-redef]
 
-CURRENT = frozenset({"1.6.0", "v1.6.0"})
-PYPROJECT = b'[project]\nname = "x"\nversion = "1.6.0"\n'
-NOTES = b"## 1.6.0\n\nPRC Platform Dataset 1.6.0 is the current release.\n"
+CURRENT = frozenset({"1.6.1", "v1.6.1"})
+PYPROJECT = b'[project]\nname = "x"\nversion = "1.6.1"\n'
+NOTES = b"## 1.6.1\n\nPRC Platform Dataset 1.6.1 is the current release.\n"
 
 # audit-fixture: begin
 ALIAS_YAML = (
@@ -62,7 +62,7 @@ def _context(hits: list, path: str) -> list:
 
 
 def _declaration(hits: list) -> list:
-    return [h for h in hits if h.rule == "R2" and h.path == at.RELEASE_NOTES_PATH and h.line == 3 and h.matched == "1.6.0"]
+    return [h for h in hits if h.rule == "R2" and h.path == at.RELEASE_NOTES_PATH and h.line == 3 and h.matched == "1.6.1"]
 
 
 # -- YAML alias leakage -------------------------------------------------------
@@ -124,8 +124,8 @@ def test_history_invalid_allowlist_emits_context_and_judges_strictly(tmp_path, a
 
 
 @pytest.mark.parametrize("pyproject_bytes", [
-    b'[project]\nname = "x"\nversion = "1.6.0"\n# \xff\n',
-    b'[project]\nname = "x"\nversion = "1.6.0"\n\0',
+    b'[project]\nname = "x"\nversion = "1.6.1"\n# \xff\n',
+    b'[project]\nname = "x"\nversion = "1.6.1"\n\0',
 ])
 def test_history_invalid_pyproject_emits_context_and_judges_strictly(tmp_path, pyproject_bytes):
     hits = _history({"pyproject.toml": pyproject_bytes, "config/audit_allowlist.yaml": b"allowlist: []\n",
@@ -147,7 +147,7 @@ def test_history_valid_empty_policy_has_no_context_and_no_hits(tmp_path, allow_b
 def test_strict_engine_disables_release_notes_section_exemption():
     strict = at.Engine(tokens=[], current_release=frozenset(), strict=True)
     hits = [h for h in strict.scan(NOTES.decode(), at.RELEASE_NOTES_PATH) if h.rule == "R2" and h.line == 3]
-    assert [h.matched for h in hits] == ["1.6.0"]
+    assert [h.matched for h in hits] == ["1.6.1"]
 
 
 def test_history_strict_fallback_reports_current_declaration(tmp_path):

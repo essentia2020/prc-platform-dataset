@@ -1,4 +1,4 @@
-# Platform register — source of truth for PRC Platform Dataset 1.6.0
+# Platform register — source of truth for PRC Platform Dataset 1.6.1
 #
 # Rows are observation series, not organisations. One organisation may own
 # several rows (linked by organisation_id) when different counting events are
@@ -397,8 +397,9 @@ platforms:
           relation_from_article: has-preprint
           article_version: 1
         notes: >-
-          Selection by DOI regex only. The row stays provisional until the
-          first VeriXiv flattening has been reviewed (D-051). The Gates /
+          Selection by DOI regex only. The row was provisional until the
+          first VeriXiv flattening had been reviewed (D-051); D-071 cleared
+          the flag on 2026-11-05. The Gates /
           VeriXiv correspondence follows D-041 (preprint_pair above): the
           paired work takes the article's canonical identifier on both rows,
           is attributed to the row of its earliest counting event in the
