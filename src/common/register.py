@@ -61,6 +61,7 @@ PLATFORM_COLUMNS: Sequence[str] = (
     "review_arrangement",
     "curation_arrangement",
     "output_types",
+    "publishes_work",
     "public_review_reports",
     "approval_status_public",
     "summary_assessment",
@@ -71,6 +72,7 @@ PLATFORM_COLUMNS: Sequence[str] = (
     "review_has_doi",
     "editorial_decision_observed",
     "review_disclosure_timing",
+    "review_outcome",
     "evaluation_mode",
     "data_source",
     "register_status",
@@ -124,6 +126,7 @@ REQUIRED_ROW_FIELDS: Sequence[str] = (
     "review_arrangement",
     "curation_arrangement",
     "output_types",
+    "publishes_work",
     "public_review_reports",
     "approval_status_public",
     "summary_assessment",
@@ -134,6 +137,7 @@ REQUIRED_ROW_FIELDS: Sequence[str] = (
     "review_has_doi",
     "editorial_decision_observed",
     "review_disclosure_timing",
+    "review_outcome",
     "evaluation_mode",
     "data_source",
     "register_status",
@@ -166,6 +170,7 @@ VOCABULARY_FIELDS: Mapping[str, str] = {
     "discipline_scope": "discipline_scopes",
     "editorial_decision_observed": "editorial_decision_values",
     "review_disclosure_timing": "review_disclosure_timings",
+    "review_outcome": "review_outcomes",
 }
 
 #: Three-valued observed signals: ``true`` / ``false`` / ``unknown``.
@@ -264,6 +269,10 @@ def validate_platforms(rows: Sequence[Mapping[str, Any]], meta: Mapping[str, Any
                 errors.append(f"{label}: {name}={row[name]!r} not in register_meta.{vocab}")
         if "provisional" in row and not _is_bool(row["provisional"]):
             errors.append(f"{label}: provisional must be a boolean")
+        if "publishes_work" in row and not _is_bool(row["publishes_work"]):
+            errors.append(f"{label}: publishes_work must be a boolean")
+        if row.get("review_outcome") == "unknown" and not row.get("provisional"):
+            errors.append(f"{label}: review_outcome 'unknown' requires provisional: true")
         for name in SIGNAL_FIELDS:
             if name in row and not (_is_bool(row[name]) or row[name] == "unknown"):
                 errors.append(f"{label}: {name} must be true, false or unknown")
