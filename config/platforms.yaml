@@ -5912,7 +5912,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: narrative
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: none
     register_status: register_only
