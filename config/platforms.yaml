@@ -1498,7 +1498,7 @@ platforms:
     review_arrangement: platform_own
     curation_arrangement: platform_own
     output_types: [review_report, assessment_statement]
-    publishes_work: false
+    publishes_work: true
     public_review_reports: true
     approval_status_public: false
     summary_assessment: true
@@ -2911,7 +2911,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -3528,7 +3528,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: narrative
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3598,7 +3598,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: narrative
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -3911,7 +3911,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5719,7 +5719,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: none
     register_status: register_only
