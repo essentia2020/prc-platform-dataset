@@ -31,7 +31,7 @@ register_meta:
   review_to_object_relations: [crossref_is_review_of, sciety_docmap, both, none, unknown]
   editorial_decision_values: [binary, none, unknown]
   review_disclosure_timings: [during_review, with_acceptance, none, unknown]
-  review_outcomes: [binary_mechanistic_rule, binary_editorial_decision, ratings, narrative, none, unknown]
+  evaluation_outcomes: [binary_mechanistic_rule, binary_editorial_decision, ratings, narrative, none, unknown]
   evaluation_modes: [human, automated]
   discipline_scopes: [life_sciences, physical_sciences, social_sciences, metaresearch, multidisciplinary]
 
@@ -86,7 +86,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: ratings
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -167,7 +167,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -239,7 +239,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -308,7 +308,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -374,7 +374,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -464,7 +464,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -544,7 +544,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -605,7 +605,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -667,7 +667,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -734,7 +734,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -801,7 +801,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -862,7 +862,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -925,7 +925,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -987,7 +987,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1047,7 +1047,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1114,7 +1114,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1179,7 +1179,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1243,7 +1243,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: unknown
     review_disclosure_timing: unknown
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1311,7 +1311,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1401,7 +1401,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: unknown
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1509,7 +1509,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: narrative
+    evaluation_outcome: narrative
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -1593,7 +1593,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -1682,7 +1682,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -1773,7 +1773,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -2284,7 +2284,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -2369,7 +2369,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -2458,7 +2458,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -2584,7 +2584,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -2675,7 +2675,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -2752,7 +2752,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: ratings
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -2836,7 +2836,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -2911,7 +2911,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -2981,7 +2981,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3053,7 +3053,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3119,7 +3119,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: ratings
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -3206,7 +3206,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3274,7 +3274,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3336,7 +3336,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3400,7 +3400,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: narrative
+    evaluation_outcome: narrative
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3465,7 +3465,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3528,7 +3528,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -3598,7 +3598,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: narrative
+    evaluation_outcome: narrative
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -3689,7 +3689,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -3758,7 +3758,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -3829,7 +3829,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: unknown
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -3911,7 +3911,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4008,7 +4008,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4094,7 +4094,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: automated
     data_source: none
     register_status: register_only
@@ -4191,7 +4191,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: unknown
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4283,7 +4283,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4390,7 +4390,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4478,7 +4478,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4560,7 +4560,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4635,7 +4635,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: none
-    review_outcome: narrative
+    evaluation_outcome: narrative
     evaluation_mode: automated
     data_source: none
     register_status: register_only
@@ -4710,7 +4710,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4801,7 +4801,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4880,7 +4880,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: none
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -4949,7 +4949,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: automated
     data_source: none
     register_status: register_only
@@ -5026,7 +5026,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: unknown
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5099,7 +5099,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: unknown
-    review_outcome: narrative
+    evaluation_outcome: narrative
     evaluation_mode: automated
     data_source: none
     register_status: register_only
@@ -5172,7 +5172,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: with_acceptance
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5251,7 +5251,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: unknown
     review_disclosure_timing: during_review
-    review_outcome: unknown
+    evaluation_outcome: unknown
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5327,7 +5327,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: unknown
     review_disclosure_timing: during_review
-    review_outcome: binary_mechanistic_rule
+    evaluation_outcome: binary_mechanistic_rule
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5399,7 +5399,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5471,7 +5471,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: none
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5551,7 +5551,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: unknown
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5630,7 +5630,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: narrative
+    evaluation_outcome: narrative
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5719,7 +5719,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5814,7 +5814,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: none
+    evaluation_outcome: none
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5912,7 +5912,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: narrative
+    evaluation_outcome: narrative
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -6035,7 +6035,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    review_outcome: ratings
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -6162,7 +6162,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: joss_catalogue
     register_status: quantified
@@ -6303,7 +6303,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: wikiversity
     register_status: quantified
@@ -6420,7 +6420,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: crossref
     register_status: quantified
@@ -6529,7 +6529,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: binary
     review_disclosure_timing: during_review
-    review_outcome: binary_editorial_decision
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: none
     register_status: register_only
