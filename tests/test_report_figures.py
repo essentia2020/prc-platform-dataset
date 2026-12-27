@@ -15,9 +15,9 @@ from src.report.make_reports import (COVERAGE_COLOURS, FIG8_OTHER_COLOUR, FIG8_O
 matplotlib = pytest.importorskip("matplotlib")
 
 
-def test_all_eight_figures_exist_in_both_formats(pipeline_outputs):
+def test_all_seven_figures_exist_in_both_formats(pipeline_outputs):
     names = sorted(p.stem for p in pipeline_outputs.figures.glob("*.png"))
-    assert [n.split("_")[0] for n in names] == [f"fig{i}" for i in range(1, 9)]
+    assert [n.split("_")[0] for n in names] == [f"fig{i}" for i in (1, 2, 3, 4, 5, 7, 8)]
     for name in names:
         assert (pipeline_outputs.figures / f"{name}.svg").exists()
         assert (pipeline_outputs.figures / f"{name}.png").stat().st_size > 0
@@ -29,13 +29,11 @@ def test_footer_mentions_cutoff_and_year_to_date(pipeline_outputs):
 
 
 def test_lower_bound_cells_are_named_in_the_figure_footer(pipeline_outputs):
-    """D-061: figures 2, 3, 6 name the rows behind lower-bound cells once, deduplicated across years."""
+    """D-061: figures 2 and 3 name the rows behind lower-bound cells once, deduplicated across years."""
     fig2 = (pipeline_outputs.figures / "fig2_unique_works_by_class.svg").read_text(encoding="utf-8")
     assert "lower bounds (D-061)" in fig2
     assert fig2.count("qeios_external_works") == 1 and "prereview" in fig2
     assert "prelights" in fig2            # excluded (source_not_covering) rows are named too
-    fig6 = (pipeline_outputs.figures / "fig6_unique_works_by_configuration.svg").read_text(encoding="utf-8")
-    assert "lower bounds (D-061)" in fig6
     # figure 3 draws only years with a published all-rows total; none in the fixture, so no sentence
     fig3 = (pipeline_outputs.figures / "fig3_class_shares.svg").read_text(encoding="utf-8")
     assert "Attribution to a class is relative" in fig3
@@ -121,16 +119,6 @@ def captured(monkeypatch):
 def synthetic_tables(tmp_path):
     tables = tmp_path / "tables"
     tables.mkdir()
-    # Figure 6 input: one configuration in the thousands, one in the tens, one blank, one lower bound
-    config_rows = []
-    for year in range(2019, 2027):
-        config_rows.append(dict(_cell(year, 1000 + 500 * (year - 2019)), prc_configuration="approval_threshold"))
-        config_rows.append(dict(_cell(year, 10 + year - 2019, lower_bound_rows="prereview:partial_coverage"),
-                                prc_configuration="review_or_curation_service"))
-        config_rows.append(dict(_cell(year, 3000 + 300 * (year - 2019)), prc_configuration="hybrid_public_discussion"))
-        config_rows.append(dict(_cell(year, None, blocking_rows="scipost:selector_no_match"),
-                                prc_configuration="core_publish_first"))
-    _write(tables / "unique_works_by_configuration_year.csv", config_rows)
     class_rows = []
     for year in range(2001, 2027):
         class_rows.append(dict(_cell(year, 100 * (year - 2000)), initiation_class="author_initiated"))
@@ -177,19 +165,6 @@ def _legend_patches(fig):
     for legend in fig.legends:
         patches.extend(legend.get_patches())
     return patches
-
-
-def test_figure_6_panels_keep_their_own_maximum_in_view(synthetic_tables, captured):
-    make_reports.figure_6(synthetic_tables, CUTOFF, "snap", synthetic_tables)
-    fig = captured["fig6_unique_works_by_configuration"]
-    drawn = [ax for ax in fig.axes if ax.patches]
-    assert len(drawn) == 3                                      # the blank configuration has no panel content
-    for ax in drawn:
-        top = max(p.get_height() for p in ax.patches)
-        assert ax.get_ylim()[1] >= top, ax.get_title()
-    tops = {ax.get_title(): ax.get_ylim()[1] for ax in drawn}
-    assert tops["review_or_curation_service"] < 100 < tops["approval_threshold"] < tops["hybrid_public_discussion"]
-    assert not any(ax.get_shared_y_axes().joined(ax, other) for ax in drawn for other in drawn if other is not ax)
 
 
 def test_figure_3_legend_sits_outside_the_axes(synthetic_tables, captured):

@@ -38,6 +38,3 @@ def test_provisional_row_is_excluded_from_headline_tables(pipeline_outputs, tmp_
     assert [c for c in read_csv(tables / "unique_works_all_rows_by_row_year.csv") if c["row_id"] == "verixiv"] == []
     summary = next(c for c in read_csv(tables / "register_summary.csv") if c["row_id"] == "verixiv")
     assert summary["provisional"] == "true"
-    # evidence table carries no binding decision for a provisional row
-    features = next(c for c in read_csv(tables / "evidence_features_by_platform.csv") if c["row_id"] == "verixiv")
-    assert features["binding_publication_decision"] == ""

@@ -43,7 +43,7 @@ from ..common.aggregates import (AggregateError, Cell, cell_for, check_no_group_
 from ..common.config import RunConfig
 from ..common.cross_row_pairs import build_cross_row_pairs, relation_edges
 from ..common.dates import DateInterval, cutoff_status, parse_partial_date
-from ..common.eligibility import (EXCLUSION_REASONS, EventRecord, WorkDecision, binding_decision, choose_earliest,
+from ..common.eligibility import (EXCLUSION_REASONS, EventRecord, WorkDecision, choose_earliest,
                                   decide_work)
 from ..common.interim import read_csv, write_csv
 from ..common.manifest import DEFAULT_MANIFEST_ROOT, retrieval_snapshot
@@ -79,7 +79,7 @@ CELL_COLUMNS = ["year", "year_label", "count", "partial_year", "extraction_statu
                 "observation_status", "coverage", "temporal_coverage_status", "additivity"]
 FEATURE_COLUMNS = [
     "row_id", "row_label", "organisation_id", "prc_role", "initiation_class", "classification_confidence",
-    "prc_configuration", "configuration_confidence", "binding_publication_decision", "provisional",
+    "configuration_confidence", "provisional",
     "publish_arrangement", "review_arrangement", "curation_arrangement", "output_types",
     "public_review_reports", "approval_status_public", "summary_assessment", "version_linked_review",
     "public_author_response", "review_has_doi", "reviewer_identity_disclosed", "review_to_object_relation",
@@ -97,7 +97,7 @@ GROUP_BLOCKING_SOURCE_STATUSES = ("unknown_scope", "pending_run", "selector_no_m
 GROUP_LOWER_BOUND_COVERAGE = ("partial_coverage", "partial_known_scope")   # D-013/D-032, D-061
 GROUP_EXCLUDED_SOURCE_STATUSES = ("source_not_covering",)                 # D-058, D-061
 GROUP_LIST_COLUMNS = ["blocking_rows", "lower_bound_rows", "excluded_rows"]
-BY_ROW_COLUMNS = ["row_id", "initiation_class", "prc_configuration", *CELL_COLUMNS]
+BY_ROW_COLUMNS = ["row_id", "initiation_class", *CELL_COLUMNS]
 PENDING_RUN = "pending_run"
 SELECTOR_NO_MATCH = "selector_no_match"
 SOURCE_NOT_COVERING = "source_not_covering"
@@ -607,7 +607,6 @@ def _dedup_cells(analyses: list[RowAnalysis], cells: dict[str, dict[int, Cell]],
                             continue
                         attributed = per_year_row[year].get(a.row_id, 0) if rc.count is not None else None
                         by_row.append({"row_id": a.row_id, "initiation_class": a.row.get("initiation_class", ""),
-                                       "prc_configuration": a.row.get("prc_configuration", ""),
                                        **_cell_fields(Cell(a.row_id, year, attributed, rc.observation_status,
                                                            rc.extraction_status, rc.partial_year, rc.coverage,
                                                            rc.source_observability_status), cutoff, "deduplicated")})
@@ -636,7 +635,7 @@ def _write_table(tables_root: Path, name: str, columns: list[str], rows: list[Ma
         lines.append("| " + " | ".join(str(r.get(c, "")) for c in columns) + " |")
     if footnotes:
         def group_of(r: Mapping[str, Any]) -> str:
-            return next((str(r[c]) for c in columns if c in ("initiation_class", "prc_configuration")), "all rows")
+            return next((str(r[c]) for c in columns if c == "initiation_class"), "all rows")
         blanks = [r for r in rows if r.get("blocking_rows")]
         lines += ["", "Blank group cells (D-038): the member row and status that block the sum."]
         if not blanks:
@@ -897,15 +896,14 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
               for a in analyses.values() for c in cells[a.row_id].values()]
     _write_table(tables_root, "works_by_row_year", ["row_id", *CELL_COLUMNS], by_row, cutoff=cutoff,
                  additivity="row_series", snapshot=snapshot)
-    for key, name in (("initiation_class", "works_by_class_year"), ("prc_configuration", "works_by_configuration_year")):
+    for key, name in (("initiation_class", "works_by_class_year"),):
         check_no_group_total(name, "row_summed", [key])
         _write_table(tables_root, name, [key, *CELL_COLUMNS, *GROUP_LIST_COLUMNS],
                      _group_cells(headline, cells, years, cutoff, key), cutoff=cutoff, additivity="row_summed",
                      snapshot=snapshot, note="Provisional rows, register-only rows and rows with automated evaluation "
                           "(D-079) are excluded from this table.",
                      footnotes=True)
-    for key, name in (("initiation_class", "unique_works_by_class_year"),
-                      ("prc_configuration", "unique_works_by_configuration_year")):
+    for key, name in (("initiation_class", "unique_works_by_class_year"),):
         _write_table(tables_root, name, [key, *CELL_COLUMNS, *GROUP_LIST_COLUMNS],
                      _dedup_cells(headline, cells, years, cutoff, key, work_key=cross_pairs.key),
                      cutoff=cutoff, additivity="deduplicated",
@@ -940,7 +938,6 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
             "row_id": a.row_id, "organisation_id": row.get("organisation_id", ""),
             "initiation_class": row.get("initiation_class", ""),
             "classification_confidence": row.get("classification_confidence", ""),
-            "prc_configuration": row.get("prc_configuration", ""),
             "configuration_confidence": row.get("configuration_confidence", ""),
             "register_status": row.get("register_status", ""),
             "effective_register_status": a.effective_register_status, "data_status": row.get("data_status", ""),
@@ -1013,10 +1010,9 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
                  note="Deposition diagnostics: `created`/`deposited` after the cutoff is reported, never used to "
                       "infer that a record was absent at the cutoff.")
 
-    # evidence features (register fields + the derived binding decision)
+    # evidence features (register fields)
     features = []
     for row in platforms:
-        decision = binding_decision(str(row.get("prc_configuration") or ""), bool(row.get("provisional")))
         line = {}
         for c in FEATURE_COLUMNS:
             value = row.get(c, "")
@@ -1024,13 +1020,11 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
                 value = "true" if value else "false"
             line[c] = "; ".join(str(v) for v in value) if isinstance(value, list) else ("" if value is None else value)
         line["provisional"] = "true" if row.get("provisional") else "false"
-        line["binding_publication_decision"] = "" if decision is None else ("true" if decision else "false")
         features.append(line)
     _write_table(tables_root, "evidence_features_by_platform", FEATURE_COLUMNS, features, cutoff=cutoff,
                  additivity="row_series", snapshot=snapshot,
-                 note="`binding_publication_decision` is derived from `prc_configuration` and is contextual, "
-                      "not a recognition signal; `editorial_decision_observed` and `review_disclosure_timing` "
-                      "are observed register fields (D-069).")
+                 note="`editorial_decision_observed` and `review_disclosure_timing` are observed register "
+                      "fields (D-069).")
 
     dq_rows = update_data_quality_log(processed_root / "data_quality_log.csv", analyses, manifest)
 

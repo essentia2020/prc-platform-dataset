@@ -22,9 +22,6 @@ def test_group_tables_have_no_grand_total_row(pipeline_outputs):
     for r in out.table("works_by_class_year"):
         assert r["initiation_class"] in classes
         assert r["additivity"] == "row_summed"
-    configs = {str(p["prc_configuration"]) for p in out.platforms}
-    for r in out.table("works_by_configuration_year"):
-        assert r["prc_configuration"] in configs
     for r in out.table("unique_works_all_rows_year"):
         assert r["additivity"] == "deduplicated"
 
@@ -169,8 +166,7 @@ def test_group_list_statuses_are_from_the_closed_vocabulary(pipeline_outputs):
     allowed = {"blocking_rows": {"unknown_scope", "pending_run", "selector_no_match", "incomplete", "failed"},
                "lower_bound_rows": {"partial_coverage", "partial_known_scope"},
                "excluded_rows": {"source_not_covering"}}
-    for name in ("works_by_class_year", "works_by_configuration_year", "unique_works_by_class_year",
-                 "unique_works_by_configuration_year", "unique_works_all_rows_year"):
+    for name in ("works_by_class_year", "unique_works_by_class_year", "unique_works_all_rows_year"):
         for r in out.table(name):
             blocking = [e for e in r["blocking_rows"].split("; ") if e]
             if blocking:

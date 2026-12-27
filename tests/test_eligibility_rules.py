@@ -7,7 +7,7 @@ from datetime import date
 import pytest
 
 from src.common.dates import parse_partial_date as d
-from src.common.eligibility import (EventRecord, binding_decision, canonical_evaluation_id, choose_earliest,
+from src.common.eligibility import (EventRecord, canonical_evaluation_id, choose_earliest,
                                     decide_work, evaluation_identity_status, unresolved_relations)
 from src.common.identifiers import canonical_doi, canonicalise_url, work_id_from_url
 from src.common.register import load_platforms, platforms_by_row_id
@@ -165,20 +165,6 @@ def test_every_relation_resolves_to_a_parent_record():
         {"row_entity_type": "evaluation_relation", "source": "sciety", "review_record_id": "10.1/r1"},
     ]
     assert unresolved_relations(records) == [("crossref", "10.1/orphan"), ("sciety", "10.1/r1")]
-
-
-def test_binding_decision_is_derived_from_configuration_only():
-    assert binding_decision("hybrid_public_discussion") is True
-    assert binding_decision("core_publish_first") is False
-    assert binding_decision("approval_threshold") is False
-    assert binding_decision("review_or_curation_service") is False
-    assert binding_decision("core_publish_first", provisional=True) is None
-    with pytest.raises(ValueError):
-        binding_decision("mixed")
-    rows = platforms_by_row_id(load_platforms())
-    assert rows["jmirx_med"]["prc_configuration"] == "core_publish_first"
-    assert binding_decision(rows["scipost"]["prc_configuration"]) is True
-    assert all("binding_publication_decision" not in row for row in rows.values())
 
 
 def test_url_canonicalisation_lowercases_host_only():

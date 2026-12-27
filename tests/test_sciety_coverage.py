@@ -222,8 +222,7 @@ def test_data_quality_row_names_the_snapshot(outputs):
 def test_source_not_covering_rows_are_excluded_from_group_cells_not_blocking(outputs):
     """D-061 (amends D-058 for group cells): the row's own cells stay not_observable; the group cell is
     published without the row and names it in ``excluded_rows``."""
-    for name in ("unique_works_by_class_year", "unique_works_all_rows_year", "works_by_class_year",
-                 "works_by_configuration_year", "unique_works_by_configuration_year"):
+    for name in ("unique_works_by_class_year", "unique_works_all_rows_year", "works_by_class_year"):
         rows = outputs.table(name)
         assert not [r for r in rows if "source_not_covering" in r["blocking_rows"]], name
         excluded = [r for r in rows if r["excluded_rows"]]

@@ -149,11 +149,9 @@ def test_row_is_observable_and_the_sciety_group_is_a_cross_check(outputs):
 
 def test_group_cells_count_the_row_instead_of_excluding_it(outputs):
     for year in (2020, 2021, 2023):
-        for table, where in (("works_by_class_year", {"initiation_class": "author_initiated"}),
-                             ("works_by_configuration_year", {"prc_configuration": "review_or_curation_service"})):
-            cell = outputs.cell(table, year=year, **where)
-            assert f"{ROW}:source_not_covering" not in cell["excluded_rows"]
-            assert ROW not in cell["lower_bound_rows"]
+        cell = outputs.cell("works_by_class_year", year=year, initiation_class="author_initiated")
+        assert f"{ROW}:source_not_covering" not in cell["excluded_rows"]
+        assert ROW not in cell["lower_bound_rows"]
 
 
 # ------------------------------------------------------------ prefix check

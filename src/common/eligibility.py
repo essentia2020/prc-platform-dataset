@@ -194,22 +194,3 @@ def unresolved_relations(records: list[dict]) -> list[tuple[str, str]]:
         if key not in parents and key not in missing:
             missing.append(key)
     return missing
-
-
-# ------------------------------------------------------------ binding flag
-PRC_CONFIGURATIONS = ("core_publish_first", "approval_threshold", "hybrid_public_discussion",
-                      "review_or_curation_service")
-
-
-def binding_decision(prc_configuration: str, provisional: bool = False) -> bool | None:
-    """``binding_publication_decision`` derived from the configuration axis.
-
-    ``hybrid_public_discussion`` -> True; every other configuration -> False;
-    ``None`` (empty cell) for a provisional, unresolved configuration.  The
-    value is never entered by hand in the register.
-    """
-    if prc_configuration not in PRC_CONFIGURATIONS:
-        raise ValueError(f"unknown prc_configuration {prc_configuration!r}")
-    if provisional:
-        return None
-    return prc_configuration == "hybrid_public_discussion"

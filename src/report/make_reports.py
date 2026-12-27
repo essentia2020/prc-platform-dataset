@@ -60,7 +60,6 @@ FIG8_OTHER_LABEL = "Other"
 FIG8_OTHER_COLOUR = "#4d4d4d"       # dark grey
 # distinct hues for named rows beyond the ten of the colorblind palette (never the Other grey)
 FIG8_EXTRA_HEX = ["#004c6d", "#8c510a", "#01665e", "#7b3294", "#b2182b", "#5e3c99", "#e08214", "#1b7837"]
-CONFIG_ORDER = ["core_publish_first", "approval_threshold", "hybrid_public_discussion", "review_or_curation_service"]
 
 
 class ReportError(RuntimeError):
@@ -297,14 +296,6 @@ def figure_2(tables, cutoff, snapshot, out):
                                cutoff, snapshot, out, "fig2_unique_works_by_class", small_multiples=False)
 
 
-def figure_6(tables, cutoff, snapshot, out):
-    return _grouped_bar_figure(tables / "unique_works_by_configuration_year.csv", "prc_configuration", CONFIG_ORDER,
-                               "Figure 6 — Annual unique works by workflow configuration (deduplicated within "
-                               "configuration; independent y-axes)", cutoff, snapshot, out,
-                               "fig6_unique_works_by_configuration",
-                               small_multiples=True)
-
-
 def figure_3(tables: Path, cutoff: date, snapshot: str, out: Path) -> list[Path]:
     import matplotlib.pyplot as plt
     rows = _read(tables / "unique_works_all_rows_year.csv")
@@ -503,8 +494,7 @@ def figure_7(tables: Path, cutoff: date, snapshot: str, out: Path) -> list[Path]
     ax_a.set_xticks([j + 0.5 for j in range(len(RECOGNITION_SIGNALS))])
     ax_a.set_xticklabels(RECOGNITION_SIGNALS, rotation=45, ha="right", fontsize=7)
     ax_a.set_yticks([i + 0.5 for i in range(len(rows))])
-    ax_a.set_yticklabels([f"{r['row_id']}  [binding: {r.get('binding_publication_decision') or 'n/a'}]"
-                          for r in rows], fontsize=6)
+    ax_a.set_yticklabels([r["row_id"] for r in rows], fontsize=6)
     ax_a.set_title("Panel A — observed signals (true / false / unknown)", fontsize=8)
     ax_a.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in TRI_STATE_COLOURS.values()],
                 list(TRI_STATE_COLOURS), loc="upper left", bbox_to_anchor=(0, -0.22), ncol=3, fontsize=7,
@@ -573,7 +563,6 @@ def run(run_config: RunConfig, sources_config: Mapping[str, Any], platforms: lis
     written += figure_3(tables_root, cutoff, snapshot, figures_root)
     written += figure_4(tables_root, cutoff, snapshot, figures_root)
     written += figure_5(tables_root, cutoff, snapshot, figures_root)
-    written += figure_6(tables_root, cutoff, snapshot, figures_root)
     written += figure_7(tables_root, cutoff, snapshot, figures_root)
     written += figure_8(tables_root, cutoff, snapshot, figures_root)
     n = write_checksums(checksums_path, [processed_root, tables_root, figures_root])
