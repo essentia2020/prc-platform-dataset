@@ -1,5 +1,12 @@
 # Release notes
 
+## Next release
+
+- `prc_configuration` is withdrawn (D-108): removed from the register, the
+  CSV, the README table and the schema; the two tables by configuration and
+  Figure 6 are removed; `publishes_work` and `evaluation_outcome` describe
+  the rows instead.
+
 ## 1.6.1
 
 Documentation release of 2026-12-07. Run `run_20261201_01`; no harvest was made, and no count, table, figure or record file changes.
