@@ -4387,6 +4387,17 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
      README, research question 3 of the analysis plan, the tables by
      configuration and Figure 6, `binding_publication_decision`, the tests)
      are settled in a dated note to this entry.
+- Note of 2026-12-27: applied. `prc_configuration` and its vocabulary are
+  removed from the register and from the CSV; the README table shows
+  `publishes_work`, `evaluation_outcome` and `configuration_confidence`.
+  The data dictionary keeps the entries of `prc_configuration` and of the
+  derived `binding_publication_decision` as withdrawn (D-108). The two
+  tables by configuration and Figure 6 are removed; Figures 7 and 8 keep
+  their numbers. The definitions of axis 2 in `config/classification_scheme.md`
+  and in the README, the introduction of the README, research question 3 of
+  the analysis plan and the mentions in `docs/limitations.md` are reworded to
+  the two features. The rule on conditional rulings (D-091) is restated in
+  the confidence section of `config/classification_scheme.md`.
 
 ## D-109: `publishes_work` is decided by a DOI of the service for the work
 

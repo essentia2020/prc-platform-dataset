@@ -1,9 +1,11 @@
 # PRC Platform Dataset 1.6.1
 
 An open, reproducible dataset of research works flowing through
-Publish–Review–Curate (PRC) platforms. Platforms are classified on two
-independent axes — **who initiates the evaluation** and **workflow
-configuration** — and described by a register of evidence fields. Counts are
+Publish–Review–Curate (PRC) platforms. Platforms are classified by **who
+initiates the evaluation** and described by two workflow features —
+**whether the service publishes the work** (`publishes_work`) and **what
+its evaluation produces for it** (`evaluation_outcome`) — plus a register
+of evidence fields. Counts are
 derived from the Crossref REST API and Sciety docmaps and, for two rows,
 from the JOSS catalogue and from Wikiversity with Wikidata; they are
 organised as observation series per register row and year.
