@@ -135,67 +135,25 @@ Decision rules applied in this release:
 - Transfer of a preprint from a server by the authors (for example a
   bioRxiv-to-platform transfer) is author submission.
 
-## Axis 2 — workflow configuration (`prc_configuration`)
+## Axis 2 — two workflow features (`publishes_work`, `evaluation_outcome`)
 
-The second axis describes how the three PRC functions are arranged around
-the evaluated work. It is independent of axis 1 and is reported separately;
-the two axes are never merged into one label. The rationale for treating
-workflow configuration as a separate dimension of peer-review reform is set
-out in Kochetkov (2026), which I use here as the conceptual source for this
-axis; the operational definitions below are specific to this dataset.
+The concept of a workflow configuration is withdrawn (D-108). The second axis
+is recorded as two features of the row, which are independent of axis 1 and
+are always reported separately, never merged into one label:
 
-| Code | Configuration | Definition | Operational test |
-|---|---|---|---|
-| `core_publish_first` | Core publish-first model | The platform publishes or posts the work, organises public review and issues a curation output (assessment, recommendation, status) **without** an accept/reject decision after review. | No post-review decision that removes the work or withholds its reviewed form; every reviewed work receives its public reviews and curation output. |
-| `approval_threshold` | Approval-threshold model | The work is public from submission; reviewers assign public approval statuses; a threshold on those statuses (for example two approvals) triggers indexing, a "version of record" or another formal status. | A documented numeric or categorical threshold on public review outcomes; works below the threshold remain public. |
-| `hybrid_public_discussion` | Hybrid public-discussion model | A public discussion or refereeing phase on the posted work is followed by a conventional, binding editorial accept/reject decision. | Public reports or comments on the posted work **and** a binding editorial decision that determines whether a final article appears. |
-| `review_or_curation_service` | Review or curation service | The service evaluates or curates works that are published or posted elsewhere; it neither hosts the work nor takes a publication decision. | Evaluation output refers to an external object (preprint or article) and the service's output is a review, recommendation, highlight or statement, not a publication. |
+| Field | Values | Definition |
+|---|---|---|
+| `publishes_work` | `true`, `false` | whether the service publishes the work in the workflow that the row describes. The value may be confirmed in either of two ways: by a statement on the own pages of the service that it publishes the work, or by a DOI of the service registered for the work; where the two disagree, the DOI has priority (D-109, note of 2026-12-27). A DOI of a review, an assessment or a recommendation is not a DOI of the work. A later, optional publication of the work in a journal of the same organisation is a separate venue and does not change the value |
+| `evaluation_outcome` | `binary_mechanistic_rule`, `binary_editorial_decision`, `ratings`, `narrative`, `none`, `unknown` | what the evaluation produces for the work. `binary_mechanistic_rule`: a public status of the work follows from the reviewers' statuses by a stated rule, without a decision by an editor. `binary_editorial_decision`: an editor or recommender decides to accept or reject the work, or to recommend it or not. `ratings`: reviewers or editors rate the work on a scale that the service states, and the ratings are public; no status or decision follows from them. `narrative`: the service publishes an assessment of the work as a whole in text, without a scale; the assessment is separate from the individual review reports. `none`: the service publishes review reports, comments or highlights only; it issues no assessment of the work as a whole. `unknown`: the outcome cannot be determined from the pages of the service; the row is provisional |
 
-Decision rules applied in this release:
+`configuration_confidence` and `configuration_note` keep their names and state
+the confidence in, and the grounds for, the two features of the row.
+`evaluation_mode` (D-079) is unchanged; rows with automated evaluation belong
+to no cell of the axis.
 
-- `binding_publication_decision` is **derived** from the configuration
-  (`hybrid_public_discussion` → true; all other configurations → false) in
-  `src/analyse/`; it is never entered by hand in `config/platforms.yaml`.
-- A platform with an optional, author-triggered formal step (for example a
-  version of record that requires a review threshold) is classified by the
-  rule that governs that step (`approval_threshold`), and the optional nature
-  is recorded in `configuration_note`.
-- A row whose configuration cannot be resolved from the service's own
-  documentation keeps `provisional: true`, is excluded from
-  configuration-stratified aggregates and is listed as an open question.
-  The same holds for a row whose configuration is ruled conditionally,
-  pending a stated check (D-082, D-091).
-- Clear `provisional` when a classification ruling is made; medium or low
-  confidence alone does not set it. A conditional ruling keeps the flag
-  until its stated check is made (D-091). The VeriXiv flag kept by D-013
-  was cleared by D-071.
-- JMIRx Med is `core_publish_first` (medium), `overlay_journal`, by D-016:
-  no public discussion precedes its decision. This row-specific ruling
-  qualifies the general definition above; the configuration-derived
-  `binding_publication_decision` is not an independent observation of
-  whether an editorial acceptance decision exists.
-- The Episciences row (`episciences_published_review_reports`) is
-  `core_publish_first` (low), `overlay_journal`, by D-082, after
-  D-016: the preprint is public before review, no public discussion
-  precedes the editorial decision, and reports are released with or after
-  the accepted article. No class fits the arrangement exactly. The ruling
-  is conditional: `provisional: true` until the practice is confirmed for
-  at least one journal of the row and the time at which reports become
-  public is established. The probe of 2026-11-19 and 2026-11-20 confirmed
-  the practice for two journals; the flag stays because the time of
-  disclosure is not established. The confidence is low, because the share
-  of articles with a confirmed report is below 80 per cent in both
-  journals.
-- A row-specific ruling of this kind is made per row; D-016 and D-082 do
-  not extend to other journals with an editorial decision.
-- MetaROR is `review_or_curation_service` (high), `review_service`, by
-  D-070: it evaluates preprints posted elsewhere and issues reports and an
-  editorial assessment without hosting the work or taking a publication
-  decision; the earlier `core_publish_first` coding conflicted with the
-  hosting requirement of that category.
 - SciPost counts final articles. Copernicus counts discussion preprints
-  entering public discussion for hand-verified journals; rejected
-  discussion preprints are not categorically invisible in that series.
+  entering public discussion for hand-verified journals; rejected discussion
+  preprints are not categorically invisible in that series.
 
 ## Register rows are observation series
 
@@ -291,7 +249,7 @@ if both concepts are collected and approved by an explicit user ruling.
 `medium` or `low`:
 
 - `high` — the platform's own documentation states the entry route (axis 1)
-  or the decision structure (axis 2) unambiguously.
+  or the two workflow features (axis 2) unambiguously.
 - `medium` — the documentation supports the class but leaves one material
   element implicit (for example the share of each entry route, or whether a
   formal step is optional); the note column states the gap.
