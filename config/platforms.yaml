@@ -287,7 +287,7 @@ platforms:
     classification_note: >-
       Author submission; publication before invited open peer review.
     prc_configuration: approval_threshold
-    configuration_confidence: medium
+    configuration_confidence: high
     configuration_note: >-
       Public approval statuses and an indexing threshold characterise this
       v1-publication series. Its coverage ends in 2024 under D-013; this is
@@ -353,7 +353,7 @@ platforms:
     classification_confidence: high
     classification_note: "Authors submit preprints; invited public review follows posting."
     prc_configuration: approval_threshold
-    configuration_confidence: medium
+    configuration_confidence: high
     configuration_note: >-
       The Gates Open Research workflow describes a passed-peer-review
       threshold on VeriXiv followed by a Version of Record on Gates Open
@@ -1225,7 +1225,7 @@ platforms:
       publishing venues. Own website could not be parsed on verified_on; the
       classification rests on the operator's venue page and is to be confirmed.
     prc_configuration: approval_threshold
-    configuration_confidence: medium
+    configuration_confidence: high
     configuration_note: "Reviewers assign Approved / Approved with Reservations / Not Approved; articles with two Approved, or two Approved with Reservations and one Approved, pass peer review and are indexed. Confirmed on the platform's How it Works page (read 26 December 2026). The version awaiting review is called a preprint by the platform."
     provisional: false
     publish_arrangement: platform_own
@@ -2948,7 +2948,7 @@ platforms:
       existence of the request route lowers confidence to medium.
       D-018 confirms community_initiated.
     prc_configuration: review_or_curation_service
-    configuration_confidence: high
+    configuration_confidence: medium
     configuration_note: >-
       Community reviews of preprints hosted elsewhere, archived in a Zenodo
       community with DOIs; reviewers may use a pseudonym.
@@ -3724,7 +3724,7 @@ platforms:
       other users after publication. Entry of the work is by author
       publication only.
     prc_configuration: core_publish_first
-    configuration_confidence: medium
+    configuration_confidence: high
     configuration_note: >-
       Publication is immediate, reviews are public and linked, and no
       accept/reject decision follows. No separate summary curation output is
@@ -4345,7 +4345,7 @@ platforms:
       Works enter by author submission only; who writes the
       post-publication reviews does not change the class.
     prc_configuration: core_publish_first
-    configuration_confidence: low
+    configuration_confidence: medium
     configuration_note: >-
       Under the rules of the journal, articles of these types are open to
       post-publication review, with open, signed reviews; no decision
@@ -4672,7 +4672,7 @@ platforms:
       project's own article and repository, not on a project website (domain
       does not resolve).
     prc_configuration: review_or_curation_service
-    configuration_confidence: medium
+    configuration_confidence: high
     configuration_note: >-
       Reviews of preprints hosted on bioRxiv and medRxiv; the project neither
       hosted works nor took publication decisions.
@@ -5210,7 +5210,7 @@ platforms:
     classification_note: >-
       Authors deposit a work in a community, which organises its review.
     prc_configuration: core_publish_first
-    configuration_confidence: medium
+    configuration_confidence: low
     configuration_note: >-
       In the communities read the deposit is public before review and the
       reports are published with it after moderation. What follows the
