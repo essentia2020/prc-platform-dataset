@@ -2251,15 +2251,7 @@ platforms:
       hence medium confidence.
     prc_configuration: core_publish_first
     configuration_confidence: medium
-    configuration_note: >-
-      Overlay journal on medRxiv and JMIR Preprints: the preprint is public
-      before review, peer-review reports and author responses are published
-      with the accepted Version of Record, and acceptance is a conventional
-      editorial decision. Reports are not public during the review, which
-      distinguishes it from Copernicus and SciPost. D-016 assigns
-      core_publish_first (medium) as an explicit overlay-journal ruling:
-      no public discussion precedes the decision. This assignment does not
-      imply absence of an editorial acceptance decision.
+    configuration_note: "Overlay journal on medRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review, which distinguishes it from Copernicus and SciPost. D-016 rules on the row as an overlay journal (medium): no public discussion precedes the decision. The ruling does not imply absence of an editorial acceptance decision."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -2338,13 +2330,7 @@ platforms:
       published, hence medium confidence.
     prc_configuration: core_publish_first
     configuration_confidence: medium
-    configuration_note: >-
-      Overlay journal on bioRxiv and JMIR Preprints: the preprint is public
-      before review, peer-review reports and author responses are published
-      with the accepted Version of Record, and acceptance is a conventional
-      editorial decision. Reports are not public during the review. D-016
-      (overlay-journal ruling, applied to JMIRx Med) and D-072 assign
-      core_publish_first (medium) on the same grounds.
+    configuration_note: "Overlay journal on bioRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review. D-016 (overlay-journal ruling, applied to JMIRx Med) and D-072 apply to this row on the same grounds (medium)."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
