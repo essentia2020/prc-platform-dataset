@@ -69,8 +69,8 @@ in the title stay counted (20 works, DQ-025).
   journal signal only when the final article or its review relations are
   deposited, so the most recent year is dominated by publication lag rather
   than by a change in attribution quality.
-  JMIRx Med retains final-article counting despite its `core_publish_first`
-  classification ruling; Access Microbiology counts preprint posting, with 
+  JMIRx Med retains final-article counting although no public discussion
+  precedes its editorial decision; Access Microbiology counts preprint posting, with 
   its coverage start re-derived from every complete run (2022 in `run_20261201_01`; D-017).
 - **Two rows count only works with a posted-content record (D-060).** eLife
   deposits Reviewed Preprints as `posted-content` and the version of record
@@ -195,8 +195,8 @@ Five series are documented by a decision of their own: `jmirx_bio`
 
 ## Group tables sum series with different counting events
 
-`works_by_class_year`, `works_by_configuration_year` and their
-deduplicated counterparts sum observation series whose counting events
+`works_by_class_year` and its deduplicated counterpart sum observation
+series whose counting events
 differ: a posting event (first public posting), an evaluation event
 (earliest qualifying evaluation) or a final article. The sum runs along a
 classification axis, not along a process: a group cell is the number of
