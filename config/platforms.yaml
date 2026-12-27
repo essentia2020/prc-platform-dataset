@@ -5679,11 +5679,7 @@ platforms:
       note and not classified separately.
     prc_configuration: core_publish_first
     configuration_confidence: medium
-    configuration_note: >-
-      The work was public on the platform before any review, and reviews
-      stayed open for the life of the paper; no decision on acceptance by
-      editors is described on the pages read. Requirements for reviewers were
-      not found.
+    configuration_note: "The work was public on the platform before any review, and reviews stayed open for the life of the paper; no decision on acceptance by editors is described on the pages read. Requirements for reviewers were not found. Reviews carry four rating fields (originality of work, quality of writing, quality of figures, confidence in paper), seen on archived article pages of June 2014; the values are graphics and were not read. The launch announcement says a DOI is given to the final paper after revision by the authors, not at first posting. An archived catalogue listing names a binary decision without saying what it is."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
