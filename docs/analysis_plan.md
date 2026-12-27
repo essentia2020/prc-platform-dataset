@@ -7,9 +7,9 @@
    machine-readable records?
 2. **Initiation.** How do annual volumes compare between author-initiated,
    community-initiated and mixed evaluation (axis 1)?
-3. **Configuration.** How do annual volumes compare between the four
-   workflow configurations (axis 2: core publish-first, approval threshold,
-   hybrid public discussion, review or curation service)?
+3. **Workflow features.** Which services publish the work themselves (`publishes_work`), and
+   what does their evaluation produce for the work (`evaluation_outcome`)? The question is answered by
+   the register fields; annual volumes are not compared between the values of the two features.
 4. **Coverage.** Which PRC services are verifiable but not quantifiable from
    the sources read, and how does that limit the picture?
 5. **Transparency features.** Which recognition and transparency features
@@ -248,7 +248,7 @@ with specific methodology:
 | completed extraction with `partial_known_scope` / `unknown_scope` | observed | observed | may publish with coverage limitation |
 | completed extraction, row `data_status partial_coverage` or cell `partial_known_scope` | observed | observed | row publishes with coverage limitation; its group cells publish as a lower bound and name it in `lower_bound_rows` (D-061) |
 
-Group cells (class, configuration, all rows) are blank only for states the
+Group cells (class, all rows) are blank only for states the
 pipeline can and must resolve before release: `unknown_scope`,
 `pending_run`, `selector_no_match`, extraction `incomplete` or `failed`
 (`blocking_rows`). Known properties of the sources — a row with partial
@@ -289,19 +289,17 @@ its coverage status (D-061).
 |---|---|---|
 | `works_by_row_year.csv` | unique works per register row per year | row series |
 | `works_by_class_year.csv` | sum of row series within each initiation class | `row_summed` |
-| `works_by_configuration_year.csv` | sum of row series within each configuration | `row_summed` |
 | `unique_works_by_class_year.csv` | deduplicated on `canonical_work_id` within class; year of earliest counting event among the class's rows | `deduplicated` |
-| `unique_works_by_configuration_year.csv` | same, within configuration | `deduplicated` |
 | `unique_works_all_rows_year.csv` | the only all-row total (deduplicated); `blocking_rows`, `lower_bound_rows`, `excluded_rows` as in every group table | `deduplicated` |
 | `unique_works_all_rows_by_row_year.csv` | per-row attribution of the all-rows total: works whose earliest counting event lies in the row and year (D-059 as merged into D-061); sums by class equal the `n_<class>_by_earliest_event` columns | `deduplicated` |
-| `register_summary.csv` | one line per row: both classes, confidences, first/last year with data, `unique_works_to_cutoff`, source, `register_status`, `data_status` | — |
+| `register_summary.csv` | one line per row: the initiation class, both confidences, first/last year with data, `unique_works_to_cutoff`, source, `register_status`, `data_status` | — |
 | `coverage_matrix.csv` | row × year: `complete` / `year_to_date` / `partial_coverage` / `partial_known_scope` / `no_data` / `not_applicable` | — |
 | `cross_platform_overlap.csv` | works present in more than one row; empty by construction for the two Qeios rows | — |
 | `qeios_indicators_by_year.csv` | new hosted works; hosted works with ≥1 public review; all review DOIs; external works reviewed; with deposit-date diagnostics | — |
-| `evidence_features_by_platform.csv` | row × configuration, arrangement and evidence fields with confidences | — |
+| `evidence_features_by_platform.csv` | arrangement and evidence fields with confidences, one line per row | — |
 
-Neither family of class or configuration tables may be summed across
-classes or configurations to obtain a grand total. Every table header and
+Class tables may never be summed across classes to obtain a grand total.
+Every table header and
 the data dictionary state the `additivity` convention. Each group table
 carries `blocking_rows` (non-empty exactly when the cell is blank),
 `lower_bound_rows` and `excluded_rows` (`row_id:status; …`); the Markdown
@@ -319,13 +317,10 @@ twin carries one footnote per blank cell and one per lower-bound cell.
    observable in the run); lower-bound years hatched and named as in 2.
 4. Coverage heatmap (row × year).
 5. Qeios indicator comparison by year.
-6. Annual totals by workflow configuration, small multiples (deduplicated);
-   lower-bound convention as in 2.
 7. Recognition-signal panels by register row: Panel A three-valued signals
    (`true` / `false` / `unknown`); Panel B `reviewer_identity_disclosed`
    (`always` / `optional` / `never` / `unknown`); separate categorical
-   legends; never encoded as ordinal numbers; `binding_publication_decision`
-   only as contextual annotation.
+   legends; never encoded as ordinal numbers.
 8. Annual unique works across all rows, stacked by register row
    (`unique_works_all_rows_by_row_year.csv`; years with a published
    all-rows count only). One bar per year; each work sits in the segment of
@@ -378,7 +373,7 @@ lower bound), never categories. Small multiples use independent y-axes.
 | Deposition diagnostics (Qeios indicators, `created`/`deposited` after cutoff) | `build_aggregates.qeios_indicators` | `tests/test_total_equals_sum_of_years.py` (via tables) |
 | Gates Open Research / VeriXiv pairs from Crossref relations, either side, sides recorded in `correspondence_basis`, one work in the deduplicated tables and one overlap line, row series unchanged (D-041) | `src/common/preprint_pairs.py`, `src/common/correspondence.py::canonical_work_doi`, `clean_and_normalise.build_pair_indexes`, `build_aggregates.run` (overlap basis) | `tests/test_preprint_pairs.py` |
 | OpenAlex diagnostics after `analyse` (D-066): per-row volume check by DOI batches, source yearly counts, residual pair signal; rows in `data_quality_log.csv` only; key from the environment, redacted in sidecars; per-run request cap; complete walks reused | `src/extract/openalex_diagnostics.py`, `src/common/http.py` (`secret_headers`) | `tests/test_openalex_diagnostics.py` |
-| Figures 1–8, hatched partial year, dotted lower-bound cells with named rows (Figures 2, 3, 6, 8), stacked all-rows Figure 8 with the `Other` merge, plain legend swatches, independent y-axes in small multiples, SVG ids salted with the run id, categorical panels, checksums | `src/report/make_reports.py` | `tests/test_report_figures.py` |
+| Figures 1–5, 7, 8, hatched partial year, dotted lower-bound cells with named rows (Figures 2, 3, 8), stacked all-rows Figure 8 with the `Other` merge, plain legend swatches, independent y-axes in small multiples, SVG ids salted with the run id, categorical panels, checksums | `src/report/make_reports.py` | `tests/test_report_figures.py` |
 
 The eligible range of a row is `[max(launch_year, coverage_start_year),
 coverage_end_year or cutoff year]`. When `coverage_start_year` is empty and
