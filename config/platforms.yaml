@@ -579,7 +579,7 @@ platforms:
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
     configuration_confidence: high
-    configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. An authorisation code from the editorial board is required before submission. Example read 2026-12-27: article 5-23, version 3, 1 approved, 2 approved with reservations, 1 not approved; the rule does not say how a Not Approved counts."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -640,7 +640,7 @@ platforms:
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
     configuration_confidence: high
-    configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. The Advisory Board screens each submission for suitability before the in-house checks; this precedes publication and is not an outcome of the review. Example read 2026-12-27: article 4-25, version 1, 2 approved with reservations; rule not met, article stays published."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -706,7 +706,7 @@ platforms:
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
     configuration_confidence: high
-    configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. In-house checks only. Site banner on 2026-12-27: no longer accepting submissions, refers to a journal. Example: article 2-6, version 2, 1 approved with reservations, 2 not approved; rule not met, article stays published."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -772,7 +772,7 @@ platforms:
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
     configuration_confidence: high
-    configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. In-house checks only. Site banner on 2026-12-27: closed to all submissions, no successor named. Example: article 2-19, version 3, 1 approved, 3 approved with reservations; rule met, the page shows the counts and no label that the article passed."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -832,7 +832,7 @@ platforms:
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
     configuration_confidence: high
-    configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. In-house checks only. Site banner on 2026-12-27: closed for submissions, no successor named. Example: article 3-5, version 2, 3 approved, 2 approved with reservations; rule met, the page shows the counts and no label that the article passed."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
