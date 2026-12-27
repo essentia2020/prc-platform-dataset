@@ -60,11 +60,13 @@ One line per register row (observation series). Lists are joined with `; `;
 | `provisional` | boolean | — | `false` |
 | `publish_arrangement`, `review_arrangement`, `curation_arrangement` | enum | `platform_own`, `external_preprint_server`, `partner_journal`, `none`, `unknown` | `platform_own` |
 | `output_types` | list | `reviewed_preprint`, `version_of_record`, `recommendation`, `review_report`, `approval_status`, `assessment_statement`, `highlight` | `review_report; version_of_record` |
+| `publishes_work` | boolean | — | `true` |
 | `public_review_reports`, `approval_status_public`, `summary_assessment`, `version_linked_review`, `public_author_response`, `review_has_doi` | tri-state | `true`, `false`, `unknown` | `true` |
 | `reviewer_identity_disclosed` | enum | `always`, `optional`, `never`, `unknown` | `always` |
 | `review_to_object_relation` | enum | `crossref_is_review_of`, `sciety_docmap`, `both`, `none`, `unknown` | `crossref_is_review_of` |
 | `editorial_decision_observed` | enum | `binary` (the platform's own pages document an accept/reject or recommend/reject decision by editors or recommenders), `none` (no such decision: reviewer-assigned approval statuses, indexing thresholds and author-triggered steps are not editorial decisions), `unknown` (not stated on the pages recorded in `evidence_url`; not inferred). Observed field, D-069 | `binary` |
 | `review_disclosure_timing` | enum | `during_review` (reports are public before, or independently of, any publication decision — including services that take no decision), `with_acceptance` (reports are released only together with an accepted version or a positive decision), `none` (no public reports), `unknown`. Observed field, D-069 | `with_acceptance` |
+| `evaluation_outcome` | enum | `binary_mechanistic_rule` (a public status of the work follows from the reviewers' statuses by a stated rule, without a decision by an editor), `binary_editorial_decision` (an editor or recommender decides to accept or reject the work, or to recommend it or not), `ratings` (reviewers or editors rate the work on a scale that the service states, and the ratings are public; no status or decision follows from them), `narrative` (the service publishes an assessment of the work as a whole in text, without a scale; the assessment is separate from the individual review reports), `none` (the service publishes review reports, comments or highlights only; it issues no assessment of the work as a whole), `unknown` (the outcome cannot be determined from the pages of the service; the row is provisional) | `ratings` |
 | `evaluation_mode` | enum | `human`, `automated`; rows with `automated` are shown separately and enter neither the class totals nor the grand total (D-079) | `human` |
 | `data_source` | enum | `crossref`, `sciety`, `both`, `joss_catalogue` (D-104), `wikiversity` (D-105), `none` | `crossref` |
 | `register_status` | enum | `quantified`, `register_only` | `quantified` |
@@ -79,6 +81,14 @@ One line per register row (observation series). Lists are joined with `; `;
 | `counting_event_date_field` | string | source field priority | `posted -> issued` |
 | `evidence_url` | list of URLs | platform's own pages | `https://www.qeios.com/publishing-policy` |
 | `verified_on` | date | — | `2026-10-20` |
+
+`publishes_work` is confirmed in either of two ways: by a statement on the
+own pages of the service that it publishes the work, or by a DOI of the
+service registered for the work; where the two disagree, the DOI has
+priority (D-109, note of 2026-12-27). A DOI of a review, an assessment or a
+recommendation is not a DOI of the work. A later, optional publication of
+the work in a journal of the same organisation is a separate venue and does
+not change the value.
 
 The six recognition signals are observed on the pages recorded in
 `evidence_url` and are not inferred from the class of the service. `true`:
