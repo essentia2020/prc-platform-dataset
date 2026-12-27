@@ -4432,3 +4432,8 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   2026 have not been checked again against the test. As in D-070, I
   collaborate with one of the founders of MetaROR; the note on the conflict
   of interest stands.
+- Note of 2026-12-27: the test is stated more softly. `publishes_work` may
+  be confirmed in either of two ways: by a statement on the own pages of the
+  service that it publishes the work, or by a DOI of the service registered
+  for the work. Where the two disagree, the DOI has priority. The
+  applications listed above are unchanged.
