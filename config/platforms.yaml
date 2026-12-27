@@ -447,7 +447,7 @@ platforms:
       harvest of 2026-11-02 covers the period before that date.
     prc_configuration: approval_threshold
     configuration_confidence: high
-    configuration_note: F1000 approval statuses and indexing threshold apply.
+    configuration_note: "Publish, Review, Curate model, stated by the platform. Since 2 November 2026 the platform runs on OJS and is operated by CERN (before: F1000). Reviewers assign Approved / Revisions requested / Not approved; an article passes peer review with two Approved, or two Revision requested and one Approved, and is then indexed."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -1226,7 +1226,7 @@ platforms:
       classification rests on the operator's venue page and is to be confirmed.
     prc_configuration: approval_threshold
     configuration_confidence: medium
-    configuration_note: F1000 approval statuses assumed from the operator's description; to be confirmed on the platform site.
+    configuration_note: "Reviewers assign Approved / Approved with Reservations / Not Approved; articles with two Approved, or two Approved with Reservations and one Approved, pass peer review and are indexed. Confirmed on the platform's How it Works page (read 26 December 2026). The version awaiting review is called a preprint by the platform."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -1484,15 +1484,7 @@ platforms:
       works.
     prc_configuration: review_or_curation_service
     configuration_confidence: high
-    configuration_note: >-
-      D-070 (supersedes the core_publish_first coding): MetaROR evaluates
-      preprints posted on external servers and repositories and issues open
-      review reports and an editorial assessment summarising strengths and
-      weaknesses, without hosting the work and without taking a publication
-      decision. Under the axis-2 definitions in README this is
-      review_or_curation_service; the earlier core_publish_first coding
-      conflicted with the hosting requirement of that category. Partner
-      journals may reuse the reports.
+    configuration_note: "Test for publishes_work: the service presents the work as its own publication, with a DOI of the service. MetaROR requires prior deposit on an external preprint server or repository; it then shows the full text on a page of its own with a versioned MetaROR DOI (10.70744/MetaROR.<id>.<version>, 'Published at MetaROR') and a link to the original deposit, hence publishes_work=true, as for eLife Reviewed Preprints. Open review reports and an editorial assessment summarising strengths and weaknesses; no accept/reject decision. Partner journals may reuse the reports. The statement of D-070 that MetaROR does not host the work is superseded."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -2889,12 +2881,7 @@ platforms:
       concentrated in 2021-2022.
     prc_configuration: review_or_curation_service
     configuration_confidence: high
-    configuration_note: >-
-      Public reviews of works hosted outside 10.32388 (preprints on bioRxiv,
-      medRxiv, Research Square, Preprints.org and published journal articles),
-      i.e. reviewed works in general, not only preprints. Registration of
-      external reviews in Crossref largely ceased after 2022
-      (partial_coverage).
+    configuration_note: "Public reviews of works hosted outside 10.32388 (preprints on bioRxiv, medRxiv, Research Square, Preprints.org and published journal articles), i.e. reviewed works in general, not only preprints. Registration of external reviews in Crossref largely ceased after 2022 (partial_coverage). Reviews carry star ratings from 1 to 5 (overall, clarity, novelty, impact)."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -3890,11 +3877,7 @@ platforms:
       invitation; the row is limited to reviews outside journals.
     prc_configuration: core_publish_first
     configuration_confidence: medium
-    configuration_note: >-
-      The work is public in the repository before review and reviews are open.
-      The library of CSIC describes the module as separate from editorial
-      services. Medium: no source states in so many words that no decision on
-      the work follows.
+    configuration_note: "The work is public in the repository before review and reviews are open. The library of CSIC describes the module as separate from editorial services. Medium: no source states in so many words that no decision on the work follows. Reviews carry scores; the reputation of the reviewed work is a weighted aggregate of the review ratings, shown on a scale of 100 with a colour symbol."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -5888,12 +5871,7 @@ platforms:
       of each is not published.
     prc_configuration: review_or_curation_service
     configuration_confidence: high
-    configuration_note: >-
-      Reports, author responses and decisions refer to works published
-      elsewhere; the project publishes no papers. The decision grades the
-      errors found (minor, moderate or major) and may recommend a correction;
-      it is not a decision to accept or reject the work and is recorded as an
-      assessment statement.
+    configuration_note: "Reports, author responses and decisions refer to works published elsewhere; the project publishes no papers. The decision grades the errors found (minor, moderate or major) and may recommend a correction; it is not a decision to accept or reject the work. The decision uses fixed categories of error severity and is recorded as ratings."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
