@@ -509,8 +509,7 @@ def figure_7(tables: Path, cutoff: date, snapshot: str, out: Path) -> list[Path]
     ax_b.legend([plt.Rectangle((0, 0), 1, 1, color=c) for c in IDENTITY_COLOURS.values()],
                 list(IDENTITY_COLOURS), loc="upper left", bbox_to_anchor=(0, -0.22), ncol=2, fontsize=7,
                 title="Panel B legend", title_fontsize=7)
-    fig.suptitle("Figure 7 — Recognition-signal panels by register row (categorical; binding decision is "
-                 "contextual annotation only)", fontsize=9)
+    fig.suptitle("Figure 7 — Recognition-signal panels by register row (categorical)", fontsize=9)
     _footer(fig, cutoff, snapshot, "Register evidence fields, not counts.")
     fig.tight_layout(rect=(0, 0.05, 1, 0.95))
     return _save(fig, out, "fig7_recognition_signals")
