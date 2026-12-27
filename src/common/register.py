@@ -53,7 +53,6 @@ PLATFORM_COLUMNS: Sequence[str] = (
     "initiation_class",
     "classification_confidence",
     "classification_note",
-    "prc_configuration",
     "configuration_confidence",
     "configuration_note",
     "provisional",
@@ -119,7 +118,6 @@ REQUIRED_ROW_FIELDS: Sequence[str] = (
     "country_of_operator",
     "initiation_class",
     "classification_confidence",
-    "prc_configuration",
     "configuration_confidence",
     "provisional",
     "publish_arrangement",
@@ -153,7 +151,6 @@ REQUIRED_ROW_FIELDS: Sequence[str] = (
 #: Fields whose value must come from a ``register_meta`` vocabulary.
 VOCABULARY_FIELDS: Mapping[str, str] = {
     "initiation_class": "initiation_classes",
-    "prc_configuration": "prc_configurations",
     "prc_role": "prc_roles",
     "data_source": "data_sources",
     "evaluation_mode": "evaluation_modes",
@@ -420,9 +417,10 @@ def render_readme_table(path: Path | str = PLATFORMS_YAML) -> str:
         start = p["coverage_start_year"]
         coverage = f"{start if start is not None else 'run-derived'}–{p['coverage_end_year'] or 'cutoff'}"
         provisional = " (provisional)" if p["provisional"] else ""
+        publishes = "true" if p["publishes_work"] else "false"
         lines.append(
             f"| `{p['row_id']}` | {p['organisation_name']} | `{p['initiation_class']}` ({p['classification_confidence']}) "
-            f"| `{p['prc_configuration']}` ({p['configuration_confidence']}){provisional} | {p['data_source']} "
+            f"| `{publishes}`, `{p['evaluation_outcome']}` ({p['configuration_confidence']}){provisional} | {p['data_source']} "
             f"| {p['counting_event']} | {coverage} | {p['data_status']} |"
         )
     return "\n".join(lines) + "\n"

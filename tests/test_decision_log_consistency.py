@@ -42,7 +42,6 @@ def test_gates_and_verixiv_are_separate_series(rows):
     gates, preprint = rows["gates_open_research"], rows["verixiv"]
     assert gates["organisation_id"] == preprint["organisation_id"] == "gates_f1000"
     assert gates["coverage_end_year"] == 2024
-    assert gates["prc_configuration"] == "approval_threshold"
     assert gates["counting_event"] == "first_public_posting"
     assert not re.match(gates["doi_pattern"], "10.12688/verixiv.123.1")
     assert preprint["model_since"] == 2024
@@ -85,7 +84,6 @@ def test_jmirx_ruling(rows):
     row = rows["jmirx_med"]
     assert row["initiation_class"] == "mixed"
     assert row["classification_confidence"] == row["configuration_confidence"] == "medium"
-    assert row["prc_configuration"] == "core_publish_first"
     assert row["prc_role"] == "overlay_journal"
     assert row["provisional"] is False
 

@@ -121,81 +121,81 @@ but not included are in `config/excluded_candidates.yaml`.
 
 | Row (`row_id`) | Organisation | Axis 1 (confidence) | Axis 2 (confidence) | Source | Counting event | Coverage | Data status |
 |---|---|---|---|---|---|---|---|
-| `elife_reviewed_preprints` | eLife Sciences Publications Ltd | `author_initiated` (high) | `core_publish_first` (high) | both | first_public_posting | 2022–cutoff | machine_readable |
-| `f1000research` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2013–cutoff | machine_readable |
-| `wellcome_open_research` | F1000 Research Ltd for Wellcome | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2016–cutoff | machine_readable |
-| `gates_open_research` | F1000 Research Ltd for the Gates Foundation | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2017–2024 | machine_readable |
-| `verixiv` | F1000 Research Ltd for the Gates Foundation | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2024–cutoff | machine_readable |
-| `open_research_europe` | CERN for the funders of Open Research Europe (since 2026-11-02; F1000 Research Ltd for the European Commission before) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
-| `hrb_open_research` | F1000 Research Ltd for the Health Research Board (Ireland) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2018–cutoff | machine_readable |
-| `stosunki_miedzynarodowe` | F1000 Research Ltd for the University of Warsaw (Faculty of Political Science and International Studies) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
-| `nuclear_science_technology_open_research` | F1000 Research Ltd for the American Nuclear Society | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2023–cutoff | machine_readable |
-| `digital_twin` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–2025 | machine_readable |
-| `molecular_psychology` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2022–cutoff | machine_readable |
-| `materials_open_research` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
-| `cobot` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2022–cutoff | machine_readable |
-| `bioethics_open_research` | F1000 Research Ltd (Taylor & Francis, with the American Journal of Bioethics) | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2023–cutoff | machine_readable |
-| `nihr_open_research` | F1000 Research Ltd for the National Institute for Health and Care Research | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
-| `health_open_research` | F1000 Research Ltd with the Association of Medical Research Charities | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2019–cutoff | machine_readable |
-| `open_research_africa` | F1000 Research Ltd with the Science for Africa Foundation | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2018–cutoff | machine_readable |
-| `routledge_open_research` | F1000 Research Ltd / Routledge (Taylor & Francis) | `author_initiated` (medium) | `approval_threshold` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
-| `meded_publish` | Association for Medical Education in Europe (AMEE); platform operated by F1000 since 2021 | `author_initiated` (high) | `approval_threshold` (high) | crossref | first_public_posting | 2016–cutoff | machine_readable |
-| `emerald_open_research` | Emerald Publishing (platform operated by F1000) | `author_initiated` (high) | `approval_threshold` (medium) | crossref | first_public_posting | 2019–2023 | machine_readable |
-| `metaror` | Research on Research Institute (RoRI) and AIMOS | `author_initiated` (high) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2024–cutoff | machine_readable |
-| `pci_recommendations` | Peer Community In (non-profit association) | `author_initiated` (high) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2017–cutoff | machine_readable |
-| `scipost` | SciPost Foundation | `author_initiated` (high) | `hybrid_public_discussion` (high) | crossref | final_article | 2016–cutoff | machine_readable |
-| `copernicus_interactive_public_peer_review` | Copernicus Publications (Copernicus GmbH) | `author_initiated` (high) | `hybrid_public_discussion` (high) | crossref | first_public_posting | 2001–cutoff | machine_readable |
-| `jmirx_med` | JMIR Publications | `mixed` (medium) | `core_publish_first` (medium) | crossref | final_article | 2020–cutoff | machine_readable |
-| `jmirx_bio` | JMIR Publications | `mixed` (medium) | `core_publish_first` (medium) | crossref | final_article | 2023–cutoff | machine_readable |
-| `access_microbiology` | Microbiology Society | `author_initiated` (high) | `hybrid_public_discussion` (medium) | both | first_public_posting | run-derived–cutoff | machine_readable |
-| `review_commons` | Review Commons (EMBO and ASAPbio) | `author_initiated` (high) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2020–cutoff | machine_readable |
-| `peerref` | PeerRef | `author_initiated` (high) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2022–cutoff | partial_coverage |
-| `biophysics_colab` | Science Colab | `mixed` (low) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
-| `qeios_hosted_works` | Qeios Ltd | `author_initiated` (medium) | `approval_threshold` (medium) | crossref | first_public_posting | 2019–cutoff | partial_coverage |
-| `qeios_external_works` | Qeios Ltd | `community_initiated` (medium) | `review_or_curation_service` (high) | crossref | earliest_qualifying_evaluation | 2020–cutoff | partial_coverage |
-| `prereview` | PREreview (fiscally sponsored by Code for Science & Society) | `community_initiated` (medium) | `review_or_curation_service` (medium) | sciety | earliest_qualifying_evaluation | 2019–cutoff | partial_coverage |
-| `prelights` | The Company of Biologists | `community_initiated` (high) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2018–cutoff | partial_coverage |
-| `rapid_reviews_infectious_diseases` | MIT Press | `community_initiated` (high) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2020–cutoff | machine_readable |
-| `arcadia_science` | Arcadia Science | `community_initiated` (high) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
-| `asapbio_crowd_review` | ASAPbio | `community_initiated` (medium) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
-| `asapbio_scielo_crowd_review` | ASAPbio with SciELO Preprints | `community_initiated` (medium) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
-| `ncrc` | Johns Hopkins Bloomberg School of Public Health | `community_initiated` (high) | `review_or_curation_service` (high) | sciety | earliest_qualifying_evaluation | 2020–2022 | defunct |
-| `life_science_editors_foundation` | Life Science Editors Foundation | `mixed` (low) | `review_or_curation_service` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
-| `life_science_editors` | Life Science Editors | `mixed` (low) | `review_or_curation_service` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
-| `the_unjournal` | The Unjournal | `mixed` (medium) | `review_or_curation_service` (high) | both | earliest_qualifying_evaluation | 2023–cutoff | partial_coverage |
-| `scienceopen_reviews` | ScienceOpen GmbH | `mixed` (medium) | `review_or_curation_service` (medium) | none | earliest_qualifying_evaluation | 2014–cutoff | not_machine_readable |
-| `octopus` | Octopus Publishing CIC with Jisc | `author_initiated` (high) | `core_publish_first` (high) | none | first_public_posting | 2022–cutoff | not_machine_readable |
-| `peeriodicals` | The PubPeer Foundation | `community_initiated` (medium) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2018–cutoff | not_machine_readable |
-| `digital_csic_review_module` | Spanish National Research Council (CSIC) | `author_initiated` (high) | `core_publish_first` (medium) | none | earliest_qualifying_evaluation | 2016–2018 | not_machine_readable |
-| `researchhub_funding_proposals` | ResearchHub Foundation with ResearchHub, Inc. | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
-| `screenit` | Automated Screening Working Group | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2020–2022 | not_machine_readable |
-| `episciences_published_review_reports` | CCSD (CNRS, Inria, INRAE) | `author_initiated` (medium) | `core_publish_first` (low) (provisional) | none | final_article | 2021–cutoff | not_machine_readable |
-| `the_scientific_review` | The Scientific Review | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
-| `rio_voluntary_review` | Pensoft Publishers | `author_initiated` (high) | `core_publish_first` (medium) | none | first_public_posting | 2015–cutoff | not_machine_readable |
-| `replication_research` | University of Münster (Münster Center for Open Science) with FORRT | `author_initiated` (high) | `hybrid_public_discussion` (medium) | none | final_article | 2025–cutoff | not_machine_readable |
-| `psicologica` | Spanish Society for Experimental Psychology (SEPEX) with the University of Valencia | `author_initiated` (high) | `hybrid_public_discussion` (medium) | none | final_article | 2022–cutoff | not_machine_readable |
-| `qed_science_the_one_percent` | QED Science | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
-| `sinai_immunology_review_project` | Precision Immunology Institute, Icahn School of Medicine at Mount Sinai | `community_initiated` (medium) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2020–2020 | not_machine_readable |
-| `preprint_club` | Preprint Club (cross-institutional journal club) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2020–cutoff | not_machine_readable |
-| `discrete_analysis` | Discrete Analysis | `author_initiated` (high) | `core_publish_first` (medium) | none | final_article | 2016–cutoff | not_machine_readable |
-| `llmxive_reviewed_preprints` | llmXive | `community_initiated` (medium) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
-| `xsci` | XSci | `author_initiated` (high) | `approval_threshold` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
-| `airaxiv` | AiraXiv | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
-| `cadernos_de_linguistica` | Associação Brasileira de Linguística (Abralin) | `author_initiated` (high) | `core_publish_first` (medium) | none | final_article | 2020–cutoff | not_machine_readable |
-| `orvium` | Orvium Labs, S.L.U. | `author_initiated` (medium) | `core_publish_first` (low) (provisional) | none | first_public_posting | 2020–cutoff | not_machine_readable |
-| `hydrosphere` | Tsinghua University Press | `author_initiated` (high) | `approval_threshold` (medium) | none | first_public_posting | 2024–cutoff | not_machine_readable |
-| `jnos` | Student Network for Open Science e. V. | `author_initiated` (high) | `core_publish_first` (medium) | none | first_public_posting | 2022–cutoff | not_machine_readable |
-| `mboc_preprint_highlights` | American Society for Cell Biology (ASCB) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2022–cutoff | not_machine_readable |
-| `journal_of_the_academy_of_public_health` | Real Clear Foundation | `author_initiated` (high) | `core_publish_first` (medium) (provisional) | none | first_public_posting | 2025–cutoff | not_machine_readable |
-| `bioverlay` | biOverlay (volunteer editorial team) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2018–2019 | not_machine_readable |
-| `the_winnower` | The Winnower | `author_initiated` (medium) | `core_publish_first` (medium) | none | first_public_posting | 2014–2016 | not_machine_readable |
-| `grassroots_journals` | Grassroots Journals | `community_initiated` (medium) | `review_or_curation_service` (low) (provisional) | none | earliest_qualifying_evaluation | 2018–2018 | not_machine_readable |
-| `error` | Psychology of Digitalisation Lab, University of Bern | `mixed` (medium) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2024–cutoff | not_machine_readable |
-| `faculty_opinions` | Faculty Opinions Ltd (H1) | `community_initiated` (high) | `review_or_curation_service` (high) | none | earliest_qualifying_evaluation | 2022–2024 | not_machine_readable |
-| `joss` | Open Journals (fiscal sponsor: NumFOCUS) | `author_initiated` (high) | `hybrid_public_discussion` (medium) | joss_catalogue | final_article | 2016–cutoff | machine_readable |
-| `wikijournal` | WikiJournal User Group | `author_initiated` (high) | `hybrid_public_discussion` (low) (provisional) | wikiversity | final_article | 2014–cutoff | machine_readable |
-| `ucl_open_environment` | UCL Press | `author_initiated` (high) | `hybrid_public_discussion` (high) | crossref | first_public_posting | 2019–cutoff | machine_readable |
-| `qualitative_criminology` | Journal of Qualitative Criminal Justice & Criminology | `author_initiated` (high) | `core_publish_first` (medium) | none | earliest_qualifying_evaluation | 2021–2022 | not_machine_readable |
+| `elife_reviewed_preprints` | eLife Sciences Publications Ltd | `author_initiated` (high) | `true`, `ratings` (high) | both | first_public_posting | 2022–cutoff | machine_readable |
+| `f1000research` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2013–cutoff | machine_readable |
+| `wellcome_open_research` | F1000 Research Ltd for Wellcome | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2016–cutoff | machine_readable |
+| `gates_open_research` | F1000 Research Ltd for the Gates Foundation | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2017–2024 | machine_readable |
+| `verixiv` | F1000 Research Ltd for the Gates Foundation | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2024–cutoff | machine_readable |
+| `open_research_europe` | CERN for the funders of Open Research Europe (since 2026-11-02; F1000 Research Ltd for the European Commission before) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
+| `hrb_open_research` | F1000 Research Ltd for the Health Research Board (Ireland) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2018–cutoff | machine_readable |
+| `stosunki_miedzynarodowe` | F1000 Research Ltd for the University of Warsaw (Faculty of Political Science and International Studies) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
+| `nuclear_science_technology_open_research` | F1000 Research Ltd for the American Nuclear Society | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2023–cutoff | machine_readable |
+| `digital_twin` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2021–2025 | machine_readable |
+| `molecular_psychology` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2022–cutoff | machine_readable |
+| `materials_open_research` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
+| `cobot` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2022–cutoff | machine_readable |
+| `bioethics_open_research` | F1000 Research Ltd (Taylor & Francis, with the American Journal of Bioethics) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2023–cutoff | machine_readable |
+| `nihr_open_research` | F1000 Research Ltd for the National Institute for Health and Care Research | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
+| `health_open_research` | F1000 Research Ltd with the Association of Medical Research Charities | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2019–cutoff | machine_readable |
+| `open_research_africa` | F1000 Research Ltd with the Science for Africa Foundation | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2018–cutoff | machine_readable |
+| `routledge_open_research` | F1000 Research Ltd / Routledge (Taylor & Francis) | `author_initiated` (medium) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2021–cutoff | machine_readable |
+| `meded_publish` | Association for Medical Education in Europe (AMEE); platform operated by F1000 since 2021 | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2016–cutoff | machine_readable |
+| `emerald_open_research` | Emerald Publishing (platform operated by F1000) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (medium) | crossref | first_public_posting | 2019–2023 | machine_readable |
+| `metaror` | Research on Research Institute (RoRI) and AIMOS | `author_initiated` (high) | `true`, `narrative` (high) | both | earliest_qualifying_evaluation | 2024–cutoff | machine_readable |
+| `pci_recommendations` | Peer Community In (non-profit association) | `author_initiated` (high) | `false`, `binary_editorial_decision` (high) | both | earliest_qualifying_evaluation | 2017–cutoff | machine_readable |
+| `scipost` | SciPost Foundation | `author_initiated` (high) | `true`, `binary_editorial_decision` (high) | crossref | final_article | 2016–cutoff | machine_readable |
+| `copernicus_interactive_public_peer_review` | Copernicus Publications (Copernicus GmbH) | `author_initiated` (high) | `true`, `binary_editorial_decision` (high) | crossref | first_public_posting | 2001–cutoff | machine_readable |
+| `jmirx_med` | JMIR Publications | `mixed` (medium) | `true`, `binary_editorial_decision` (medium) | crossref | final_article | 2020–cutoff | machine_readable |
+| `jmirx_bio` | JMIR Publications | `mixed` (medium) | `true`, `binary_editorial_decision` (medium) | crossref | final_article | 2023–cutoff | machine_readable |
+| `access_microbiology` | Microbiology Society | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | both | first_public_posting | run-derived–cutoff | machine_readable |
+| `review_commons` | Review Commons (EMBO and ASAPbio) | `author_initiated` (high) | `false`, `none` (high) | both | earliest_qualifying_evaluation | 2020–cutoff | machine_readable |
+| `peerref` | PeerRef | `author_initiated` (high) | `false`, `none` (high) | both | earliest_qualifying_evaluation | 2022–cutoff | partial_coverage |
+| `biophysics_colab` | Science Colab | `mixed` (low) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
+| `qeios_hosted_works` | Qeios Ltd | `author_initiated` (medium) | `true`, `binary_mechanistic_rule` (medium) | crossref | first_public_posting | 2019–cutoff | partial_coverage |
+| `qeios_external_works` | Qeios Ltd | `community_initiated` (medium) | `false`, `ratings` (high) | crossref | earliest_qualifying_evaluation | 2020–cutoff | partial_coverage |
+| `prereview` | PREreview (fiscally sponsored by Code for Science & Society) | `community_initiated` (medium) | `false`, `none` (medium) | sciety | earliest_qualifying_evaluation | 2019–cutoff | partial_coverage |
+| `prelights` | The Company of Biologists | `community_initiated` (high) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2018–cutoff | partial_coverage |
+| `rapid_reviews_infectious_diseases` | MIT Press | `community_initiated` (high) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2020–cutoff | machine_readable |
+| `arcadia_science` | Arcadia Science | `community_initiated` (high) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
+| `asapbio_crowd_review` | ASAPbio | `community_initiated` (medium) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
+| `asapbio_scielo_crowd_review` | ASAPbio with SciELO Preprints | `community_initiated` (medium) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
+| `ncrc` | Johns Hopkins Bloomberg School of Public Health | `community_initiated` (high) | `false`, `narrative` (high) | sciety | earliest_qualifying_evaluation | 2020–2022 | defunct |
+| `life_science_editors_foundation` | Life Science Editors Foundation | `mixed` (low) | `false`, `none` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
+| `life_science_editors` | Life Science Editors | `mixed` (low) | `false`, `narrative` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
+| `the_unjournal` | The Unjournal | `mixed` (medium) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2023–cutoff | partial_coverage |
+| `scienceopen_reviews` | ScienceOpen GmbH | `mixed` (medium) | `false`, `none` (medium) | none | earliest_qualifying_evaluation | 2014–cutoff | not_machine_readable |
+| `octopus` | Octopus Publishing CIC with Jisc | `author_initiated` (high) | `true`, `none` (high) | none | first_public_posting | 2022–cutoff | not_machine_readable |
+| `peeriodicals` | The PubPeer Foundation | `community_initiated` (medium) | `false`, `binary_editorial_decision` (high) | none | earliest_qualifying_evaluation | 2018–cutoff | not_machine_readable |
+| `digital_csic_review_module` | Spanish National Research Council (CSIC) | `author_initiated` (high) | `true`, `ratings` (medium) | none | earliest_qualifying_evaluation | 2016–2018 | not_machine_readable |
+| `researchhub_funding_proposals` | ResearchHub Foundation with ResearchHub, Inc. | `author_initiated` (medium) | `true`, `none` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `screenit` | Automated Screening Working Group | `community_initiated` (high) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2020–2022 | not_machine_readable |
+| `episciences_published_review_reports` | CCSD (CNRS, Inria, INRAE) | `author_initiated` (medium) | `true`, `binary_editorial_decision` (low) (provisional) | none | final_article | 2021–cutoff | not_machine_readable |
+| `the_scientific_review` | The Scientific Review | `author_initiated` (medium) | `true`, `none` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
+| `rio_voluntary_review` | Pensoft Publishers | `author_initiated` (high) | `true`, `none` (medium) | none | first_public_posting | 2015–cutoff | not_machine_readable |
+| `replication_research` | University of Münster (Münster Center for Open Science) with FORRT | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2025–cutoff | not_machine_readable |
+| `psicologica` | Spanish Society for Experimental Psychology (SEPEX) with the University of Valencia | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2022–cutoff | not_machine_readable |
+| `qed_science_the_one_percent` | QED Science | `community_initiated` (high) | `false`, `narrative` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
+| `sinai_immunology_review_project` | Precision Immunology Institute, Icahn School of Medicine at Mount Sinai | `community_initiated` (medium) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2020–2020 | not_machine_readable |
+| `preprint_club` | Preprint Club (cross-institutional journal club) | `community_initiated` (high) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2020–cutoff | not_machine_readable |
+| `discrete_analysis` | Discrete Analysis | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2016–cutoff | not_machine_readable |
+| `llmxive_reviewed_preprints` | llmXive | `community_initiated` (medium) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
+| `xsci` | XSci | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
+| `airaxiv` | AiraXiv | `author_initiated` (medium) | `true`, `narrative` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `cadernos_de_linguistica` | Associação Brasileira de Linguística (Abralin) | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2020–cutoff | not_machine_readable |
+| `orvium` | Orvium Labs, S.L.U. | `author_initiated` (medium) | `true`, `unknown` (low) (provisional) | none | first_public_posting | 2020–cutoff | not_machine_readable |
+| `hydrosphere` | Tsinghua University Press | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (medium) | none | first_public_posting | 2024–cutoff | not_machine_readable |
+| `jnos` | Student Network for Open Science e. V. | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | first_public_posting | 2022–cutoff | not_machine_readable |
+| `mboc_preprint_highlights` | American Society for Cell Biology (ASCB) | `community_initiated` (high) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2022–cutoff | not_machine_readable |
+| `journal_of_the_academy_of_public_health` | Real Clear Foundation | `author_initiated` (high) | `true`, `none` (medium) (provisional) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `bioverlay` | biOverlay (volunteer editorial team) | `community_initiated` (high) | `false`, `narrative` (high) | none | earliest_qualifying_evaluation | 2018–2019 | not_machine_readable |
+| `the_winnower` | The Winnower | `author_initiated` (medium) | `true`, `ratings` (medium) | none | first_public_posting | 2014–2016 | not_machine_readable |
+| `grassroots_journals` | Grassroots Journals | `community_initiated` (medium) | `false`, `none` (low) (provisional) | none | earliest_qualifying_evaluation | 2018–2018 | not_machine_readable |
+| `error` | Psychology of Digitalisation Lab, University of Bern | `mixed` (medium) | `false`, `ratings` (high) | none | earliest_qualifying_evaluation | 2024–cutoff | not_machine_readable |
+| `faculty_opinions` | Faculty Opinions Ltd (H1) | `community_initiated` (high) | `false`, `ratings` (high) | none | earliest_qualifying_evaluation | 2022–2024 | not_machine_readable |
+| `joss` | Open Journals (fiscal sponsor: NumFOCUS) | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | joss_catalogue | final_article | 2016–cutoff | machine_readable |
+| `wikijournal` | WikiJournal User Group | `author_initiated` (high) | `true`, `binary_editorial_decision` (low) (provisional) | wikiversity | final_article | 2014–cutoff | machine_readable |
+| `ucl_open_environment` | UCL Press | `author_initiated` (high) | `true`, `binary_editorial_decision` (high) | crossref | first_public_posting | 2019–cutoff | machine_readable |
+| `qualitative_criminology` | Journal of Qualitative Criminal Justice & Criminology | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | earliest_qualifying_evaluation | 2021–2022 | not_machine_readable |
 
 Coverage "cutoff" means an open series ending at `analysis_cutoff_date`
 (`config/run.yaml`). `partial_coverage` and `defunct` explain why a row's

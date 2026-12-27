@@ -18,7 +18,6 @@
 register_meta:
   verified_on_default: "2026-10-20"
   initiation_classes: [author_initiated, community_initiated, mixed]
-  prc_configurations: [core_publish_first, approval_threshold, hybrid_public_discussion, review_or_curation_service]
   prc_roles: [integrated_platform, review_service, curation_service, overlay_journal]
   data_sources: [crossref, sciety, both, joss_catalogue, wikiversity, none]
   register_statuses: [quantified, register_only]
@@ -63,7 +62,6 @@ platforms:
       bioRxiv/medRxiv preprint); eLife selects a subset of submissions for
       review and invites reviewers. No route by which the service selects
       works that were not submitted.
-    prc_configuration: core_publish_first
     configuration_confidence: high
     configuration_note: >-
       No accept/reject decision after peer review: every reviewed article is
@@ -145,7 +143,6 @@ platforms:
       Authors submit; after prepublication checks the article is published
       with status "Awaiting Peer Review" and reviewers are invited for the
       submitted article only.
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: >-
       Reviewers assign Approved / Approved with Reservations / Not Approved;
@@ -219,7 +216,6 @@ platforms:
       Funder platform operated with the F1000 model: author submission,
       publication before invited open peer review. Own website could not be
       parsed on verified_on; the model is stated on the operator's venue page.
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: >-
       F1000 approval statuses and indexing threshold apply.
@@ -286,7 +282,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       Author submission; publication before invited open peer review.
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: >-
       Public approval statuses and an indexing threshold characterise this
@@ -352,7 +347,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Authors submit preprints; invited public review follows posting."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: >-
       The Gates Open Research workflow describes a passed-peer-review
@@ -445,7 +439,6 @@ platforms:
       parsed on 2026-10-20; the model is stated on the operator's venue page.
       Since 2026-11-02 the platform is hosted and operated by CERN; the
       harvest of 2026-11-02 covers the period before that date.
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Publish, Review, Curate model, stated by the platform. Since 2 November 2026 the platform runs on OJS and is operated by CERN (before: F1000). Reviewers assign Approved / Revisions requested / Not approved; an article passes peer review with two Approved, or two Revision requested and one Approved, and is then indexed."
     provisional: false
@@ -525,7 +518,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -586,7 +578,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -648,7 +639,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -715,7 +705,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -782,7 +771,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -843,7 +831,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -906,7 +893,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -968,7 +954,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
     provisional: false
@@ -1028,7 +1013,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: "Articles are published before peer review; expert reviewers are invited after publication."
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Reviewers select Approved / Approved with Reservations / Not Approved; names and affiliations published."
     provisional: false
@@ -1095,7 +1079,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       F1000 model: author submission followed by public peer review.
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: F1000 approval statuses and indexing threshold apply.
     provisional: false
@@ -1160,7 +1143,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       F1000 model: author submission followed by public peer review.
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: F1000 approval statuses and indexing threshold apply.
     provisional: false
@@ -1224,7 +1206,6 @@ platforms:
       F1000 model for humanities and social sciences, listed among F1000
       publishing venues. Own website could not be parsed on verified_on; the
       classification rests on the operator's venue page and is to be confirmed.
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: "Reviewers assign Approved / Approved with Reservations / Not Approved; articles with two Approved, or two Approved with Reservations and one Approved, pass peer review and are indexed. Confirmed on the platform's How it Works page (read 26 December 2026). The version awaiting review is called a preprint by the platform."
     provisional: false
@@ -1289,7 +1270,6 @@ platforms:
       Authors submit; all in-scope articles meeting formal criteria are
       published and then reviewed openly post-publication (AMEE platform
       2016-2021; F1000 platform from November 2021).
-    prc_configuration: approval_threshold
     configuration_confidence: high
     configuration_note: >-
       Articles receiving good ratings / recommended status from reviewers are
@@ -1371,7 +1351,6 @@ platforms:
     classification_note: >-
       F1000 model for social sciences (publish-first, invited open peer
       review after publication). Launched February 2019.
-    prc_configuration: approval_threshold
     configuration_confidence: medium
     configuration_note: >-
       The platform site describes invited open post-publication review but
@@ -1482,7 +1461,6 @@ platforms:
       repository; the platform organises open review and posts an editorial
       assessment. No documented route by which editors select unsolicited
       works.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: "Test for publishes_work: the service presents the work as its own publication, with a DOI of the service. MetaROR requires prior deposit on an external preprint server or repository; it then shows the full text on a page of its own with a versioned MetaROR DOI (10.70744/MetaROR.<id>.<version>, 'Published at MetaROR') and a link to the original deposit, hence publishes_work=true, as for eLife Reviewed Preprints. Open review reports and an editorial assessment summarising strengths and weaknesses; no accept/reject decision. Partner journals may reuse the reports. The statement of D-070 that MetaROR does not host the work is superseded."
     provisional: false
@@ -1562,7 +1540,6 @@ platforms:
     classification_note: >-
       Authors submit preprints to a thematic PCI and suggest recommenders;
       recommenders handle submitted preprints only.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Service operating on preprints hosted elsewhere. For recommended
@@ -1649,7 +1626,6 @@ platforms:
       Editor-in-charge is assigned a public Submission Page opens for invited
       and contributed reports, comments and author replies. Authors' ability
       to suggest or exclude referees is a variation of author submission.
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: high
     configuration_note: >-
       Public refereeing followed by a binding publish-or-reject vote of the
@@ -1738,7 +1714,6 @@ platforms:
       posted as a discussion preprint (journal discussion forum before 2025,
       EGUsphere for all EGU journals from 1 January 2025) and undergoes
       interactive public discussion.
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: high
     configuration_note: >-
       Referee comments (anonymous or attributed), community comments and
@@ -2249,7 +2224,6 @@ platforms:
       prospecting"), and authors self-nominate existing preprints through a
       submission form. The relative share of the two routes is not published,
       hence medium confidence.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: "Overlay journal on medRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review, which distinguishes it from Copernicus and SciPost. D-016 rules on the row as an overlay journal (medium): no public discussion precedes the decision. The ruling does not imply absence of an editorial acceptance decision."
     provisional: false
@@ -2328,7 +2302,6 @@ platforms:
       of preprints with conditional offers, and author self-nomination of
       an existing preprint. The relative share of the two routes is not
       published, hence medium confidence.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: "Overlay journal on bioRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review. D-016 (overlay-journal ruling, applied to JMIRx Med) and D-072 apply to this row on the same grounds (medium)."
     provisional: false
@@ -2411,7 +2384,6 @@ platforms:
       Authors submit; after automated checks the article is posted publicly
       as a preprint with a DOI and then assigned to an editor for transparent
       peer review.
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: medium
     configuration_note: >-
       Preprint posted before review; reviewer reports, editor decision and
@@ -2537,7 +2509,6 @@ platforms:
       Authors submit manuscripts (preprint on bioRxiv/medRxiv required since
       1 July 2023); professional editors invite reviewers. No selection route
       for unsolicited works.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Journal-independent review of preprints hosted elsewhere; reviews and
@@ -2631,7 +2602,6 @@ platforms:
     classification_note: >-
       Authors seek journal-independent peer review of their outputs; the
       platform organises review and publishes reports.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Service on preprints hosted elsewhere. The website is online without a
@@ -2709,7 +2679,6 @@ platforms:
       contact the service for advice on their preprint. Author consent is a
       prerequisite, which departs from pure community initiation; the share of
       author-requested versus curator-identified preprints is not documented.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Consolidated reports and endorsements are appended to preprints hosted
@@ -2791,7 +2760,6 @@ platforms:
       the platform then invites reviewers (including automated invitation) and
       admits volunteered reviews. Spontaneous reviewers do not make the class
       mixed.
-    prc_configuration: approval_threshold
     configuration_confidence: medium
     configuration_note: >-
       The optional Version-of-Record step requires at least 4 reviews with
@@ -2865,7 +2833,6 @@ platforms:
       and were selected by the platform or its reviewers; the selection
       mechanism is not documented on the current website. Activity is
       concentrated in 2021-2022.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: "Public reviews of works hosted outside 10.32388 (preprints on bioRxiv, medRxiv, Research Square, Preprints.org and published journal articles), i.e. reviewed works in general, not only preprints. Registration of external reviews in Crossref largely ceased after 2022 (partial_coverage). Reviews carry star ratings from 1 to 5 (overall, clarity, novelty, impact)."
     provisional: false
@@ -2933,7 +2900,6 @@ platforms:
       still self-select), so initiation remains with the community; the
       existence of the request route lowers confidence to medium.
       D-018 confirms community_initiated.
-    prc_configuration: review_or_curation_service
     configuration_confidence: medium
     configuration_note: >-
       Community reviews of preprints hosted elsewhere, archived in a Zenodo
@@ -3004,7 +2970,6 @@ platforms:
       A community of early-career researchers (preLighters) selects,
       highlights and comments on preprints of interest; no author submission
       route is documented.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Highlight posts (summary, reasons for selection, significance) on
@@ -3071,7 +3036,6 @@ platforms:
       identify time-sensitive preprints on medRxiv, bioRxiv, SSRN and other
       servers and solicit rapid reviews; no author submission route is
       documented.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Reviews with a Strength of Evidence rating are published online and
@@ -3160,7 +3124,6 @@ platforms:
       modular comments; reviewers are self-nominated and reviews are
       requested by non-authors. Sciety shows evaluation activity through
       October 2026, so the service is recorded as active.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: "Public, signed comments on preprints hosted elsewhere; no decision or rating."
     provisional: false
@@ -3225,7 +3188,6 @@ platforms:
       before posting is not stated on the programme page, hence medium
       confidence. From 2024 the activity was handed to independently run
       crowd leads; current status is recorded as dormant pending confirmation.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Synthesised crowd reviews posted publicly on PREreview (so the same
@@ -3290,7 +3252,6 @@ platforms:
       Portuguese-language crowd review of infectious-disease preprints on
       SciELO Preprints, organised in the same way as the ASAPbio crowd review;
       separate Sciety group, therefore a separate observation series.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: "Synthesised crowd reviews of preprints hosted on SciELO Preprints."
     provisional: false
@@ -3354,7 +3315,6 @@ platforms:
       Expert teams curated and assessed emerging SARS-CoV-2 research
       (preprints and papers) selected for public-health relevance and
       attention; no author route. Weekly updates stopped on 7 January 2022.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: "Curated evidence summaries and assessments of works hosted elsewhere."
     provisional: false
@@ -3419,7 +3379,6 @@ platforms:
       self-nomination or the service. The foundation's own site could not be
       read (robots restriction), so the classification rests on secondary
       evidence. D-020 approves inclusion and mixed (low).
-    prc_configuration: review_or_curation_service
     configuration_confidence: medium
     configuration_note: "Signed editorial-style assessments of preprints hosted elsewhere; no decision."
     provisional: false
@@ -3482,7 +3441,6 @@ platforms:
       editors; Sciety lists reviews requested by authors and non-authors.
       Whether assessments are a paid author service or community-selected is
       not stated; D-020 approves inclusion and mixed (low).
-    prc_configuration: review_or_curation_service
     configuration_confidence: medium
     configuration_note: "Signed editorial assessments of preprints hosted elsewhere; no decision."
     provisional: false
@@ -3549,7 +3507,6 @@ platforms:
       platform and also accepts suggestions and submissions of authors' own
       work through documented forms; both routes are described, the share of
       each is not published.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Paid, journal-independent public evaluations with quantitative ratings,
@@ -3638,7 +3595,6 @@ platforms:
       article (community route); authors may also invite reviewers for their
       own manuscripts without limit (documented author route). The share of
       each route is not published.
-    prc_configuration: review_or_curation_service
     configuration_confidence: medium
     configuration_note: >-
       Reviews and ratings refer to already-published articles and preprints
@@ -3709,7 +3665,6 @@ platforms:
       Authors publish their own units on the platform; reviews are written by
       other users after publication. Entry of the work is by author
       publication only.
-    prc_configuration: core_publish_first
     configuration_confidence: high
     configuration_note: >-
       Publication is immediate, reviews are public and linked, and no
@@ -3780,7 +3735,6 @@ platforms:
       suggestions by other researchers including the authors; the suggestion
       route is not documented as a distinct evaluation-producing submission
       route, so the class stays community_initiated below high confidence.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Selection, solicited public reviews (signed or anonymous) and published
@@ -3861,7 +3815,6 @@ platforms:
       reviewers ("reviews are conducted at the invitation of the authors").
       The 2016 FAQ also lets an administrator or an authorised user send the
       invitation; the row is limited to reviews outside journals.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: "The work is public in the repository before review and reviews are open. The library of CSIC describes the module as separate from editorial services. Medium: no source states in so many words that no decision on the work follows. Reviews carry scores; the reputation of the reviewed work is a weighted aggregate of the review ratings, shown on a scale of 100 with a colour symbol."
     provisional: false
@@ -3955,7 +3908,6 @@ platforms:
       proposals that receive reviews is not documented (3 of 10 proposals
       opened on 2026-11-19 had no review; the ten are not a sample of the
       programme).
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       The proposal is public before review; reviews are public and signed and
@@ -4042,7 +3994,6 @@ platforms:
     classification_note: >-
       The group screens preprints on its own initiative; reviews are requested
       by non-authors.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Screening reports refer to preprints hosted elsewhere; no decision is
@@ -4130,7 +4081,6 @@ platforms:
     classification_note: >-
       Authors deposit the manuscript in an open archive and submit it to the
       journal themselves.
-    prc_configuration: core_publish_first
     configuration_confidence: low
     configuration_note: >-
       Overlay journals: the preprint is public before review; acceptance is an
@@ -4229,7 +4179,6 @@ platforms:
       any time, without invitation. Medium: works published elsewhere and
       imported by users can also be reviewed, a possible second entry route
       whose share is not documented.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       The platform states that it replaces the accept/reject decision with
@@ -4330,7 +4279,6 @@ platforms:
     classification_note: >-
       Works enter by author submission only; who writes the
       post-publication reviews does not change the class.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       Under the rules of the journal, articles of these types are open to
@@ -4418,7 +4366,6 @@ platforms:
     classification_note: >-
       Authors submit manuscripts that are available as preprints; reviewers
       are invited by the handling editor and others may join the review.
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: medium
     configuration_note: >-
       After each round the full reviews and the decision of the editor are
@@ -4504,7 +4451,6 @@ platforms:
       Authors submit to the journal; all manuscripts that pass the initial
       screening are posted as preprints in the repository by the journal;
       reviewers are invited by the handling editor.
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: medium
     configuration_note: >-
       Public, signed reviews are released during the review, before the
@@ -4582,7 +4528,6 @@ platforms:
     classification_note: >-
       The service scored a near-complete year of bioRxiv preprints; no author
       submission route applies to the catalogue.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       The service neither hosts the preprints nor takes publication decisions.
@@ -4657,7 +4602,6 @@ platforms:
       submission route is described. Medium: the workflow is documented in the
       project's own article and repository, not on a project website (domain
       does not resolve).
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Reviews of preprints hosted on bioRxiv and medRxiv; the project neither
@@ -4743,7 +4687,6 @@ platforms:
     classification_note: >-
       The presenting member selects an already-public preprint; no author
       submission route is described.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Two preprints a week are scored on three scales from 1 to 5; the
@@ -4821,7 +4764,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       Authors submit their arXiv preprint to the journal.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       Row-specific ruling after D-016 and D-082: the preprint is public
@@ -4897,7 +4839,6 @@ platforms:
     classification_note: >-
       Any user, including an author, may submit a paper; a daily job submits
       the most upvoted papers of a public feed.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       The service neither hosts the preprints nor takes publication decisions.
@@ -4964,7 +4905,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       Authors post their own work on the platform.
-    prc_configuration: approval_threshold
     configuration_confidence: medium
     configuration_note: >-
       Public Peer-Certified status with the number of endorsing reviewers.
@@ -5044,7 +4984,6 @@ platforms:
     classification_confidence: medium
     classification_note: >-
       Authors post their own papers on the platform.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       The AI evaluation is not a publication decision: a paper scored 2.7
@@ -5114,7 +5053,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       Authors submit the manuscript and give the DOI of its preprint.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       The preprint is public before review. With an accepted article the
@@ -5195,7 +5133,6 @@ platforms:
     classification_confidence: medium
     classification_note: >-
       Authors deposit a work in a community, which organises its review.
-    prc_configuration: core_publish_first
     configuration_confidence: low
     configuration_note: >-
       In the communities read the deposit is public before review and the
@@ -5267,7 +5204,6 @@ platforms:
     classification_note: >-
       Authors submit; reviewers are invited after the work is published on
       the journal site.
-    prc_configuration: approval_threshold
     configuration_confidence: medium
     configuration_note: >-
       Each version of a work is public with a DOI; each review, checked by
@@ -5340,7 +5276,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       Authors submit; the editors organise the review.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       Submissions are posted as preprints after an initial selection;
@@ -5416,7 +5351,6 @@ platforms:
     classification_note: >-
       The editors choose the preprints; authors cannot submit a preprint
       for a highlight.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Short signed commentaries on preprints hosted elsewhere; the journal
@@ -5488,7 +5422,6 @@ platforms:
     classification_confidence: high
     classification_note: >-
       Authors submit; the journal invites the reviewers.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       Row-specific ruling of 2026-11-23, provisional. The journal allows a
@@ -5576,7 +5509,6 @@ platforms:
       Associate editors selected the works on their own initiative; the site
       states that there is no way to submit work for review and that authors
       do not know that a paper has been selected.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Reviews and editor summaries refer to works hosted elsewhere; the
@@ -5663,7 +5595,6 @@ platforms:
       were self-nominated registered users. A second route, invited journal
       clubs publishing reviews of external works, is described in the model
       note and not classified separately.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: "The work was public on the platform before any review, and reviews stayed open for the life of the paper; no decision on acceptance by editors is described on the pages read. Requirements for reviewers were not found. Reviews carry four rating fields (originality of work, quality of writing, quality of figures, confidence in paper), seen on archived article pages of June 2014; the values are graphics and were not read. The launch announcement says a DOI is given to the final paper after revision by the authors, not at first posting. An archived catalogue listing names a binary decision without saying what it is."
     provisional: false
@@ -5755,7 +5686,6 @@ platforms:
       comments of a page, which is not described as a separate route producing
       an evaluation, so the class stays community_initiated below high
       confidence.
-    prc_configuration: review_or_curation_service
     configuration_confidence: low
     configuration_note: >-
       Assessments refer to works published elsewhere; the journal publishes no
@@ -5851,7 +5781,6 @@ platforms:
       accepted by contacting the project and self-nominations are expressly
       encouraged. Both routes are described on the page for authors; the share
       of each is not published.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: "Reports, author responses and decisions refer to works published elsewhere; the project publishes no papers. The decision grades the errors found (minor, moderate or major) and may recommend a correction; it is not a decision to accept or reject the work. The decision uses fixed categories of error severity and is recorded as ratings."
     provisional: false
@@ -5967,7 +5896,6 @@ platforms:
       describe no submission of articles by authors. The catalogue card of
       2019 names authors as those who request the review; this was not
       confirmed.
-    prc_configuration: review_or_curation_service
     configuration_confidence: high
     configuration_note: >-
       Recommendations refer to works published elsewhere, and the service
@@ -6084,7 +6012,6 @@ platforms:
     classification_note: >-
       Authors submit through the form of the journal; the editor invites the
       reviewers. The journal does not select works on its own initiative.
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: medium
     configuration_note: >-
       The journal hosts no manuscript before acceptance, takes a decision and
@@ -6226,7 +6153,6 @@ platforms:
       board invite external reviewers. Editors may also invite a submission.
       Comments of other users of the wiki supplement the invited reviews and
       are not counted as reviews.
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: low
     configuration_note: >-
       Row-specific ruling of 2026-11-26, provisional. Reviews are posted on
@@ -6361,7 +6287,6 @@ platforms:
     initiation_class: author_initiated
     classification_confidence: high
     classification_note: null
-    prc_configuration: hybrid_public_discussion
     configuration_confidence: high
     configuration_note: null
     provisional: false
@@ -6460,7 +6385,6 @@ platforms:
       obtained up to three referees. The editorial also speaks of open
       participation in review by the wider community; whether any review
       came from a person not invited by the journal was not established.
-    prc_configuration: core_publish_first
     configuration_confidence: medium
     configuration_note: >-
       The preprint was public on an archive run by another organisation

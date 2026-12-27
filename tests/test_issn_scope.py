@@ -67,7 +67,7 @@ def test_register_rows():
     assert bio["extraction_selector"]["crossref"]["record_types"] == ["journal-article"]
     assert (bio["extraction_selector"]["crossref"]["companion_title_regex"]
             == med["extraction_selector"]["crossref"]["companion_title_regex"])
-    for key in ("organisation_id", "initiation_class", "prc_configuration", "prc_role", "counting_event",
+    for key in ("organisation_id", "initiation_class", "prc_role", "counting_event",
                 "editorial_decision_observed", "review_disclosure_timing", "data_source"):
         assert bio[key] == med[key], key
     assert bio["launch_year"] == bio["coverage_start_year"] == 2023
