@@ -12,8 +12,8 @@ organised as observation series per register row and year.
 
 The dataset answers five questions: how many unique research works per year
 flow through each machine-readable PRC platform; how volumes compare between
-author-initiated, community-initiated and mixed evaluation; how they compare
-how the rows are described by two workflow features; which PRC services are verifiable but not
+author-initiated, community-initiated and mixed evaluation; how the rows are
+described by two workflow features; which PRC services are verifiable but not
 quantifiable from the sources read; and which transparency features each
 platform exhibits. See `docs/analysis_plan.md`.
 
@@ -467,11 +467,7 @@ integrity of the data.
 
 ## Related publications
 
-The PRC definition follows Corker, Waltman and Coates (2024). The treatment
-of workflow configuration as a separate axis follows Kochetkov (2026),
-Learned Publishing, 39(2), e2046, https://doi.org/10.1002/leap.2046, which I
-wrote as the conceptual companion to this dataset; the operational
-definitions used here are specific to the dataset.
+The PRC definition follows Corker, Waltman and Coates (2024).
 
 ## Limitations
 
@@ -528,7 +524,8 @@ discussion for individually verified journals. Full statement:
    2026-11; see `docs/limitations.md`, "Group tables sum series with
    different counting events").
 9. Denominators for adoption claims: a stated reference population (all
-   series, series active in a year, series of one configuration, or works
+   series, series active in a year, series with one value of
+   `evaluation_outcome`, or works
    of a discipline) before any statement about PRC adoption, with a
    sensitivity check separating longstanding discussion journals from
    evaluation services launched after 2019 (external review 2026-11).

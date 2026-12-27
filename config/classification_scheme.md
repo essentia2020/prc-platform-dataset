@@ -151,6 +151,8 @@ the confidence in, and the grounds for, the two features of the row.
 `evaluation_mode` (D-079) is unchanged; rows with automated evaluation belong
 to no cell of the axis.
 
+Decision rules applied in this release:
+
 - SciPost counts final articles. Copernicus counts discussion preprints
   entering public discussion for hand-verified journals; rejected discussion
   preprints are not categorically invisible in that series.
@@ -258,7 +260,9 @@ if both concepts are collected and approved by an explicit user ruling.
 
 Every `medium` or `low` assignment has a reason in `classification_note` or
 `configuration_note` and an entry in `docs/decisions.md`. An approved
-assignment retains that confidence without remaining provisional.
+assignment retains that confidence without remaining provisional. A ruling
+made conditionally keeps `provisional: true` until its stated check is made
+(D-091).
 
 ## Controlled vocabularies
 
@@ -275,6 +279,3 @@ text (the country of the operating legal entity).
 Corker, K. S., Waltman, L., & Coates, J. (2024). Understanding the
 Publish-Review-Curate (PRC) Model of Scholarly Communication. MetaArXiv.
 https://doi.org/10.31222/osf.io/h7swt
-
-Kochetkov, D. (2026). Peer Review at the Crossroads. Learned Publishing,
-39(2), e2046. https://doi.org/10.1002/leap.2046
