@@ -4493,3 +4493,35 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   practice seen in the three pages is selection with commentary; the
   accept or reject decision is taken from the rules, which
   is why `configuration_confidence` goes from `high` to `medium`.
+
+## D-111: Cobot: closure
+
+- **Date:** 2026-12-27
+- **Status:** decided; applied 2026-12-27
+- decided_by: researcher
+- **Question:** The register holds `cobot` with `status = dormant`
+  (D-052): no new article since 2025 and no continuation found. On
+  2026-12-27 every page of the venue site carries a banner stating that
+  the site is no longer accepting submissions and pointing to a journal.
+  Which status and which end year does the row take?
+- **Options considered:** (a) `status = closed`, `coverage_end_year`
+  left empty with the statement "closure date not stated" in
+  `model_note`, as for `molecular_psychology` (D-071); (b) `status =
+  closed` with `coverage_end_year = 2025`, the year of the last issued
+  article; (c) leave `dormant`.
+- **Decision:** (a). `status: closed`; `coverage_end_year` stays empty;
+  `model_note` gains the statement required for a closed row without an
+  end year. The axis values and the confidence stay.
+- **Evidence:** files of the evidence folder, row `cobot`.
+  1. Rules page https://collaborative-robot.org/about, saved 2026-12-27
+     (file `cobot__20261227__03.pdf`, p. 1): banner "no longer accepting
+     submissions. To submit to this journal, please click here."; the
+     target of the link is not in the saved file and no date is given.
+  2. Register, `model_note` of the row (D-052): last new submission
+     2024-11-18, last issued 2025-04-10.
+- **Consequences:** one row changes in `config/platforms.csv` and
+  `config/platforms.yaml`; counts by status in the documentation change
+  by one (`dormant` minus one, `closed` plus one). `coverage_start_year`
+  and `coverage_end_year` are unchanged, so the series stays open to the
+  cutoff under the D-024 convention. The journal the banner points to
+  was not identified; whether it continues the venue is not established.

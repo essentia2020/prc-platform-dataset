@@ -881,11 +881,10 @@ platforms:
     organisation_id: f1000
     organisation_name: "F1000 Research Ltd (Taylor & Francis)"
     prc_role: integrated_platform
-    status: dormant
+    status: closed
     launch_year: 2022
     model_since: 2022
-    model_note: >-
-      D-052: F1000-hosted venue; 42 journal-article records 2022–2025 (last new submission 2024-11-18, last issued 2025-04-10), all still owned under 10.12688. Dormant: not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned journal-article record under ISSN 2752-5813); confirmed against Crossref and the venue site on 2026-10-27. 28 of the 10.21956/cobot review records are owned under prefix 10.1080 (member 301; confirmed on 10.21956/cobot.18994.r28390) and 28 further peer-review records exist under 10.1080/27525813.*; 10.1080 owns 215 peer-review records in total, so it is walked as a second review prefix.
+    model_note: "D-052: F1000-hosted venue; 42 journal-article records 2022–2025 (last new submission 2024-11-18, last issued 2025-04-10), all still owned under 10.12688. Dormant: not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned journal-article record under ISSN 2752-5813); confirmed against Crossref and the venue site on 2026-10-27. 28 of the 10.21956/cobot review records are owned under prefix 10.1080 (member 301; confirmed on 10.21956/cobot.18994.r28390) and 28 further peer-review records exist under 10.1080/27525813.*; 10.1080 owns 215 peer-review records in total, so it is walked as a second review prefix. D-111: the venue site carries a banner on every page stating that the site is no longer accepting submissions (https://collaborative-robot.org/about, read 2026-12-27); closure date not stated; open series to the cutoff under the D-024 convention."
     coverage_start_year: 2022
     coverage_end_year: null
     discipline_scope: physical_sciences
