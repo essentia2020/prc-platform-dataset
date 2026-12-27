@@ -182,7 +182,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `the_unjournal` | The Unjournal | `mixed` (medium) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2023–cutoff | partial_coverage |
 | `scienceopen_reviews` | ScienceOpen GmbH | `mixed` (medium) | `false`, `none` (medium) | none | earliest_qualifying_evaluation | 2014–cutoff | not_machine_readable |
 | `octopus` | Octopus Publishing CIC with Jisc | `author_initiated` (high) | `true`, `none` (high) | none | first_public_posting | 2022–cutoff | not_machine_readable |
-| `peeriodicals` | The PubPeer Foundation | `community_initiated` (medium) | `false`, `binary_editorial_decision` (high) | none | earliest_qualifying_evaluation | 2018–cutoff | not_machine_readable |
+| `peeriodicals` | The PubPeer Foundation | `community_initiated` (medium) | `false`, `binary_editorial_decision` (medium) | none | earliest_qualifying_evaluation | 2018–2026 | not_machine_readable |
 | `digital_csic_review_module` | Spanish National Research Council (CSIC) | `author_initiated` (high) | `true`, `ratings` (medium) | none | earliest_qualifying_evaluation | 2016–2018 | not_machine_readable |
 | `researchhub_funding_proposals` | ResearchHub Foundation with ResearchHub, Inc. | `author_initiated` (medium) | `true`, `none` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
 | `screenit` | Automated Screening Working Group | `community_initiated` (high) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2020–2022 | not_machine_readable |

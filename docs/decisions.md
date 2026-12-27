@@ -4448,3 +4448,48 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   service that it publishes the work, or by a DOI of the service registered
   for the work. Where the two disagree, the DOI has priority. The
   applications listed above are unchanged.
+
+## D-110: Peeriodicals: closure
+
+- **Date:** 2026-12-27
+- **Status:** decided; applied 2026-12-27
+- decided_by: researcher
+- **Question:** The register holds `peeriodicals` with `status = active`
+  and no `coverage_end_year`. The pages served at the addresses of the
+  service on 2026-12-25 are a section "Reading lists" of PubPeer; they
+  state that Peeriodicals has closed, that its 137 lists are kept as a
+  static archive and that lists can be neither edited nor created. Which
+  status and which end year does the row take?
+- **Options considered:** (a) `status = closed`, `coverage_end_year =
+  2026`, the year in which the closure notice appeared; (a2) the same
+  with `coverage_end_year = 2025`, the year of the last update shown; (b) `status = dormant`, because the notice
+  says that lists cannot be created "yet"; (c) leave `active` until the
+  operator states a date.
+- **Decision:** (a). `status: closed`, `coverage_end_year:
+  2026`; `configuration_confidence: medium`. The axis values stay: `publishes_work = false`,
+  `review_outcome = binary_editorial_decision`, `evaluation_mode =
+  human`; they describe the service while it ran.
+- **Evidence:** files of the evidence folder, row `peeriodicals`.
+  1. Home page and the address `/about`, saved 2026-12-25 (files 01 and
+     02, identical text): closure notice; archive copies of 2026-12-26.
+  2. About page in an archived copy of 2023-12-03 (file 04): editors
+     select existing papers and preprints, may accept or reject, and a
+     justified decision is published; "except publication itself".
+  3. Three archived publication pages of 2021-02-14, 2021-03-11 and
+     2023-06-01 (files 05, 07, 06): a selected paper with the published
+     commentary of an editor; no accept or reject label and no solicited
+     review on these pages.
+  4. Archived copies of the home page: the copies of 2025-08-19,
+     2025-09-11, 2026-01-13 and 2026-04-07 (files 11, 10, 09, 08) show
+     the service running, with no notice; the most recent update of a
+     peeriodical shown in all four is 19 August 2025. The first page
+     with the notice is the one saved on 2026-12-25.
+- **Consequences:** one row changes in `config/platforms.csv` and
+  `config/platforms.yaml`; counts by status in the documentation change
+  by one (`active` minus one, `closed` plus one). The closure is dated
+  to an interval, 7 April to 25 December 2026, not to a day: the
+  operator states no date. No peeriodical shows an update after
+  19 August 2025. The
+  practice seen in the three pages is selection with commentary; the
+  accept or reject decision is taken from the rules, which
+  is why `configuration_confidence` goes from `high` to `medium`.
