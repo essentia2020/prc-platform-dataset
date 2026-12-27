@@ -3,7 +3,7 @@
 Numbered record of every design, classification and process decision. 
 Each entry states the date, the question, the options considered, the 
 decision, the evidence URL(s) and who decided. Every entry, D-001 through 
-D-107 and Q-1 through Q-5, carries decided_by: researcher. D-027 through
+D-109 and Q-1 through Q-5, carries decided_by: researcher. D-027 through
 D-031 document preparation choices; D-032 through D-035 record the decisions 
 on extraction, 2026-10-20, and govern their implementation; D-036 through D-041 
 record the decisions on normalisation, analysis and reporting, 2026-10-20; D-042 
@@ -68,6 +68,10 @@ appended to D-058, D-092, D-093 and Q-5.
 D-107 records the decision of 2026-12-02 on the field
 `machine_readable_source` of the excluded candidates; dated notes of
 2026-12-02 are appended to D-033 and D-092.
+D-108 and D-109 record the decisions of 2026-12-27 on recording the workflow
+configuration as two features, with the column `prc_configuration`
+withdrawn, and on the test for `publishes_work`; they are preliminary until
+discussed with the co-author.
 Decision entries in this log are identified by decision number, date and subject.
 
 ---
@@ -4334,3 +4338,97 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
      type `dataset`, which are the open recommendations of the register
      row `faculty_opinions`; whether any of them is a Landmark evaluation
      was not established.
+
+## D-108: Workflow configuration is recorded as two features; `prc_configuration` is withdrawn
+
+- **Date:** 2026-12-27
+- **Status:** decided; preliminary until discussed with the co-author. The
+  values are being read against the own pages of the services
+  (`docs/axis2_reading_log.csv`). Not yet applied to the schema, the tables
+  and the figures
+- decided_by: researcher
+- **Question:** Axis 2 assigned each row one of four configurations
+  (`core_publish_first`, `approval_threshold`, `hybrid_public_discussion`,
+  `review_or_curation_service`). The categories combine two things, whether
+  the service publishes the work and what review produces for it, and rows
+  had to be settled by row-specific rulings (D-016, D-069, D-070, D-082). Is
+  the axis kept?
+- **Options considered:** (a) keep the four configurations and add
+  categories; (b) keep them and add observed fields beside them, as in
+  D-069; (c) withdraw the concept of a configuration and record two features
+  per row.
+- **Decision:** (c), following the concept of classification of 24 December
+  2026. Feature 1, `publishes_work` (`true`, `false`): does the service
+  publish the work. Feature 2, `evaluation_outcome`:
+  `binary_mechanistic_rule`, `binary_editorial_decision`, `ratings`,
+  `narrative`, `none`; `unknown` where the pages of the service do not
+  settle it, and the row is then provisional. A cell is named by its two
+  values and carries no label. `evaluation_mode` (D-079) is unchanged; rows
+  with automated evaluation belong to no cell. The six recognition signals
+  are unchanged. The column `prc_configuration` is removed from the register
+  in the next release.
+- **Evidence:** concept of classification, draft of 24 December 2026 (it
+  replaces the draft of 23 December; the draft names feature 2
+  `review_outcome`), kept outside the repository;
+  `docs/axis2_reading_log.csv`; `config/platforms.yaml`.
+- **Consequences:** D-016, D-070 and the ruling of D-082 on axis 2 lose
+  their object; what they record about the services stays valid.
+  `configuration_confidence` and `configuration_note` keep their names; from
+  the next release they state the confidence in, and the note on, the two
+  features of the row. To be applied before the release:
+  1. `prc_configuration` and its vocabulary are removed from
+     `config/platforms.yaml` and `config/platforms.csv`, and from the
+     columns, the required fields and the table of README in
+     `src/common/register.py`.
+  2. The data dictionary keeps the entry of `prc_configuration` with the
+     note that the field is withdrawn from the next release (D-108).
+  3. The other places that use the field (`datapackage.json`, the
+     definitions of axis 2 in `config/classification_scheme.md` and in
+     README, research question 3 of the analysis plan, the tables by
+     configuration and Figure 6, `binding_publication_decision`, the tests)
+     are settled in a dated note to this entry.
+
+## D-109: `publishes_work` is decided by a DOI of the service for the work
+
+- **Date:** 2026-12-27
+- **Status:** decided; preliminary until discussed with the co-author; the
+  notes of the register applied 2026-12-27
+- decided_by: researcher
+- **Question:** Under D-108 `publishes_work` asks whether the service
+  presents the work as its own publication. Services that evaluate a work
+  deposited elsewhere and also give it a page of their own were left as an
+  open point of the concept. What decides the value for them?
+- **Options considered:** (a) the service is the place of first public
+  posting; (b) the service hosts the full text; (c) the service assigns the
+  work a DOI of its own.
+- **Decision:** (c). `publishes_work` is `true` when the service registers a
+  DOI of its own for the work in the workflow that the row describes. A DOI
+  of a review, an assessment or a recommendation is not a DOI of the work. A
+  later, optional publication of the work in a journal of the same
+  organisation is a separate venue and does not change the value of the row.
+  Where the full text is hosted, and where the work was first posted, do not
+  decide the value. For a service that registers no DOIs the test of the
+  concept applies: a page of its own on which the service presents the work
+  as its publication. Applied to:
+  1. `metaror`: `true`. Prior deposit on an external server is required; the
+     work then has a page at MetaROR, "Published at MetaROR", with a
+     versioned DOI `10.70744/MetaROR.<id>.<version>` and a link to the
+     original deposit. The statement of D-070 that MetaROR does not host the
+     work is superseded.
+  2. `elife_reviewed_preprints`: `true` (DOI under 10.7554), unchanged.
+  3. `pci_recommendations`: `false`, unchanged. The DOI `10.24072/pci.*`
+     belongs to the recommendation; the preprint keeps the DOI of its
+     server. Publication in Peer Community Journal is optional.
+  4. `biophysics_colab`: `false`, unchanged. A Curated Preprint stays on its
+     preprint server. Publication as a Research Article in the journal
+     Biophysics Colab is optional.
+- **Evidence:** `metaror__20261224__03.pdf` (header of the page, DOI
+  10.70744/MetaROR.533.2), kept outside the repository;
+  https://metaror.org/guidelines-authors/; https://peercommunityin.org/faq/;
+  https://biophysicscolab.org/submit/ (read 2026-12-27);
+  `docs/axis2_reading_log.csv`.
+- **Consequences:** `configuration_note` of `metaror` is rewritten. No value
+  of `publishes_work` changes on this date. The rows read before 27 December
+  2026 have not been checked again against the test. As in D-070, I
+  collaborate with one of the founders of MetaROR; the note on the conflict
+  of interest stands.
