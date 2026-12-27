@@ -406,7 +406,7 @@ def render_excluded_csv(path: Path | str = EXCLUDED_YAML) -> str:
 
 
 README_TABLE_HEADER = (
-    "| Row (`row_id`) | Organisation | Axis 1 (confidence) | Axis 2 (confidence) | Source | Counting event | Coverage | Data status |"
+    "| Row (`row_id`) | Organisation | Axis 1 (confidence) | Axis 2: publishes_work, evaluation_outcome (confidence) | Source | Counting event | Coverage | Data status |"
 )
 
 

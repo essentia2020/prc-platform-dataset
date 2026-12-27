@@ -13,7 +13,7 @@ organised as observation series per register row and year.
 The dataset answers five questions: how many unique research works per year
 flow through each machine-readable PRC platform; how volumes compare between
 author-initiated, community-initiated and mixed evaluation; how they compare
-between workflow configurations; which PRC services are verifiable but not
+how the rows are described by two workflow features; which PRC services are verifiable but not
 quantifiable from the sources read; and which transparency features each
 platform exhibits. See `docs/analysis_plan.md`.
 
@@ -24,10 +24,10 @@ platform exhibits. See `docs/analysis_plan.md`.
   `docs/register_construction.md` explains how the list was assembled.
 - How many works per platform and year? `reports/tables/works_by_row_year.csv`
   (one row per series) and `reports/tables/register_summary.csv` (totals).
-- How do initiation classes and workflow configurations compare?
-  `reports/tables/unique_works_by_class_year.csv` and
-  `reports/tables/unique_works_by_configuration_year.csv` (deduplicated
-  within group; `docs/analysis_plan.md` for the unit-of-analysis rule).
+- How do initiation classes compare? `reports/tables/unique_works_by_class_year.csv`
+  (deduplicated within class; `docs/analysis_plan.md` for the unit-of-analysis
+  rule). The two workflow features of each row (`publishes_work`,
+  `evaluation_outcome`) are read from the register table below.
 - What does each column mean, and how was a work counted or excluded?
   `docs/data_dictionary.md` (§5.2 for `works_included.csv`, §6 for tables).
 - Which columns, types and controlled values does a table have, in
@@ -47,7 +47,7 @@ statuses, with the three functions decoupled from one another and from any
 single journal. The full decision rules are in
 `config/classification_scheme.md`.
 
-## Two classification axes
+## The classification
 
 **Axis 1 — who initiates the evaluation** (`initiation_class`):
 
@@ -57,20 +57,35 @@ single journal. The full decision rules are in
 | `community_initiated` | reviewers, curators or the service select already-public works hosted elsewhere; author consent is not a prerequisite |
 | `mixed` | both an author request route and a documented selection route exist and both produce a non-trivial share of evaluations |
 
-**Axis 2 — workflow configuration** (`prc_configuration`):
+**Axis 2 — two workflow features** (`publishes_work`, `evaluation_outcome`):
 
-| Code | Meaning |
-|---|---|
-| `core_publish_first` | the platform posts the work, organises public review and issues a curation output without an accept/reject decision |
-| `approval_threshold` | public approval statuses; a threshold on them triggers indexing or a formal status; works below it remain public |
-| `hybrid_public_discussion` | public discussion or refereeing of the posted work followed by a binding editorial accept/reject decision |
-| `review_or_curation_service` | the service evaluates or curates works published or posted elsewhere; no hosting, no publication decision |
+- `publishes_work` (`true`, `false`): whether the service publishes the work
+  in the workflow that the row describes. The value may be confirmed in
+  either of two ways: by a statement on the own pages of the service that it
+  publishes the work, or by a DOI of the service registered for the work;
+  where the two disagree, the DOI has priority (D-109, note of 2026-12-27).
+  A DOI of a review, an assessment or a recommendation is not a DOI of the
+  work. A later, optional publication of the work in a journal of the same
+  organisation is a separate venue and does not change the value.
+- `evaluation_outcome`: what the evaluation produces for the work.
+  `binary_mechanistic_rule`: a public status of the work follows from the
+  reviewers' statuses by a stated rule, without a decision by an editor.
+  `binary_editorial_decision`: an editor or recommender decides to accept or
+  reject the work, or to recommend it or not. `ratings`: reviewers or editors
+  rate the work on a scale that the service states, and the ratings are
+  public; no status or decision follows from them. `narrative`: the service
+  publishes an assessment of the work as a whole in text, without a scale;
+  the assessment is separate from the individual review reports. `none`: the
+  service publishes review reports, comments or highlights only; it issues
+  no assessment of the work as a whole. `unknown`: the outcome cannot be
+  determined from the pages of the service; the row is provisional.
 
-The axes are independent and are always reported separately.
-`binding_publication_decision` is derived from axis 2 and never entered by
-hand. D-016 assigns JMIRx Med to `core_publish_first` (medium) as an
-overlay-journal case without public discussion before the decision; this
-does not establish absence of an editorial acceptance decision.
+`configuration_confidence` and `configuration_note` state the confidence in,
+and the grounds for, the two features. Axis 1 and the two features are
+always reported separately. JMIRx Med: no public discussion precedes its
+editorial decision; the decision itself is observed
+(`editorial_decision_observed: binary`, `review_disclosure_timing:
+with_acceptance`).
 
 ## Rows are series, not organisations
 
@@ -119,7 +134,7 @@ marked in the table: `episciences_published_review_reports`, `orvium`,
 `wikijournal`. Candidates audited
 but not included are in `config/excluded_candidates.yaml`.
 
-| Row (`row_id`) | Organisation | Axis 1 (confidence) | Axis 2 (confidence) | Source | Counting event | Coverage | Data status |
+| Row (`row_id`) | Organisation | Axis 1 (confidence) | Axis 2: publishes_work, evaluation_outcome (confidence) | Source | Counting event | Coverage | Data status |
 |---|---|---|---|---|---|---|---|
 | `elife_reviewed_preprints` | eLife Sciences Publications Ltd | `author_initiated` (high) | `true`, `ratings` (high) | both | first_public_posting | 2022–cutoff | machine_readable |
 | `f1000research` | F1000 Research Ltd (Taylor & Francis) | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (high) | crossref | first_public_posting | 2013–cutoff | machine_readable |
@@ -261,7 +276,7 @@ Stage order, fixed in `src/run_pipeline.py`:
 6. `normalise` — `src/normalise/clean_and_normalise.py`: record-level layer `data/processed/records_<row_id>.csv` (work, evaluation and relation lines; canonical identifiers; evaluation identity; source-precision dates) plus `normalisation_summary.json`; rows with a blocked scope get no file
 7. `analyse` — `src/analyse/build_aggregates.py`: work-level decisions `data/processed/works_included.csv`, `analysis_manifest.json`, run counts in `data_quality_log.csv`, every table in `reports/tables/*.csv|md`
 8. `openalex_diagnostics` — `src/extract/openalex_diagnostics.py` (D-041, D-066): resolves the included works of every quantified Crossref row in OpenAlex by DOI (batches of at most 100) and, where a source id is configured, retrieves the source's yearly counts; tests the residual Gates Open Research / VeriXiv works (no Crossref relation from either side) for a shared OpenAlex work id. Output: `openalex_volume_check` and `openalex_pair_signal` rows in `data_quality_log.csv`, raw responses under `data/raw/openalex/…`, a summary under `openalex_diagnostics` in the run manifest. Nothing from OpenAlex enters a record file, `works_included.csv`, a table or a figure; a failed or capped walk yields no row and blocks nothing. Requires `PRC_OPENALEX_API_KEY` (never read from a tracked file, never written to a sidecar); per-run request cap in `config/sources.yaml`. Run it again after any re-run of `analyse` (complete walks are reused without requests)
-9. `report` — `src/report/make_reports.py`: Figures 1–8 in `reports/figures/*.png|svg` (matplotlib, Agg backend) and `reports/CHECKSUMS.txt` over processed files, tables and figures. Figures 2, 3, 6 and 8 draw group cells that are lower bounds with a dotted hatch; each such figure is a lower bound and excludes the rows named in the table footnotes and in its own footer (D-061). Figure 8 stacks the all-rows total by the register row of each work's earliest counting event, merging rows below 1,000 works over the whole period into `Other`
+9. `report` — `src/report/make_reports.py`: Figures 1–5, 7, 8 in `reports/figures/*.png|svg` (matplotlib, Agg backend) and `reports/CHECKSUMS.txt` over processed files, tables and figures. Figures 2, 3 and 8 draw group cells that are lower bounds with a dotted hatch; each such figure is a lower bound and excludes the rows named in the table footnotes and in its own footer (D-061). Figure 8 stacks the all-rows total by the register row of each work's earliest counting event, merging rows below 1,000 works over the whole period into `Other`
 
 Extraction is idempotent: raw HTTP responses are immutable
 (`data/raw/<source>/<scope>/<run_id>/<walk_id>/page_<n>/attempt_<k>.*`; the
@@ -300,8 +315,8 @@ analysed only when every primary scope has a selected complete walk;
 cross-check scopes never block a row but are required for
 `cross_source_confirmed` evaluation identity. Blank cells in the tables are
 never zeros — `observation_status`, `extraction_status` and
-`source_observability_status` say why a cell is blank. A class,
-configuration or all-rows cell is blank only when a member row in range
+`source_observability_status` say why a cell is blank. A class or all-rows
+cell is blank only when a member row in range
 carries `unknown_scope`, `pending_run` or `selector_no_match`, or its scope
 is not complete; `not_applicable` and `observed_zero` members never block
 the sum, and the `blocking_rows` column names the blocking row (D-038,
