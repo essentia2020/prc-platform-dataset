@@ -4525,3 +4525,51 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   and `coverage_end_year` are unchanged, so the series stays open to the
   cutoff under the D-024 convention. The journal the banner points to
   was not identified; whether it continues the venue is not established.
+
+## D-112: DIGITAL.CSIC review module: publishes_work
+
+- **Date:** 2026-12-27
+- **Status:** decided; applied 2026-12-27
+- decided_by: researcher
+- **Question:** The register holds `digital_csic_review_module` with
+  `publishes_work = true`, on the ground that a work is public in the
+  repository before it is reviewed. The one reviewed work read so far
+  was a journal article with a DOI of its publisher. Does the module
+  review works that the repository publishes, or copies of works
+  published elsewhere?
+- **Options considered:** (a) `publishes_work = false`,
+  `configuration_confidence = medium`; (b) keep `true` with `medium`
+  and describe the composition in the note; (c) split the row.
+- **Decision:** (a). `publishes_work: false`; the confidence stays
+  `medium`; `review_outcome = ratings` and `evaluation_mode = human`
+  stay.
+- **Evidence:** the row covers the reviews of works outside journals,
+  2016 to 2018 (14 reviews of 7 works in the harvest of November 2026).
+  1. Collection lists of the review module, saved from the browser on
+     2026-12-27 (pages for 2016 and 2018): 13 reviews of 7 works, dated
+     2016-04-06 to 2018-04-17. One review of the 14 was not located.
+  2. Title search in Crossref on 2026-12-27
+     (`digital_csic_crossref_20261227.csv`): four works have a record
+     with the same title: 10.3354/meps08314 (journal article, 2009),
+     10.1155/2011/976396 (journal article, 2011), 10.1063/1.3703167
+     (proceedings article, 2012), 10.3145/epi.2016.ene.03 (journal
+     article, 2016).
+  3. The work reviewed in file 03 of the row is a journal article of
+     2013 with the DOI 10.1111/mec.12481; the title search did not
+     return it.
+  4. "Buoyancy of Atlantic bluefin tuna Thunnus thynnus eggs ..." is a
+     contribution to Aquaculture Europe 2014; no DOI was found; the
+     repository page (10261/313735) has no archived copy and was not
+     saved.
+  5. "Algoritmos en bioinformatica estructural" (10261/21892; archived
+     copy of 2023-06-07, file 08): course text with the DOI
+     10.20350/digitalcsic/8544 of the repository, issue date
+     2018-02-22, three reviews.
+- **Consequences:** one row changes in `config/platforms.csv` and
+  `config/platforms.yaml` and moves to the other column of the 2x3
+  table; the platform table of the README changes in one line. Six of
+  the seven works were published elsewhere before review; one is a
+  publication of the repository, which is why the confidence is not
+  raised. The site answered scripted requests with a bot check on
+  2026-12-27, so items were read from browser copies, archived copies
+  and Crossref.

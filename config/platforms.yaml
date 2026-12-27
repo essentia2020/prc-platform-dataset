@@ -3794,13 +3794,13 @@ platforms:
       The 2016 FAQ also lets an administrator or an authorised user send the
       invitation; the row is limited to reviews outside journals.
     configuration_confidence: medium
-    configuration_note: "The work is public in the repository before review and reviews are open. The library of CSIC describes the module as separate from editorial services. Medium: no source states in so many words that no decision on the work follows. Reviews carry scores; the reputation of the reviewed work is a weighted aggregate of the review ratings, shown on a scale of 100 with a colour symbol."
+    configuration_note: "Reviews are open and refer to works deposited in the repository. Of the seven works reviewed outside journals (13 of the 14 reviews were located on 2026-12-27), four are journal articles and one is a proceedings article with DOIs of their publishers (issued 2009 to 2016), one is a conference contribution of 2014, and one, a course text, is published by the repository under its own DOI (10.20350/digitalcsic/8544). Six of seven works were therefore published elsewhere before review, and the value is false (D-112). Medium: the rules admit any work in the repository, preprints included, and one reviewed work is a publication of the repository; no source states in so many words that no decision on the work follows. The library of CSIC describes the module as separate from editorial services. Reviews carry scores; the reputation of the reviewed work is a weighted aggregate of the review ratings, shown on a scale of 100 with a colour symbol."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
     curation_arrangement: platform_own
     output_types: [review_report]
-    publishes_work: true
+    publishes_work: false
     public_review_reports: true
     approval_status_public: false
     summary_assessment: unknown
