@@ -894,7 +894,7 @@ platforms:
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
     configuration_confidence: high
-    configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. In-house checks only. Site banner on 2026-12-27: no longer accepting submissions, refers to a journal. Example: article 3-6, version 1, 2 approved with reservations; rule not met, article stays published."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -955,7 +955,7 @@ platforms:
     classification_confidence: high
     classification_note: "Author submission; invited peer review takes place openly after publication."
     configuration_confidence: high
-    configuration_note: "Articles that pass peer review are indexed; F1000 approval statuses apply."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. The Advisory Board screens each submission for suitability before the in-house checks; this precedes publication and is not an outcome of the review. Example read 2026-12-27: article 2-2, version 3, 1 approved, 1 approved with reservations, 2 not approved; rule not met, article stays published."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -1014,7 +1014,7 @@ platforms:
     classification_confidence: high
     classification_note: "Articles are published before peer review; expert reviewers are invited after publication."
     configuration_confidence: high
-    configuration_note: "Reviewers select Approved / Approved with Reservations / Not Approved; names and affiliations published."
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved); the page states the indexing both conditionally and with named databases (PubMed, Scopus and others). In-house checks only; at least one author must hold or have held an NIHR grant. Example read 2026-12-27: article 6-129, version 2, 1 approved, 1 approved with reservations; rule not met, article stays published."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -1080,7 +1080,7 @@ platforms:
     classification_note: >-
       F1000 model: author submission followed by public peer review.
     configuration_confidence: high
-    configuration_note: F1000 approval statuses and indexing threshold apply.
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved); the page states the indexing both conditionally and with named databases (PubMed and others). In-house checks only. Example read 2026-12-27: article 6-12, version 2, 1 approved, 3 approved with reservations; rule met, the page shows the counts and no label that the article passed."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -1144,7 +1144,7 @@ platforms:
     classification_note: >-
       F1000 model: author submission followed by public peer review.
     configuration_confidence: high
-    configuration_note: F1000 approval statuses and indexing threshold apply.
+    configuration_note: "Published with the platform's DOI before review; no editor decides. Indexing follows from reviewer statuses by a stated rule (two Approved, or two Approved with Reservations and one Approved) and is conditional on approval of the platform by the databases. In-house checks only; at least one author must be based in Africa. Example read 2026-12-27: article 8-19, version 2, 2 approved with reservations; rule not met, article stays published."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
