@@ -527,6 +527,8 @@ completion of its evidence checks; outstanding checks are stated explicitly.
 - **Evidence:** https://sciety.org/groups/life-science-editors-foundation/about ;
   https://www.lifescienceeditors.org/foundation ;
   https://sciety.org/groups/life-science-editors/about
+- Note of 2026-12-28: this entry covers the rows `life_science_editors`
+  and `life_science_editors_foundation`.
 
 ## D-021: The Unjournal: `mixed` (medium)
 
@@ -558,6 +560,8 @@ completion of its evidence checks; outstanding checks are stated explicitly.
   `cross_platform_overlap.csv`; do not treat shared evaluations as an error.
   Clear `provisional`.
 - **Evidence:** https://asapbio.org/crowd-preprint-review
+- Note of 2026-12-28: this entry covers the rows `asapbio_crowd_review`
+  and `asapbio_scielo_crowd_review`.
 
 ## D-023: Arcadia Science: operating status
 
@@ -2930,6 +2934,9 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   after each round, before the final decision, were read for four
   manuscripts on 2026-11-20 (`configuration_note` of the row). The value
   `unknown` given above and in D-091, point 2, is superseded.
+- Note of 2026-12-28: this entry covers the row `replication_research`;
+  its medium configuration confidence rests on the reading of four
+  manuscripts recorded in the note of 2026-11-22.
 
 ## D-081: Re-verification of the twelve earlier exclusions
 
@@ -2981,6 +2988,9 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   its first version preceded submission in 3, followed submission in 14
   and could not be dated in 3. The record stays excluded under criterion 1
   as a comparator.
+- Note of 2026-12-28: this entry covers the row
+  `sinai_immunology_review_project`, which carries
+  `community_initiated` (medium).
 
 ## D-082: Journals hosted on Episciences that publish review reports
 
@@ -3690,6 +3700,8 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   row was considered and not entered: criterion 2 is not yet observed, as
   for Movement & Sport Sciences (D-082) and Compositionality, which are kept
   as pending candidates.
+- Note of 2026-12-28: this entry covers the rows `discrete_analysis` and
+  `llmxive_reviewed_preprints`.
 
 ## D-095: UCL Open: Environment is a quantified row counted at the preprint
 
