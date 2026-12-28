@@ -2210,7 +2210,7 @@ platforms:
       submission form. The relative share of the two routes is not published,
       hence medium confidence.
     configuration_confidence: medium
-    configuration_note: "Overlay journal on medRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review, which distinguishes it from Copernicus and SciPost. D-016 rules on the row as an overlay journal (medium): no public discussion precedes the decision. The ruling does not imply absence of an editorial acceptance decision."
+    configuration_note: "Overlay journal on medRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review, which distinguishes it from Copernicus and SciPost. No public discussion precedes the decision (medium); that absence does not imply absence of an editorial acceptance decision. The row publishes works (`publishes_work: true`) and its evaluation produces a binary editorial decision (`evaluation_outcome: binary_editorial_decision`)."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -2288,7 +2288,7 @@ platforms:
       an existing preprint. The relative share of the two routes is not
       published, hence medium confidence.
     configuration_confidence: medium
-    configuration_note: "Overlay journal on bioRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review. D-016 (overlay-journal ruling, applied to JMIRx Med) and D-072 apply to this row on the same grounds (medium)."
+    configuration_note: "Overlay journal on bioRxiv and JMIR Preprints: the preprint is public before review, peer-review reports and author responses are published with the accepted Version of Record, and acceptance is a conventional editorial decision. Reports are not public during the review. The same grounds as for JMIRx Med hold here (medium); D-072 sets the ISSN-scoped walk. The row publishes works (`publishes_work: true`) and its evaluation produces a binary editorial decision (`evaluation_outcome: binary_editorial_decision`)."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -4729,13 +4729,15 @@ platforms:
       Authors submit their arXiv preprint to the journal.
     configuration_confidence: medium
     configuration_note: >-
-      Row-specific ruling after D-016 and D-082: the preprint is public
-      before review and no public discussion precedes the decision.
-      Criterion 2 rests on the editorial introductions alone: they are
-      written by the editors and shown to the authors before posting;
-      referees' comments go to the authors and are not published. An
-      editorial introduction was found for the ten most recent articles and
-      for five articles of 2016 to 2026.
+      The preprint is public before review and no public discussion
+      precedes the decision (medium). Criterion 2 rests on the editorial
+      introductions alone: they are written by the editors and shown to the
+      authors before posting; referees' comments go to the authors and are
+      not published. An editorial introduction was found for the ten most
+      recent articles and for five articles of 2016 to 2026. The row
+      publishes works (`publishes_work: true`) and its evaluation produces
+      a binary editorial decision (`evaluation_outcome:
+      binary_editorial_decision`).
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own

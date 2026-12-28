@@ -3063,6 +3063,10 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   Compositionality is a pending candidate and 44 rest on the record of the
   excluded platform, which is the number in the note of source 7 of the
   search log.
+- Note of 2026-12-28: the ruling on axis 2 above lost its object under
+  D-108, which records the two workflow features instead. What this entry
+  records about the services stays valid. The entry covers the row
+  `episciences_published_review_reports`.
 
 ## D-083: EMBO Press and Peerage of Science excluded under criterion 1
 

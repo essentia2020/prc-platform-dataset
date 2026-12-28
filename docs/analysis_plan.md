@@ -201,9 +201,11 @@ with specific methodology:
   articles (2012 onwards) and are excluded as `no_posting_record`. Six
   Reviewed Preprint postings dated 2022 precede the January 2023 launch
   (pilot), so `coverage_start_year` and `model_since` are 2022.
-- **JMIRx Med.** D-016 assigns `mixed` (medium), `core_publish_first`
-  (medium), `overlay_journal`, without changing the final-article counting
-  event. No public discussion precedes the editorial decision. The
+- **JMIRx Med.** The row is `mixed` (medium) on axis 1 and an
+  `overlay_journal`, without changing the final-article counting event. It
+  publishes works (`publishes_work: true`) and its evaluation produces a
+  binary editorial decision (`evaluation_outcome: binary_editorial_decision`,
+  medium). No public discussion precedes the editorial decision. The
   `JMIRx Med` container also carries the peer-review reports and author
   responses as `journal-article` records with their own DOIs (D-050:
   316 + 104 of 622 records in run_20261026_01); they are excluded as
