@@ -1025,6 +1025,11 @@ completion of its evidence checks; outstanding checks are stated explicitly.
   scope that is not complete confirms nothing: evaluation identity stays
   `doi_confirmed` or `source_only`, never `cross_source_confirmed`.
 - **Authority:** instruction §9.4, §9.6, §9.7.
+- Note of 2026-12-28: stated directly. The count of a row is taken from its
+  primary scopes only. A cross-check scope, complete or not, adds no work to
+  a count and removes none; it bears only on the identity status of an
+  evaluation. `docs/data_dictionary.md` says the same of blocking ("a
+  cross-check never blocks a count").
 
 ## D-038: Group cells, blocking statuses and deduplication by earliest event
 
@@ -3367,6 +3372,11 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   values, all eleven new rows `register_only`; `excluded_candidates` 20 → 24
   records (15 verified, 3 not verifiable, 6 pending; 4 with
   `comparator: true`); amended by D-091; final numbers in the note to D-091.
+- Note of 2026-12-28: reason for the second sentence of item 1. A journal
+  article describes the workflow of a service as it was when the article was
+  written, while a criterion is tested on the date of verification; an
+  article is therefore not accepted as an own source, even when the project
+  wrote it.
 
 ## D-091: Decisions on the completion audit of 2026-11-16
 
@@ -3579,6 +3589,22 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   under prefix 10.58505 are the primary source of the row `peerref`
   and its Sciety group is the cross-check. `data_source` of both rows
   stays `both`.
+- Note of 2026-12-28: three clarifications; no count and no outcome changes.
+  (1) Rule (b) is a procedure, not a condition. One round of links is made
+  over the own pages of the new rows, and every candidate found by it is
+  checked and recorded; the round of 2026-11-24 found candidates, among them
+  the row `error`. No second round was made over the rows that the round
+  itself added; `docs/limitations.md` names the gap. (2) The round of
+  2026-11-24 covered the rows added in 1.6.0, as stated above; the note of
+  the line `link_round` in `docs/search_log.csv` now says the same. One
+  entry of the round, Landmark Evaluations, was checked on 2026-11-27. (3)
+  Three kinds of dates are used. `read_on` in `docs/search_log.csv` is the
+  day on which the list of a source was read. The later dates in the date
+  line of this entry are the days on which the protocol changed (the eighth
+  source was added on 2026-11-25). The dates in the status line are the days
+  on which the lines were entered in the logs. For source 6 the list and the
+  pages were read on 2026-11-22 and 2026-11-23 and the records of Knowledge
+  Futures by community on 2026-11-30.
 
 ## D-094: Assessment of the six candidates deferred to this release
 

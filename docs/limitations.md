@@ -334,6 +334,30 @@ which it is reassessed.
 | CrimRxiv (Reviews and Comments) | `crimrxiv_reviews` | `preprint_comments` | criterion 2 not met |
 | La Biblia de la IA - The Bible of AI (Recommendations) | `bible_of_ai_recommendations` | `post_publication_commenting` | criterion 3 could not be verified |
 
+## Search for register candidates
+
+The register was assembled by the protocol of D-093: eight sources read in
+full and one round of links from the own pages of the new rows
+(`docs/search_log.csv`, `docs/candidate_log.csv`). The search has these
+limits.
+
+- The round of links was made once, on 2026-11-24, over 46 entries. No
+  second round was made over the rows that the round itself added, so a
+  service that is linked only from the pages of those rows may be missing.
+  The second round is left to the next release.
+- The stopping rule is a procedure, not a proof of completeness: a service
+  named by none of the eight sources and linked from none of the pages read
+  is not in the register.
+- Of the members of the PRC Alliance, the pages of the 11 supporters without
+  a match were not read.
+- A publisher name in Crossref may stand for a hosting platform with several
+  services.
+  Only the records of one such publisher, Knowledge Futures, were read by
+  community.
+- The 44 journals of Episciences outside the register rest on the record of
+  the platform; articles and policies were read on 2026-11-16, with an
+  incomplete sample of articles for some journals.
+
 ## Classification
 
 - Classification reflects publicly documented workflows at the verification
