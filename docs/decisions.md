@@ -4467,7 +4467,7 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   operator states a date.
 - **Decision:** (a). `status: closed`, `coverage_end_year:
   2026`; `configuration_confidence: medium`. The axis values stay: `publishes_work = false`,
-  `review_outcome = binary_editorial_decision`, `evaluation_mode =
+  `evaluation_outcome = binary_editorial_decision`, `evaluation_mode =
   human`; they describe the service while it ran.
 - **Evidence:** files of the evidence folder, row `peeriodicals`.
   1. Home page and the address `/about`, saved 2026-12-25 (files 01 and
@@ -4541,7 +4541,7 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   `configuration_confidence = medium`; (b) keep `true` with `medium`
   and describe the composition in the note; (c) split the row.
 - **Decision:** (a). `publishes_work: false`; the confidence stays
-  `medium`; `review_outcome = ratings` and `evaluation_mode = human`
+  `medium`; `evaluation_outcome = ratings` and `evaluation_mode = human`
   stay.
 - **Evidence:** the row covers the reviews of works outside journals,
   2016 to 2018 (14 reviews of 7 works in the harvest of November 2026).
@@ -4573,3 +4573,45 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   raised. The site answered scripted requests with a bot check on
   2026-12-27, so items were read from browser copies, archived copies
   and Crossref.
+
+## D-113: Access Microbiology: end of the preprint workflow
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** The register holds `access_microbiology` as an active
+  row with `publishes_work = true` and `evaluation_outcome =
+  binary_editorial_decision`. The journal page saved on 2026-12-25
+  carries the notice that the journal no longer posts preprints of
+  submitted manuscripts. Which values and which status does the row
+  take in the next release?
+- **Options considered:** (a) keep the values and `status = active`,
+  record the end of the configuration in `configuration_note`, and
+  close the row in the release after it; (b) `status = closed` with
+  `coverage_end_year = 2026` now; (c) change `publishes_work` to
+  `false`.
+- **Decision:** (a). No value changes; `configuration_note` states that
+  the configuration describes June 2022 to 18 December 2026. The row is
+  to be set to `closed` in the release after the next.
+- **Evidence:** section "Discontinuing the preprint workflow" of the
+  journal page
+  (https://www.microbiologyresearch.org/content/journal/acmi?page=about-journal),
+  saved on 2026-12-28 as file 04 of the row.
+  1. "no preprint will be posted from Friday 18 December 2026"; new and
+     revised submissions that pass the technical checks on or after
+     that date are not preprinted.
+  2. Preprints posted between June 2022 and December 2026 stay in the
+     preprint archive.
+  3. The peer review history of articles published from January 2027 is
+     made available upon publication as an accompanying file; for
+     manuscripts rejected or withdrawn after the change it is no longer
+     uploaded.
+  4. The description of the platform on its Sciety group page (file 01)
+     still gives the earlier procedure; the example read (file 03) is a
+     version posted on 2026-11-02.
+- **Consequences:** one row changes its note in `config/platforms.csv`
+  and `config/platforms.yaml`; the 2x3 table and the platform table of
+  the README do not change. Option (c) was rejected because the values
+  describe the period covered by the data. Open for the release after the next:
+  `status = closed`, `coverage_end_year`, and whether the journal after
+  the change enters the register as a separate row.

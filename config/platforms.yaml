@@ -2370,13 +2370,7 @@ platforms:
       as a preprint with a DOI and then assigned to an editor for transparent
       peer review.
     configuration_confidence: medium
-    configuration_note: >-
-      Preprint posted before review; reviewer reports, editor decision and
-      author responses are posted with their own DOIs; the editor takes a
-      conventional Accept decision leading to a Version of Record. Reports
-      appear after the decision rather than during an open discussion, hence
-      medium confidence. The classification is approved; series start awaits
-      the local run and remains unset rather than being inferred.
+    configuration_note: "Preprint posted before review; reviewer reports, editor decision and author responses are posted with their own DOIs; the editor takes a conventional Accept decision leading to a Version of Record. Reports appear after the decision rather than during an open discussion, hence medium confidence. This configuration describes June 2022 to 18 December 2026: the journal states that no preprint is posted from 18 December 2026 and that the peer review history of articles published from January 2027 accompanies the published article only (D-113). The row stays active in the next release and is to be closed in the release after it. The classification is approved; series start awaits the local run and remains unset rather than being inferred."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
