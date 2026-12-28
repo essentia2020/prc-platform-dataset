@@ -390,7 +390,7 @@ limits.
   earliest counting event, in 2020–2026; `cross_platform_overlap.csv`
   names the other identifier in `paired_work_id`. Row series are
   unaffected, so the row series of the two sides still count the pair
-  twice between them. The pairs by row combination (108 row-specific
+  twice between them. The pairs by row combination (110 row-specific
   occurrences, because two pairs span three rows):
 
   | Row A | Row B | Pairs |
@@ -402,10 +402,12 @@ limits.
   | rapid_reviews_infectious_diseases | elife_reviewed_preprints | 5 |
   | biophysics_colab | elife_reviewed_preprints | 2 |
   | life_science_editors | elife_reviewed_preprints | 1 |
+  | life_science_editors | prelights | 1 |
   | life_science_editors_foundation | elife_reviewed_preprints | 1 |
   | pci_recommendations | elife_reviewed_preprints | 1 |
   | qeios_external_works | elife_reviewed_preprints | 1 |
   | ncrc | wellcome_open_research | 1 |
+  | rapid_reviews_infectious_diseases | ncrc | 1 |
   | rapid_reviews_infectious_diseases | wellcome_open_research | 1 |
   | jmirx_med | peerref | 1 |
 
@@ -433,12 +435,12 @@ limits.
   Digital Twin, Molecular Psychology, Materials Open Research, Cobot and
   Bioethics Open Research. Statuses were confirmed against Crossref and the
   venue sites on 2026-10-27: three active, Digital Twin closed (2021–2025),
-  Molecular Psychology, Cobot and Materials Open Research dormant (last new
-  submission 2025-01-27, 2024-11-18, 2024-06-03; no Taylor & Francis
-  continuation). Materials Open Research opened for submissions in November
-  2021 and published its first articles in 2022, so its 2021 cell is an
-  observed zero. Digital Twin continues since 2025 as a conventional Taylor
-  & Francis journal under 10.1080; only the platform period (about 90
+  Molecular Psychology and Cobot closed (last new submission 2025-01-27,
+  2024-11-18), and Materials Open Research dormant (last new submission
+  2024-06-03; no Taylor & Francis continuation). Materials Open Research
+  opened for submissions in November 2021 and published its first articles
+  in 2022, so its 2021 cell is an observed zero. Digital Twin continues
+  since 2025 as a conventional Taylor & Francis journal under 10.1080; only the platform period (about 90
   records, 38 of them now owned by the continuing journal) is counted and
   the row is selected by ISSN because part of its 10.12688 DOIs changed
   owner. D-071 cleared the provisional flags after the venues' own
