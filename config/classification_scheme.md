@@ -233,9 +233,9 @@ The records are told apart by the collection of the reviewed work.
 | `review_to_object_relation` | `crossref_is_review_of` / `sciety_docmap` / `both` / `none` / `unknown` | Machine-readable link from evaluation to work. |
 | `public_author_response` | `true` / `false` / `unknown` | Authors' responses are published alongside reviews. |
 | `review_has_doi` | `true` / `false` / `unknown` | Evaluation outputs receive DOIs. |
-| `editorial_decision_observed` | `binary` / `none` / `unknown` | Whether the service's own pages document an accept/reject or recommend/reject decision by editors or recommenders. Observed, not derived from the configuration (D-069). |
+| `editorial_decision_observed` | `binary` / `none` / `unknown` | Whether the service's own pages document an accept/reject or recommend/reject decision by editors or recommenders. Observed, not derived (D-069; D-108). |
 | `review_disclosure_timing` | `during_review` / `with_acceptance` / `none` / `unknown` | When reports become public: before or independently of any decision, only with an accepted version, or never. Observed (D-069). |
-| `evaluation_mode` | `human` / `automated` | Whether the row's evaluation outputs are written by people or produced by software. Automated rows are reported separately and belong to no class, configuration or all-rows group (D-079). |
+| `evaluation_mode` | `human` / `automated` | Whether the row's evaluation outputs are written by people or produced by software. Automated rows are reported separately and belong to no class or all-rows group (D-079). |
 | `data_status` | `machine_readable` / `not_machine_readable` / `defunct` / `partial_coverage` | Reason behind `register_status`; required when `register_only`. |
 | `status` | `active` / `dormant` / `closed` | Operating status at `verified_on`. |
 | `evidence_url`, `verified_on` | URLs; ISO date | Platform-website evidence and access date. |

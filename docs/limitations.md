@@ -186,12 +186,12 @@ Five items are documented by a decision of their own: `jmirx_bio`
 - The series mix longstanding discussion journals (Copernicus since 2001,
   F1000Research since 2013) with evaluation services launched after 2019.
   Any statement about PRC adoption from these tables therefore depends on
-  the denominator chosen (all series, series active in a year, series of a
-  configuration, or works of a discipline), and the tables publish no
-  denominator: the group series are deduplicated counts of works within a
-  group, and the all-rows series is a deduplicated count across the whole
-  register. Choosing and justifying a denominator is left to the data
-  paper and is listed under Future work in the README.
+  the denominator chosen (all series, series active in a year, series with
+  a given pair of workflow features, or works of a discipline), and the
+  tables publish no denominator: the group series are deduplicated counts
+  of works within a group, and the all-rows series is a deduplicated count
+  across the whole register. Choosing and justifying a denominator is left
+  to the data paper and is listed under Future work in the README.
 
 ## Group tables sum series with different counting events
 
@@ -212,7 +212,7 @@ Future work in the README.
 
 ## Lower-bound group cells
 
-A class, configuration or all-rows cell is blank only for states the
+A class or all-rows cell is blank only for states the
 pipeline can and must resolve before release: a member row whose eligible
 range covers that year carries `unknown_scope` or `pending_run` (coverage
 start not yet observed) or `selector_no_match` (a selector defect, D-047),
@@ -471,7 +471,7 @@ release freeze.
   such records). The row is provisional (D-103, D-105): the share of
   works submitted in confidence is not established, so the row publishes
   its own series (107 works to the cutoff) and stays outside the tables
-  by class, by configuration and for all rows.
+  by class and for all rows.
 - **Placeholder review targets (MetaROR).** Reviews of a preprint whose
   DOI is registered with DataCite (arXiv, OSF) cannot carry a Crossref
   `is-review-of` relation to that DOI, so MetaROR points them at its own

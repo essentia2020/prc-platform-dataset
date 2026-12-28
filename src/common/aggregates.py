@@ -86,13 +86,12 @@ def cell_for(*, row_id: str, year: int, cutoff: date, register_status: str, extr
 
 def is_automated(row: Mapping[str, object]) -> bool:
     """D-079: rows whose evaluation outputs are produced by software are
-    reported as row series only and belong to no class, configuration or
-    all-rows group."""
+    reported as row series only and belong to no class or all-rows group."""
     return str(row.get("evaluation_mode") or "human") == "automated"
 
 
 def headline_rows(rows: Iterable[Mapping[str, object]]) -> list[Mapping[str, object]]:
-    """Rows eligible for configuration- and class-stratified aggregates.
+    """Rows eligible for the class-stratified aggregates.
 
     Provisional rows, register-only rows and automated rows (D-079) are
     excluded; they stay in the register summary and the coverage matrix.
@@ -112,7 +111,7 @@ def sum_row_series(cells: Iterable[Cell]) -> int | None:
 
 
 def check_no_group_total(table_name: str, additivity: str, group_columns: Iterable[str]) -> None:
-    """Guard: class/configuration tables never carry an all-rows total line."""
+    """Guard: class tables never carry an all-rows total line."""
     if additivity not in ADDITIVITY:
         raise AggregateError(f"{table_name}: unknown additivity {additivity!r}")
     if additivity == "row_summed" and not list(group_columns):
