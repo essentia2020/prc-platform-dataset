@@ -436,9 +436,9 @@ limits.
   Bioethics Open Research. Statuses were confirmed against Crossref and the
   venue sites on 2026-10-27: three active, Digital Twin closed (2021–2025),
   Molecular Psychology and Cobot closed (last new submission 2025-01-27,
-  2024-11-18), and Materials Open Research dormant (last new submission
-  2024-06-03; no Taylor & Francis continuation). Materials Open Research
-  opened for submissions in November 2021 and published its first articles
+  2024-11-18), and Materials Open Research closed (D-121; last new
+  submission 2024-06-03; no Taylor & Francis continuation). Materials Open
+  Research opened for submissions in November 2021 and published its first articles
   in 2022, so its 2021 cell is an observed zero. Digital Twin continues
   since 2025 as a conventional Taylor & Francis journal under 10.1080; only the platform period (about 90
   records, 38 of them now owned by the continuing journal) is counted and
