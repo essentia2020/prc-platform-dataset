@@ -151,6 +151,13 @@ the confidence in, and the grounds for, the two features of the row.
 `evaluation_mode` (D-079) is unchanged; rows with automated evaluation belong
 to no cell of the axis.
 
+Where a service runs several formats or tracks within the workflow that the
+row describes, `evaluation_outcome` records the most formal outcome among
+them, in the order `binary_editorial_decision` or `binary_mechanistic_rule`,
+`ratings`, `narrative`, `none`; the note names the format or track that
+carries the value. A track on which the work is evaluated before it is
+public fails criterion 1 and lies outside the row (D-122).
+
 Decision rules applied in this release:
 
 - SciPost counts final articles. Copernicus counts discussion preprints

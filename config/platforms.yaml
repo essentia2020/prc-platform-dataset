@@ -807,7 +807,7 @@ platforms:
     counting_event_date_field: issued
     evidence_url:
       - https://api.crossref.org/works?filter=issn:2752-8286,type:journal-article&rows=0
-    verified_on: "2026-10-27"
+    verified_on: "2026-12-28"
 
   - row_id: materials_open_research
     row_label: "Materials Open Research"
@@ -928,7 +928,7 @@ platforms:
     counting_event_date_field: issued
     evidence_url:
       - https://api.crossref.org/works?filter=issn:2752-5813,type:journal-article&rows=0
-    verified_on: "2026-12-27"
+    verified_on: "2026-12-28"
 
   - row_id: bioethics_open_research
     row_label: "Bioethics Open Research"
@@ -1409,7 +1409,7 @@ platforms:
       - https://www.emerald.com/insight/publication/issn/2631-3952
       - https://api.crossref.org/works/10.35241/emeraldopenres.14791.1
       - https://www.emeraldgrouppublishing.com/news-and-press-releases/emerald-publishing-becomes-first-publisher-adopt-f1000s-open-research
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   # ---------------------------------------------------------------- MetaROR
   - row_id: metaror
@@ -1490,7 +1490,7 @@ platforms:
       - https://api.crossref.org/works?filter=prefix:10.70744,type:peer-review&rows=0
       - https://api.crossref.org/members/51568
       - https://metaror.org/set-of-metaror-manuscripts-with-a-datacite-doi/
-    verified_on: "2026-10-31"
+    verified_on: "2026-12-28"
 
   # ------------------------------------------------------ Peer Community In
   - row_id: pci_recommendations
@@ -2247,7 +2247,7 @@ platforms:
     evidence_url:
       - https://xmed.jmir.org/
       - https://support.jmir.org/hc/en-us/articles/360034752692-What-is-JMIRx
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   - row_id: jmirx_bio
     row_label: "JMIRx Bio"
@@ -2324,7 +2324,7 @@ platforms:
     evidence_url:
       - https://xbio.jmir.org/
       - https://support.jmir.org/hc/en-us/articles/360034752692-What-is-JMIRx
-    verified_on: "2026-11-05"
+    verified_on: "2026-12-28"
 
   # ----------------------------------------------------- Access Microbiology
   - row_id: access_microbiology
@@ -2657,7 +2657,7 @@ platforms:
     review_to_object_relation: sciety_docmap
     public_author_response: true
     review_has_doi: unknown
-    editorial_decision_observed: none
+    editorial_decision_observed: binary
     review_disclosure_timing: during_review
     evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
@@ -2857,7 +2857,7 @@ platforms:
       existence of the request route lowers confidence to medium.
       D-018 confirms community_initiated.
     configuration_confidence: medium
-    configuration_note: "Community reviews of preprints hosted elsewhere, archived in a Zenodo community with DOIs; reviewers may use a pseudonym. One of the three formats, the Structured PREreview, publishes fixed graded answers to set questions, which the service calls ratings (for example on the methods and on whether the preprint is ready for the attention of an editor); no decision or status follows, and the prompts with ratings belong to this format only. The most formal outcome is recorded, hence ratings (D-119). Medium: the share of Structured PREreviews among all PREreviews is not established."
+    configuration_note: "Community reviews of preprints hosted elsewhere, archived in a Zenodo community with DOIs; reviewers may use a pseudonym. One of the three formats, the Structured PREreview, publishes fixed graded answers to set questions, which the service calls ratings (for example on the methods and on whether the preprint is ready for the attention of an editor); no decision or status follows. The most formal outcome is recorded, hence ratings (D-119). Medium: the share of Structured PREreviews among all PREreviews is not established."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -3247,7 +3247,7 @@ platforms:
     evidence_url:
       - https://asapbio.org/crowd-preprint-review
       - https://sciety.org/groups
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   # ------------------------------------------------------------------- NCRC
   - row_id: ncrc
@@ -3334,7 +3334,7 @@ platforms:
       read (robots restriction), so the classification rests on secondary
       evidence. D-020 approves inclusion and mixed (low).
     configuration_confidence: medium
-    configuration_note: "Signed editorial-style assessments of preprints hosted elsewhere; no decision. The assessment is given in the name of the service, is its only output and judges the study as a whole in text without a scale, in the same words as in the row life_science_editors; hence narrative (D-120)."
+    configuration_note: "Signed editorial-style assessments of preprints hosted elsewhere; no decision. The assessment is given in the name of the service and judges the study as a whole in text without a scale, in the same words as in the row life_science_editors; hence narrative (D-120)."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -3659,7 +3659,7 @@ platforms:
       - https://www.octopus.ac/about
       - https://www.octopus.ac/faq
       - https://www.jisc.ac.uk/get-involved/octopus-user-community
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   - row_id: peeriodicals
     row_label: "Peeriodicals — editor-curated virtual journals"
@@ -4182,7 +4182,7 @@ platforms:
       - "https://thescientificreview.org/community-standards/prc"
       - "https://thescientificreview.org/search?status=published"
       - "https://thescientificreview.org/article/art-b4a1e8a1/review"
-    verified_on: "2026-11-20"
+    verified_on: "2026-12-28"
 
   - row_id: rio_voluntary_review
     row_label: "Research Ideas and Outcomes (RIO) — article types open to post-publication review only"
@@ -4266,7 +4266,7 @@ platforms:
       - https://blog.pensoft.net/2026/10/28/research-ideas-and-outcomes-rio-journal-joins-the-publish-review-curate-alliance-as-a-founding-member/
       - https://riojournal.com/article/93815/list/17/
       - https://web.archive.org/web/20160104192031/http://riojournal.com:80/about
-    verified_on: "2026-11-20"
+    verified_on: "2026-12-28"
 
   - row_id: replication_research
     row_label: "Replication Research"
@@ -4738,7 +4738,7 @@ platforms:
       - "https://discreteanalysisjournal.com/for-authors"
       - "https://discreteanalysisjournal.com/articles"
       - "https://discreteanalysisjournal.com/post/252-discrete-analysis-contents-list"
-    verified_on: "2026-11-22"
+    verified_on: "2026-12-28"
 
   - row_id: llmxive_reviewed_preprints
     row_label: "llmXive — reviewed preprints"
@@ -4804,7 +4804,7 @@ platforms:
     evidence_url:
       - "https://context-lab.com/llmXive/"
       - "https://context-lab.com/llmXive/#about"
-    verified_on: "2026-11-22"
+    verified_on: "2026-12-28"
 
   - row_id: xsci
     row_label: "XSci"
@@ -4901,7 +4901,7 @@ platforms:
     classification_note: >-
       Authors post their own papers on the platform.
     configuration_confidence: medium
-    configuration_note: "The AI evaluation is not a publication decision: a paper scored 2.7 out of 10 stayed public, and one paper was public before its evaluation. The text of the evaluation is shown to readers on the page of the paper (two records read on 2026-12-28); the terms of use state that the outputs do not constitute peer review or publication decisions. The review tab of a paper shows scores by dimension and an overall score out of ten (5.0/10 on a record read on 2026-12-28); scores without a decision are ratings (D-119)."
+    configuration_note: "The AI evaluation is not a publication decision: a paper scored 2.7 out of 10 stayed public, and one paper was public before its evaluation. The text of the evaluation is shown to readers on the page of the paper (two records read on 2026-12-28); the terms of use state that the outputs do not constitute peer review or publication decisions. The review tab of a paper shows an overall score out of ten (5.0/10 on a record read on 2026-12-28) under a heading of scores by dimension, whose values are not in the saved file; scores without a decision are ratings (D-119)."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -5079,7 +5079,7 @@ platforms:
       - "https://dapp.orvium.io/api/v1/communities"
       - "https://www.sti2023.org/instructions-for-reviewers/"
       - "https://blog.orvium.io/the-evolving-scholar/"
-    verified_on: "2026-11-23"
+    verified_on: "2026-12-28"
 
   - row_id: hydrosphere
     row_label: "Hydrosphere"
@@ -5356,7 +5356,7 @@ platforms:
       - "https://publichealth.realclearjournals.org/reviewer-guidelines/"
       - "https://publichealth.realclearjournals.org/research-articles/"
       - "https://api.crossref.org/works?filter=type:peer-review,prefix:10.70542&rows=30&sort=published&order=asc"
-    verified_on: "2026-11-23"
+    verified_on: "2026-12-28"
 
   - row_id: bioverlay
     row_label: "biOverlay — editor-initiated reviews of life-science preprints"
@@ -5524,7 +5524,7 @@ platforms:
       - "https://api.crossref.org/works/10.15200/winn.146976.62390"
       - "https://api.crossref.org/works?filter=prefix:10.15200&rows=0&facet=published:*,type-name:*"
       - "https://reimaginereview.asapbio.org/listing/the-winnower/"
-    verified_on: "2026-11-26"
+    verified_on: "2026-12-28"
 
   - row_id: grassroots_journals
     row_label: "Grassroots Journals — demonstration journal assessing published articles on homogenisation of climate station data"
@@ -5715,7 +5715,7 @@ platforms:
       - "https://api.crossref.org/works/10.31234/osf.io/e3c7p"
       - "https://api.crossref.org/works/10.31234/osf.io/a7jhu"
       - "https://api.crossref.org/works/10.31234/osf.io/hxnum_v2"
-    verified_on: "2026-11-26"
+    verified_on: "2026-12-28"
 
   - row_id: faculty_opinions
     row_label: "Faculty Opinions (H1 Connect) — expert recommendations of published articles"
@@ -5809,7 +5809,7 @@ platforms:
       - "https://api.crossref.org/works?filter=prefix:10.3410,type:dataset&sort=created&order=desc&rows=20"
       - "https://api.crossref.org/works?filter=prefix:10.3410,relation.type:is-review-of&rows=0"
       - "https://reimaginereview.asapbio.org/listing/facultyopinions/"
-    verified_on: "2026-11-26"
+    verified_on: "2026-12-28"
 
   - row_id: joss
     row_label: "Journal of Open Source Software (JOSS)"
@@ -6197,4 +6197,4 @@ platforms:
       - "https://www.crimrxiv.com/pub/8jfu5zbb"
       - "https://qualitativecriminology.pubpub.org/how-we-review"
       - "https://dc.swosu.edu/qc/"
-    verified_on: "2026-11-30"
+    verified_on: "2026-12-28"

@@ -4882,6 +4882,13 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   `prereview` has human evaluation: one row moves from false/none to
   false/ratings in the 2x3 table. `airaxiv` has automated evaluation
   and belongs to no cell.
+- Note of 2026-12-28: the rule that the most formal outcome is recorded
+  is stated in D-122. The saved file of `airaxiv` holds the overall
+  score and the heading of the scores by dimension, not their values;
+  the note of the row says so. The clause of the note of `prereview`
+  that the prompts with ratings belong to one format only is withdrawn:
+  the announcement of 2023 speaks of questions at the end of every
+  review workflow.
 
 ## D-120: Biophysics Colab and LSE Foundation: evaluation_outcome
 
@@ -4929,6 +4936,12 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   rows becomes 2026-12-28 (D-114). In the 2x3 table one row moves from
   false/ratings to false/decision and one from false/none to
   false/narrative.
+- Note of 2026-12-28: `editorial_decision_observed` of
+  `biophysics_colab` becomes `binary`, as in the other rows with
+  `binary_editorial_decision`; the decision is to endorse or not, and
+  no rejection is published. The words "is its only output" on
+  `life_science_editors_foundation` are withdrawn: no file states
+  them. The rule on tracks in item 3 is stated in D-122.
 
 ## D-121: Materials Open Research: closure
 
@@ -4953,3 +4966,36 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   minus one, `closed` plus one); the series stays open to the cutoff
   under the D-024 convention. No rule defines `dormant`; the rule is
   left to the next release.
+
+## D-122: Services with several formats or tracks: evaluation_outcome
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** D-119 records the most formal outcome of a service
+  with three review formats, and D-120 limits a row to one of two
+  tracks of a journal. An independent check found that neither rule
+  is stated in the classification scheme or in the dictionary. Which
+  rule holds?
+- **Options considered:** (a) state the rule in the scheme; (b) record
+  the outcome of the most frequent format; (c) split such services
+  into one row per format or track.
+- **Decision:** (a), in two parts.
+  1. Where a service runs several formats or tracks within the
+     workflow that the row describes, `evaluation_outcome` records the
+     most formal outcome among them, in the order
+     `binary_editorial_decision` or `binary_mechanistic_rule`,
+     `ratings`, `narrative`, `none`. The note names the format or
+     track that carries the value. The share of a format is not a
+     criterion; where it is unknown, the confidence is lowered.
+  2. A track on which the work is evaluated before it is public fails
+     criterion 1 and lies outside the row.
+  Option (b) needs shares that the pages of the services do not give.
+  Option (c) is left open for a later release.
+- **Evidence:** entries D-119 (`prereview`) and D-120, item 3
+  (`journal_of_the_academy_of_public_health`); report of the
+  independent check of 2026-12-28, kept outside the repository.
+- **Consequences:** one paragraph is added to
+  `config/classification_scheme.md`. No value changes. The rule was
+  applied to the two rows named above only; the other rows were not
+  read again under it, and that pass is left to the next release.
