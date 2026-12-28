@@ -3337,7 +3337,7 @@ platforms:
     status: active
     launch_year: 2022
     model_since: 2022
-    model_note: null
+    model_note: "Volunteers of the foundation with experience in publishing, career development and research write signed assessments of preprints by scientists from underrepresented groups; an assessment names the reviewer and possible conflicts of interest and describes the background, the main question, the advance and the significance of the study. The assessments are shown on Sciety. The Sciety catalogue of groups showed 17 evaluations on 2026-12-26, the latest dated 2025-08-30. No closure is announced, and the site of the foundation was online on 2026-12-28, hence active."
     coverage_start_year: 2022
     coverage_end_year: null
     discipline_scope: life_sciences
@@ -3391,7 +3391,7 @@ platforms:
     evidence_url:
       - https://sciety.org/groups/life-science-editors-foundation/about
       - https://www.lifescienceeditors.org/foundation
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   - row_id: life_science_editors
     row_label: "Life Science Editors — editorial assessments of preprints"
