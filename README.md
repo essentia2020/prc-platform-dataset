@@ -168,7 +168,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `access_microbiology` | Microbiology Society | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | both | first_public_posting | run-derived–cutoff | machine_readable |
 | `review_commons` | Review Commons (EMBO and ASAPbio) | `author_initiated` (high) | `false`, `none` (high) | both | earliest_qualifying_evaluation | 2020–cutoff | machine_readable |
 | `peerref` | PeerRef | `author_initiated` (high) | `false`, `none` (high) | both | earliest_qualifying_evaluation | 2022–cutoff | partial_coverage |
-| `biophysics_colab` | Science Colab | `mixed` (low) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
+| `biophysics_colab` | Science Colab | `mixed` (low) | `false`, `binary_editorial_decision` (medium) | both | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
 | `qeios_hosted_works` | Qeios Ltd | `author_initiated` (medium) | `true`, `binary_mechanistic_rule` (medium) | crossref | first_public_posting | 2019–cutoff | partial_coverage |
 | `qeios_external_works` | Qeios Ltd | `community_initiated` (medium) | `false`, `ratings` (high) | crossref | earliest_qualifying_evaluation | 2020–cutoff | partial_coverage |
 | `prereview` | PREreview (fiscally sponsored by Code for Science & Society) | `community_initiated` (medium) | `false`, `ratings` (medium) | sciety | earliest_qualifying_evaluation | 2019–cutoff | partial_coverage |
@@ -178,7 +178,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `asapbio_crowd_review` | ASAPbio | `community_initiated` (medium) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
 | `asapbio_scielo_crowd_review` | ASAPbio with SciELO Preprints | `community_initiated` (medium) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
 | `ncrc` | Johns Hopkins Bloomberg School of Public Health | `community_initiated` (high) | `false`, `narrative` (high) | sciety | earliest_qualifying_evaluation | 2020–2022 | defunct |
-| `life_science_editors_foundation` | Life Science Editors Foundation | `mixed` (low) | `false`, `none` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
+| `life_science_editors_foundation` | Life Science Editors Foundation | `mixed` (low) | `false`, `narrative` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
 | `life_science_editors` | Life Science Editors | `mixed` (low) | `false`, `narrative` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
 | `the_unjournal` | The Unjournal | `mixed` (medium) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2023–cutoff | partial_coverage |
 | `scienceopen_reviews` | ScienceOpen GmbH | `mixed` (medium) | `false`, `ratings` (medium) | none | earliest_qualifying_evaluation | 2014–cutoff | not_machine_readable |

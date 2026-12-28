@@ -819,11 +819,10 @@ platforms:
     organisation_id: f1000
     organisation_name: "F1000 Research Ltd (Taylor & Francis)"
     prc_role: integrated_platform
-    status: dormant
+    status: closed
     launch_year: 2021
     model_since: 2021
-    model_note: >-
-      D-052: F1000-hosted venue announced on 2021-09-29 and open for submissions from November 2021 (launch 2021); 29 journal-article records 2022–2024 (first articles 2022, last new submission and last issued 2024-06-03). Dormant: not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned record under ISSN 2754-7531); confirmed against Crossref and the venue site on 2026-10-27.
+    model_note: "D-052: F1000-hosted venue announced on 2021-09-29 and announced to be open for submissions from November 2021 (launch 2021); 29 journal-article records 2022–2024 (first articles 2022, last new submission and last issued 2024-06-03). Not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned record under ISSN 2754-7531); confirmed against Crossref and the venue site on 2026-10-27. D-121: the venue site carries a banner stating that the venue has now closed for submissions (file materials_open_research__20261225__05.pdf, p. 1; seen on 2026-12-27); no successor is named; closure date not stated; open series to the cutoff under the D-024 convention."
     coverage_start_year: 2021
     coverage_end_year: null
     discipline_scope: physical_sciences
@@ -874,7 +873,7 @@ platforms:
       - https://api.crossref.org/works?filter=issn:2754-7531,type:journal-article&rows=0
       - https://newsroom.taylorandfrancisgroup.com/taylor-francis-launches-first-open-research-publishing-platform-with-f1000/
       - https://think.f1000research.com/materialsopenresearch/
-    verified_on: "2026-10-27"
+    verified_on: "2026-12-28"
 
   - row_id: cobot
     row_label: "Cobot"
@@ -2655,10 +2654,8 @@ platforms:
       contact the service for advice on their preprint. Author consent is a
       prerequisite, which departs from pure community initiation; the share of
       author-requested versus curator-identified preprints is not documented.
-    configuration_confidence: high
-    configuration_note: >-
-      Consolidated reports and endorsements are appended to preprints hosted
-      elsewhere; no rejection; some preprints receive an endorsement.
+    configuration_confidence: medium
+    configuration_note: "Consolidated reports and endorsements are appended to preprints hosted elsewhere; no rejection; some preprints receive an endorsement. The curators endorse a finalised preprint as a Curated Preprint or do not; reviewers assign no grade, and no page of the service states a scale: the scale is named by a label of the Sciety descriptor only. A status given by curators is a binary editorial decision (D-120). Medium: a preprint that is not endorsed carries no public mark."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -2675,7 +2672,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: ratings
+    evaluation_outcome: binary_editorial_decision
     evaluation_mode: human
     data_source: both
     register_status: quantified
@@ -2713,7 +2710,7 @@ platforms:
     evidence_url:
       - https://www.sciencecolab.org/biophysics-colab
       - https://sciety.org/groups/biophysics-colab/about
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   # ------------------------------------------------------------------ Qeios
   - row_id: qeios_hosted_works
@@ -3350,7 +3347,7 @@ platforms:
       read (robots restriction), so the classification rests on secondary
       evidence. D-020 approves inclusion and mixed (low).
     configuration_confidence: medium
-    configuration_note: "Signed editorial-style assessments of preprints hosted elsewhere; no decision."
+    configuration_note: "Signed editorial-style assessments of preprints hosted elsewhere; no decision. The assessment is given in the name of the service, is its only output and judges the study as a whole in text without a scale, in the same words as in the row life_science_editors; hence narrative (D-120)."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -3367,7 +3364,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: narrative
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -5366,18 +5363,7 @@ platforms:
     classification_note: >-
       Authors submit; the journal invites the reviewers.
     configuration_confidence: medium
-    configuration_note: >-
-      Row-specific ruling of 2026-11-23, provisional. The journal allows a
-      work to be published before its reviews arrive; a manuscript with a
-      member of the Academy among its authors is published, other
-      manuscripts pass editorial and reviewer assessment first. Of the five
-      works with reviews published after the launch package, three were
-      public before their reviews; for two of the three the date of the
-      review is the Crossref date only. No page states whether an author is
-      a member, so reviews before posting cannot be ruled out for these
-      works. Reviews are signed or anonymous at the reviewer's choice and
-      receive DOIs; Crossref holds 17 peer-review records, two of them
-      closing statements of reviewers.
+    configuration_note: "Row-specific ruling of 2026-11-23, provisional. The journal allows a work to be published before its reviews arrive; a manuscript with a member of the Academy among its authors is published, other manuscripts pass editorial and reviewer assessment first. Of the five works with reviews published after the launch package, three were public before their reviews; for two of the three the date of the review is the Crossref date only. No page states whether an author is a member, so reviews before posting cannot be ruled out for these works. Reviews are signed or anonymous at the reviewer's choice and receive DOIs; Crossref holds 17 peer-review records, two of them closing statements of reviewers. The row covers the track of manuscripts with a member of the Academy among the authors. On the other track editors decide on publication with the guidance of reviewers before the work appears; that is review before publication and lies outside this row, so the value none describes the member track (D-120)."
     provisional: true
     publish_arrangement: platform_own
     review_arrangement: platform_own

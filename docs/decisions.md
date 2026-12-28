@@ -4882,3 +4882,74 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   `prereview` has human evaluation: one row moves from false/none to
   false/ratings in the 2x3 table. `airaxiv` has automated evaluation
   and belongs to no cell.
+
+## D-120: Biophysics Colab and LSE Foundation: evaluation_outcome
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** An independent check of the register against the saved
+  files disagreed with `evaluation_outcome` of `biophysics_colab`
+  (`ratings`), `life_science_editors_foundation` (`none`) and
+  `journal_of_the_academy_of_public_health` (`none`). Which values do
+  the rows take?
+- **Options considered:** (a) change the first two rows and keep the
+  third; (b) keep all three; (c) change all three.
+- **Decision:** (a).
+  1. `biophysics_colab`: `binary_editorial_decision`, confidence
+     `medium`. The curators endorse a finalised preprint as a Curated
+     Preprint or do not. Reviewers assign no grade and no page of the
+     service states a scale; `ratings` rested on a label of the Sciety
+     descriptor and requires that no status follows. Medium, because
+     a preprint that is not endorsed carries no public mark.
+  2. `life_science_editors_foundation`: `narrative`, as in the row
+     `life_science_editors`. Both Sciety pages describe the assessment
+     in the same words; it is given in the name of the service, is its
+     only output and judges the study as a whole in text.
+  3. `journal_of_the_academy_of_public_health` keeps `none`. The row
+     covers the track of manuscripts with a member of the Academy
+     among the authors. On the other track editors decide on
+     publication before the work appears; that is review before
+     publication and lies outside the row. The row stays provisional.
+- **Evidence:** files of the three rows.
+  1. `biophysics_colab__20261226__06.pdf`, p. 2: finalised preprints
+     that meet the criteria are endorsed as a Curated Preprint;
+     `biophysics_colab__20261225__02.pdf`, p. 2: reviewers do not pass
+     judgement on the significance of a study.
+  2. `life_science_editors_foundation__20261225__01.pdf`, p. 1: the
+     assessment includes, in the view of the service, the background,
+     the main question, the advance and the significance; p. 2: the
+     descriptor names no decision.
+  3. `journal_of_the_academy_of_public_health__20261226__02.pdf`,
+     p. 1: editors seek the guidance of reviewers on publishing
+     decisions for manuscripts of authors who are not members.
+- **Consequences:** two rows change in `config/platforms.csv` and
+  `config/platforms.yaml`, three notes change; the platform table of
+  the README changes in two lines; `verified_on` of the two changed
+  rows becomes 2026-12-28 (D-114). In the 2x3 table one row moves from
+  false/ratings to false/decision and one from false/none to
+  false/narrative.
+
+## D-121: Materials Open Research: closure
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** The register holds `materials_open_research` with
+  `status = dormant` (D-052). The venue site carries a banner stating
+  that the venue has closed for submissions. Which status does the row
+  take?
+- **Options considered:** (a) `status = closed`, `coverage_end_year`
+  left empty, as for `cobot` (D-111); (b) leave `dormant`.
+- **Decision:** (a). `status: closed`; `coverage_end_year` stays empty;
+  `model_note` gains the statement required for a closed row without
+  an end year. The axis values and the confidence stay.
+- **Evidence:** file `materials_open_research__20261225__05.pdf`, p. 1:
+  banner that the venue has now closed for submissions; no successor
+  and no date are given. Register, `model_note` of the row (D-052):
+  last new submission and last issued 2024-06-03.
+- **Consequences:** one row changes in `config/platforms.csv` and
+  `config/platforms.yaml`; counts by status change by one (`dormant`
+  minus one, `closed` plus one); the series stays open to the cutoff
+  under the D-024 convention. No rule defines `dormant`; the rule is
+  left to the next release.
