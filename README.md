@@ -25,7 +25,7 @@ platform exhibits. See `docs/analysis_plan.md`.
   (one row per register item) and `config/excluded_candidates.yaml`;
   `docs/register_construction.md` explains how the list was assembled.
 - How many works per platform and year? `reports/tables/works_by_row_year.csv`
-  (one row per series) and `reports/tables/register_summary.csv` (totals).
+  (one row per item and year) and `reports/tables/register_summary.csv` (totals).
 - How do initiation classes compare? `reports/tables/unique_works_by_class_year.csv`
   (deduplicated within class; `docs/analysis_plan.md` for the unit-of-analysis
   rule). The two workflow features of each row (`publishes_work`,

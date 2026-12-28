@@ -1,6 +1,6 @@
 # Platform register — source of truth for PRC Platform Dataset 1.6.1
 #
-# Rows are observation series, not organisations. One organisation may own
+# Rows are items, not organisations. One organisation may own
 # several rows (linked by organisation_id) when different counting events are
 # observed. Series are comparable over time within a row, never between rows.
 #
@@ -2352,7 +2352,7 @@ platforms:
     model_note: >-
       D-017: determine the series start from qualifying events in the completed
       local run, not from an assumed 2023 start. The journal's 2019 launch is
-      not the start of the open-platform observation series. D-060: the
+      not the start of the open-platform yearly series. D-060: the
       qualifying event is a posted-content record (preprint version .v1/.v2 of
       an acmi.0 stem); conference abstracts and journal-article records without
       a posted-content record of the same stem never set the start.
@@ -3223,7 +3223,7 @@ platforms:
     classification_note: >-
       Portuguese-language crowd review of infectious-disease preprints on
       SciELO Preprints, organised in the same way as the ASAPbio crowd review;
-      separate Sciety group, therefore a separate observation series.
+      separate Sciety group, therefore a separate item.
     configuration_confidence: high
     configuration_note: "Synthesised crowd reviews of preprints hosted on SciELO Preprints."
     provisional: false

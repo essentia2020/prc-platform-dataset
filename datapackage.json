@@ -22,7 +22,7 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_id", "description": "Identifier of the register row (item).", "type": "string", "constraints": {"required": true}},
           {"name": "row_label", "description": "Name of the register row.", "type": "string"},
           {"name": "organisation_id", "description": "Identifier of the organisation that operates the service; shared by the rows of one organisation.", "type": "string"},
           {"name": "organisation_name", "description": "Name of the operating organisation.", "type": "string"},
@@ -193,7 +193,7 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_id", "description": "Identifier of the register row (item).", "type": "string", "constraints": {"required": true}},
           {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
           {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
           {"name": "coverage", "description": "Coverage status of the cell.", "type": "string", "constraints": {"enum": ["complete", "year_to_date", "partial_coverage", "partial_known_scope", "no_data", "not_applicable"]}},
@@ -239,7 +239,7 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_id", "description": "Identifier of the register row (item).", "type": "string", "constraints": {"required": true}},
           {"name": "row_label", "description": "Name of the register row.", "type": "string"},
           {"name": "organisation_id", "description": "Identifier of the organisation that operates the service; shared by the rows of one organisation.", "type": "string"},
           {"name": "prc_role", "description": "Role of the service in the Publish-Review-Curate model.", "type": "string", "constraints": {"enum": ["integrated_platform", "review_service", "curation_service", "overlay_journal"]}},
@@ -303,7 +303,7 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_id", "description": "Identifier of the register row (item).", "type": "string", "constraints": {"required": true}},
           {"name": "organisation_id", "description": "Identifier of the organisation that operates the service; shared by the rows of one organisation.", "type": "string"},
           {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"enum": ["author_initiated", "community_initiated", "mixed"]}},
           {"name": "classification_confidence", "description": "Confidence of the assignment of initiation_class.", "type": "string", "constraints": {"enum": ["high", "medium", "low"]}},
@@ -337,7 +337,7 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_id", "description": "Identifier of the register row (item).", "type": "string", "constraints": {"required": true}},
           {"name": "initiation_class", "description": "First axis of the classification: who initiates the evaluation.", "type": "string", "constraints": {"enum": ["author_initiated", "community_initiated", "mixed"]}},
           {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
           {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
@@ -453,7 +453,7 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          {"name": "row_id", "description": "Identifier of the register row (observation series).", "type": "string", "constraints": {"required": true}},
+          {"name": "row_id", "description": "Identifier of the register row (item).", "type": "string", "constraints": {"required": true}},
           {"name": "year", "description": "Calendar year of the cell.", "type": "integer", "constraints": {"required": true}},
           {"name": "year_label", "description": "Year as text; the cutoff year carries a year-to-date mark with the cutoff date.", "type": "string"},
           {"name": "count", "description": "Works of the row counted in the year; empty when the cell is not observable.", "type": "integer"},

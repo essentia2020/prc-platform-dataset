@@ -28,7 +28,7 @@ organisations already represented, 2 in the excluded-candidates file and 23
 without a match by organisation name; of the latter, eight services that may
 operate an evaluation workflow were recorded as pending candidates under
 D-072, and the remainder are funders, libraries and infrastructure bodies
-rather than candidate observation series.
+rather than candidate items.
 
 The search of November 2026 followed a protocol with named sources and a
 stopping rule (D-093). The outcome of every entry of every source is kept in
