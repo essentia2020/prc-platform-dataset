@@ -2873,9 +2873,7 @@ platforms:
       existence of the request route lowers confidence to medium.
       D-018 confirms community_initiated.
     configuration_confidence: medium
-    configuration_note: >-
-      Community reviews of preprints hosted elsewhere, archived in a Zenodo
-      community with DOIs; reviewers may use a pseudonym.
+    configuration_note: "Community reviews of preprints hosted elsewhere, archived in a Zenodo community with DOIs; reviewers may use a pseudonym. One of the three formats, the Structured PREreview, publishes fixed graded answers to set questions, which the service calls ratings (for example on the methods and on whether the preprint is ready for the attention of an editor); no decision or status follows, and the prompts with ratings belong to this format only. The most formal outcome is recorded, hence ratings (D-119). Medium: the share of Structured PREreviews among all PREreviews is not established."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -2892,7 +2890,7 @@ platforms:
     review_has_doi: true
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: sciety
     register_status: quantified
@@ -2920,7 +2918,7 @@ platforms:
       - https://prereview.org/
       - https://prereview.org/request-a-prereview
       - https://sciety.org/groups/prereview/about
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   # -------------------------------------------------------------- preLights
   - row_id: prelights
@@ -4941,7 +4939,7 @@ platforms:
     classification_note: >-
       Authors post their own papers on the platform.
     configuration_confidence: medium
-    configuration_note: "The AI evaluation is not a publication decision: a paper scored 2.7 out of 10 stayed public, and one paper was public before its evaluation. The text of the evaluation is shown to readers on the page of the paper (two records read on 2026-12-28); the terms of use state that the outputs do not constitute peer review or publication decisions."
+    configuration_note: "The AI evaluation is not a publication decision: a paper scored 2.7 out of 10 stayed public, and one paper was public before its evaluation. The text of the evaluation is shown to readers on the page of the paper (two records read on 2026-12-28); the terms of use state that the outputs do not constitute peer review or publication decisions. The review tab of a paper shows scores by dimension and an overall score out of ten (5.0/10 on a record read on 2026-12-28); scores without a decision are ratings (D-119)."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -4959,7 +4957,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: unknown
-    evaluation_outcome: narrative
+    evaluation_outcome: ratings
     evaluation_mode: automated
     data_source: none
     register_status: register_only

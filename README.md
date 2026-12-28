@@ -171,7 +171,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `biophysics_colab` | Science Colab | `mixed` (low) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2021–cutoff | machine_readable |
 | `qeios_hosted_works` | Qeios Ltd | `author_initiated` (medium) | `true`, `binary_mechanistic_rule` (medium) | crossref | first_public_posting | 2019–cutoff | partial_coverage |
 | `qeios_external_works` | Qeios Ltd | `community_initiated` (medium) | `false`, `ratings` (high) | crossref | earliest_qualifying_evaluation | 2020–cutoff | partial_coverage |
-| `prereview` | PREreview (fiscally sponsored by Code for Science & Society) | `community_initiated` (medium) | `false`, `none` (medium) | sciety | earliest_qualifying_evaluation | 2019–cutoff | partial_coverage |
+| `prereview` | PREreview (fiscally sponsored by Code for Science & Society) | `community_initiated` (medium) | `false`, `ratings` (medium) | sciety | earliest_qualifying_evaluation | 2019–cutoff | partial_coverage |
 | `prelights` | The Company of Biologists | `community_initiated` (high) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2018–cutoff | partial_coverage |
 | `rapid_reviews_infectious_diseases` | MIT Press | `community_initiated` (high) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2020–cutoff | machine_readable |
 | `arcadia_science` | Arcadia Science | `community_initiated` (high) | `false`, `none` (high) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
@@ -198,7 +198,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `discrete_analysis` | Discrete Analysis | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2016–cutoff | not_machine_readable |
 | `llmxive_reviewed_preprints` | llmXive | `community_initiated` (medium) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
 | `xsci` | XSci | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
-| `airaxiv` | AiraXiv | `author_initiated` (medium) | `true`, `narrative` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `airaxiv` | AiraXiv | `author_initiated` (medium) | `true`, `ratings` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
 | `cadernos_de_linguistica` | Associação Brasileira de Linguística (Abralin) | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2020–cutoff | not_machine_readable |
 | `orvium` | Orvium Labs, S.L.U. | `author_initiated` (medium) | `true`, `unknown` (low) (provisional) | none | first_public_posting | 2020–cutoff | not_machine_readable |
 | `hydrosphere` | Tsinghua University Press | `author_initiated` (high) | `true`, `binary_mechanistic_rule` (medium) | none | first_public_posting | 2024–cutoff | not_machine_readable |

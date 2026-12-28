@@ -4845,3 +4845,40 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
 - **Consequences:** no field of the register changes. The requirement
   that an assignment with medium or low confidence has an entry in this
   log is met for the six rows.
+
+## D-119: PREreview and AiraXiv: evaluation_outcome
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** The register holds `prereview` with
+  `evaluation_outcome = none` and `airaxiv` with `narrative`. An
+  independent check of the register against the saved files found public
+  scores in both services. Which value do the rows take?
+- **Options considered:** (a) `ratings` for both rows; (b) keep `none`
+  for `prereview`, because the share of reviews with graded answers is
+  not known, and `narrative` for `airaxiv`.
+- **Decision:** (a). `evaluation_outcome: ratings` in both rows; the
+  other features stay. The ground is the same as in D-115 and D-117:
+  scores without a decision are `ratings`, and the most formal outcome
+  of a service is recorded. An unknown share of one format is not a
+  criterion of the definitions and lowers the confidence only.
+- **Evidence:** files of the two rows, read on 2026-12-28.
+  1. PREreview: a published Structured PREreview shows fixed graded
+     answers to set questions, among them one on the methods and one
+     on whether the preprint is ready for the attention of an editor
+     (files `prereview__20261228__90.pdf` and
+     `prereview__20261228__91.pdf`); the service calls the answers
+     ratings (file `prereview__20261226__06.pdf`, p. 3). No decision or
+     status follows.
+  2. AiraXiv: the review tab of a paper shows scores by dimension and
+     an overall score out of ten (file `airaxiv__20261228__90.pdf`,
+     p. 2 and 3). The pages saved earlier stopped before the scores.
+     The terms of use state that the outputs are not publication
+     decisions.
+- **Consequences:** two rows change in `config/platforms.csv` and
+  `config/platforms.yaml`; the platform table of the README changes in
+  two lines; `verified_on` of `prereview` becomes 2026-12-28 (D-114).
+  `prereview` has human evaluation: one row moves from false/none to
+  false/ratings in the 2x3 table. `airaxiv` has automated evaluation
+  and belongs to no cell.
