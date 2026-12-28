@@ -6222,20 +6222,7 @@ platforms:
     status: active
     launch_year: 2019
     model_since: 2019
-    model_note: >-
-      A submission is posted as a preprint with a DOI after an assessment
-      by an editor ("approved for peer review by the editorial board"); this
-      is editorial screening before posting (D-088, D-095). Signed reviews
-      are public on the page of the preprint before the editorial decision,
-      and a preprint declined after review stays public. The journal moved
-      from ScienceOpen to its present platform on 2024-02-05. Until then
-      reviews were registered with Crossref as records of ScienceOpen that
-      name the preprint as their target; 80 of the 144 works counted on
-      2026-11-22 have such a review and none posted in 2024 or later. On
-      the present platform a review carries no DOI of its own and no reply
-      of authors was found for preprints of 2024 and later.
-      `review_has_doi`, `review_to_object_relation` and
-      `public_author_response` rest on the works of 2019 to 2023.
+    model_note: "A submission is posted as a preprint with a DOI after an assessment by an editor (\"approved for peer review by the editorial board\"); this is editorial screening before posting (D-088, D-095). Signed reviews are public on the page of the preprint before the editorial decision, and a preprint declined after review stays public. The journal moved from ScienceOpen to its present platform on 2024-02-05. Until then reviews were registered with Crossref as records of ScienceOpen that name the preprint as their target; 80 of the 144 works counted on 2026-11-22 have such a review and none posted in 2024 or later. On the present platform seven reviews were registered with Crossref by the publisher between April and December 2024 (DOIs of the form 10.14324/111.444/ucloe.<article>.r<number>) and none after that up to 2026-12-28; the page of a preprint posted on 2024-11-08 lists two signed reviews without a DOI. No reply of authors was found for preprints of 2024 and later. `review_has_doi`, `review_to_object_relation` and `public_author_response` rest on the works of 2019 to 2023."
     coverage_start_year: 2019
     coverage_end_year: null
     discipline_scope: multidisciplinary
@@ -6244,7 +6231,7 @@ platforms:
     classification_confidence: high
     classification_note: null
     configuration_confidence: high
-    configuration_note: null
+    configuration_note: "A submission is posted by the journal as a preprint with a DOI after an editor confirms suitability; signed reviews are public on the page of the preprint, and at least two must be public before the editorial decision on publication in the journal; the decision of the editor is final. All versions and comments stay public."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
