@@ -3590,7 +3590,7 @@ platforms:
     review_has_doi: unknown
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -3613,7 +3613,7 @@ platforms:
     evidence_url:
       - https://about.scienceopen.com/peer-review-guidelines/
       - https://about.scienceopen.com/wp-content/uploads/2014/12/141124_SO_EuroScientist.pdf
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   - row_id: octopus
     row_label: "Octopus — open post-publication peer review"
@@ -3898,7 +3898,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -3928,7 +3928,7 @@ platforms:
       - "https://blog.researchhub.foundation/funding/"
       - "https://blog.researchhub.foundation/how-to-reform-science-funding/"
       - "https://www.researchhub.com/tos"
-    verified_on: "2026-11-19"
+    verified_on: "2026-12-28"
 
   - row_id: screenit
     row_label: "ScreenIT (Automated Screening Working Group)"

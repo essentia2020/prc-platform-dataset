@@ -4707,3 +4707,34 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   of the README changes in one line; `verified_on` becomes 2026-12-28
   (D-114). The row has automated evaluation and belongs to no cell of
   the 2x3 table, so the table does not change.
+
+## D-117: ScienceOpen reviews and ResearchHub proposals: evaluation_outcome
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** The register holds `scienceopen_reviews` and
+  `researchhub_funding_proposals` with `evaluation_outcome = none`.
+  Reviews on both services carry scores. Which value do the rows take?
+- **Options considered:** (a) `ratings` for both rows; (b) keep `none`,
+  because neither service takes a decision on the work.
+- **Decision:** (a). `evaluation_outcome: ratings` in both rows; the
+  other features stay. The ground is the same as in D-115: scores
+  without a decision are `ratings` in the vocabulary of D-108.
+- **Evidence:** files of the two rows read on 2026-12-28.
+  1. ScienceOpen: every review requires an assessment on four points
+     with five stars (importance, validity, completeness,
+     comprehensibility), stated by the co-founder in 2014; a review
+     page shows an average rating and the four rating fields. No
+     decision on the article is taken.
+  2. ResearchHub: the documentation asks the reviewer for an overall
+     score and scores on three criteria; the page of a proposal shows
+     a score computed from assessed reviews (3.0 from one review on the
+     example). The documentation states that reviews do not decide
+     funding and give funders context.
+- **Consequences:** two rows change in `config/platforms.csv` and
+  `config/platforms.yaml`; the platform table of the README changes in
+  two lines; `verified_on` becomes 2026-12-28 (D-114). Both rows have
+  human evaluation, so two cells of the 2x3 table change: one row
+  moves from false/none to false/ratings and one from true/none to
+  true/ratings.

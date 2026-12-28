@@ -180,11 +180,11 @@ but not included are in `config/excluded_candidates.yaml`.
 | `life_science_editors_foundation` | Life Science Editors Foundation | `mixed` (low) | `false`, `none` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
 | `life_science_editors` | Life Science Editors | `mixed` (low) | `false`, `narrative` (medium) | sciety | earliest_qualifying_evaluation | 2022–cutoff | machine_readable |
 | `the_unjournal` | The Unjournal | `mixed` (medium) | `false`, `ratings` (high) | both | earliest_qualifying_evaluation | 2023–cutoff | partial_coverage |
-| `scienceopen_reviews` | ScienceOpen GmbH | `mixed` (medium) | `false`, `none` (medium) | none | earliest_qualifying_evaluation | 2014–cutoff | not_machine_readable |
+| `scienceopen_reviews` | ScienceOpen GmbH | `mixed` (medium) | `false`, `ratings` (medium) | none | earliest_qualifying_evaluation | 2014–cutoff | not_machine_readable |
 | `octopus` | Octopus Publishing CIC with Jisc | `author_initiated` (high) | `true`, `none` (high) | none | first_public_posting | 2022–cutoff | not_machine_readable |
 | `peeriodicals` | The PubPeer Foundation | `community_initiated` (medium) | `false`, `binary_editorial_decision` (medium) | none | earliest_qualifying_evaluation | 2018–2026 | not_machine_readable |
 | `digital_csic_review_module` | Spanish National Research Council (CSIC) | `author_initiated` (high) | `false`, `ratings` (medium) | none | earliest_qualifying_evaluation | 2016–2018 | not_machine_readable |
-| `researchhub_funding_proposals` | ResearchHub Foundation with ResearchHub, Inc. | `author_initiated` (medium) | `true`, `none` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
+| `researchhub_funding_proposals` | ResearchHub Foundation with ResearchHub, Inc. | `author_initiated` (medium) | `true`, `ratings` (medium) | none | first_public_posting | 2025–cutoff | not_machine_readable |
 | `screenit` | Automated Screening Working Group | `community_initiated` (high) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2020–2022 | not_machine_readable |
 | `episciences_published_review_reports` | CCSD (CNRS, Inria, INRAE) | `author_initiated` (medium) | `true`, `binary_editorial_decision` (low) (provisional) | none | final_article | 2021–cutoff | not_machine_readable |
 | `the_scientific_review` | The Scientific Review | `author_initiated` (medium) | `true`, `none` (medium) | none | first_public_posting | 2026–cutoff | not_machine_readable |
