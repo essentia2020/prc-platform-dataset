@@ -248,7 +248,7 @@ are counted in `docs/search_log.csv`.
 | `entry` | string | name of the entry as the source gives it; unique within a source | `PREreview` |
 | `entry_url` | URL | address of the entry in the source | — |
 | `outcome` | enum | `register_row`, `excluded`, `covered_by_row`, `not_candidate`, `not_verifiable`, `pending` | `register_row` |
-| `outcome_id` | string or empty | `row_id` for `register_row` and `covered_by_row`; `candidate_id` for `excluded`, for `pending` with a record and for `not_candidate` with the basis `tool` and a record; several values separated by `;` | `prereview` |
+| `outcome_id` | string or empty | `row_id` for `register_row` and `covered_by_row`, several `row_id` values joined by `;` when one entry of the source maps to several rows; `candidate_id` for `excluded`, for `pending` with a record and for `not_candidate` with the basis `tool` and a record | `prereview` |
 | `basis` | enum or empty | for `excluded`: `criterion_1`, `criterion_2`, `criterion_3`, equal to `failed_criterion` of the record; for `not_candidate`: `journal_experiment`, `research_study`, `proposal`, `tool`, `conventional_journal`, `test_records`, `supporting_organisation`, `publisher_journal_reports`, `non_review_record`; otherwise empty | `criterion_2` |
 | `evidence_url` | URL | page that supports the outcome | — |
 | `checked_on` | date | — | `2026-11-23` |
