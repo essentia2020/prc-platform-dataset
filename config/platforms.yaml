@@ -6046,41 +6046,7 @@ platforms:
     status: active
     launch_year: 2014
     model_since: 2014
-    model_note: >-
-      Journals published on Wikiversity by a user group of the Wikimedia
-      movement: WikiJournal of Medicine (created on 2014-03-25 as Wikiversity
-      Journal of Medicine; the publisher was renamed WikiJournal on
-      2016-09-07), WikiJournal of Science (first regular issue 2018) and
-      WikiJournal of Humanities (first issue 2018). The group was recognised
-      in 2016, registered in Sweden in 2017 and in Connecticut, United States,
-      on 2020-06-22; the country is that of the current registration. A fourth
-      journal, of psychology, psychiatry and behavioural sciences, is listed
-      since 2023 with its first issue marked as upcoming and is not part of
-      this row. An author can submit in three ways: as a public preprint on
-      the preprint pages of the group, as a public Wikipedia article, or by
-      e-mail in confidence; the share of confidential submissions is not
-      established, hence provisional. A check of 2026-11-27 covered the 135
-      works that carry a dated public review; 134 could be measured. For 116
-      of them the page of the manuscript on Wikiversity was older than the
-      first review by a day or more and held, at the date of the review, at
-      least 5,000 bytes or at least half of its present text. Of the other 18,
-      the page of 4 was created after the date of the review, the page of 6 on
-      the same day, the page of 7 was older but held a stub, and 1 was a short
-      page of images. The check shows that a page existed and how large it
-      was, not what it said, and it covers only works whose review is public.
-      In four works checked on 2026-11-23 (accepted in 2014, 2019, 2020 and
-      2026) the manuscript was public on Wikiversity before the first public
-      review, by 15 days to six months; for a pilot of 2012 no public text
-      before the review was found. In the 29 issues of the three journals 113
-      works were listed on 2026-11-23; a dated review was found for 108 of
-      them, the others being two editorials and three volumes of conference
-      proceedings. The papers inside these volumes carry the mark of the site
-      for peer-reviewed pages, but no public report was found for a volume,
-      and they are not counted here; the humanities journal has listed
-      proceedings only since 2025. Counting preprints as well, 135 works carry
-      a dated review, the earliest of 2013 and the latest of 2026-11-21. Until
-      2017-01-04 the medical journal did not require two independent
-      reviewers. Entered under D-100 and D-101.
+    model_note: "Journals published on Wikiversity by a user group of the Wikimedia movement: WikiJournal of Medicine (created on 2014-03-25 as Wikiversity Journal of Medicine; the publisher was renamed WikiJournal on 2016-09-07), WikiJournal of Science (first regular issue 2018) and WikiJournal of Humanities (first issue 2018). The group was recognised in 2016, registered in Sweden in 2017 and in Connecticut, United States, on 2020-06-22; the country is that of the current registration. A fourth journal, of psychology, psychiatry and behavioural sciences, is listed since 2023 with its first issue marked as upcoming and is not part of this row. An author can submit in three ways: as a public preprint on the preprint pages of the group, as a public Wikipedia article, or by e-mail in confidence; the share of confidential submissions is not established, hence provisional. On the confidential route the editorial guidelines of the group require that the work is kept confidential until publication and that discussions of it are held privately, so neither the work nor its review is public before publication; the public submission page is the preferred route (guidelines read on 2026-12-28). A check of 2026-11-27 covered the 135 works that carry a dated public review; 134 could be measured. For 116 of them the page of the manuscript on Wikiversity was older than the first review by a day or more and held, at the date of the review, at least 5,000 bytes or at least half of its present text. Of the other 18, the page of 4 was created after the date of the review, the page of 6 on the same day, the page of 7 was older but held a stub, and 1 was a short page of images. The check shows that a page existed and how large it was, not what it said, and it covers only works whose review is public. In four works checked on 2026-11-23 (accepted in 2014, 2019, 2020 and 2026) the manuscript was public on Wikiversity before the first public review, by 15 days to six months; for a pilot of 2012 no public text before the review was found. In the 29 issues of the three journals 113 works were listed on 2026-11-23; a dated review was found for 108 of them, the others being two editorials and three volumes of conference proceedings. The papers inside these volumes carry the mark of the site for peer-reviewed pages, but no public report was found for a volume, and they are not counted here; the humanities journal has listed proceedings only since 2025. Counting preprints as well, 135 works carry a dated review, the earliest of 2013 and the latest of 2026-11-21. Until 2017-01-04 the medical journal did not require two independent reviewers. Entered under D-100 and D-101."
     coverage_start_year: 2014
     coverage_end_year: null
     discipline_scope: multidisciplinary
@@ -6195,7 +6161,7 @@ platforms:
       - "https://api.crossref.org/works?filter=prefix:10.15347,type:peer-review&rows=3"
       - "https://en.wikiversity.org/w/api.php?action=query&format=json&formatversion=2&list=embeddedin&eititle=Template%3AReview&einamespace=1&eilimit=500&eifilterredir=nonredirects"
       - "https://api.crossref.org/works?filter=prefix:10.15347,type:journal-article&rows=0"
-    verified_on: "2026-11-23"
+    verified_on: "2026-12-28"
 
   - row_id: ucl_open_environment
     row_label: "UCL Open Environment"

@@ -3052,6 +3052,12 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   table of the README and `register_summary.csv` carry low, as decided
   after the probe. The scheme is corrected to low in release 1.6.1. No
   count, table or figure changes.
+- Note of 2026-12-28: the numbers of journals in D-090, D-091 and
+  `docs/search_log.csv` agree with this entry as follows. The catalogue
+  lists 48 journals: 3 form the row and 45 stay outside it. Of the 45,
+  Compositionality is a pending candidate and 44 rest on the record of the
+  excluded platform, which is the number in the note of source 7 of the
+  search log.
 
 ## D-083: EMBO Press and Peerage of Science excluded under criterion 1
 
@@ -4338,6 +4344,10 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
      type `dataset`, which are the open recommendations of the register
      row `faculty_opinions`; whether any of them is a Landmark evaluation
      was not established.
+- Note of 2026-12-28: the date of the freeze is corrected. Two records
+  (`crimrxiv_reviews`, `bible_of_ai_recommendations`) were added to the
+  file on 2026-11-30 (D-093); the statement above that no record is added
+  or removed applies from that date, not from 2026-11-29.
 
 ## D-108: Workflow configuration is recorded as two features; `prc_configuration` is withdrawn
 
@@ -4738,3 +4748,58 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   human evaluation, so two cells of the 2x3 table change: one row
   moves from false/none to false/ratings and one from true/none to
   true/ratings.
+
+## D-118: Six rows entered on 2026-11-23 and 2026-11-30: record of inclusion
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28 (record only, no value changes)
+- decided_by: researcher
+- **Question:** Five rows entered in the register on 2026-11-23
+  (`cadernos_de_linguistica`, `orvium`, `hydrosphere`, `jnos`,
+  `journal_of_the_academy_of_public_health`) and one entered on
+  2026-11-30 (`qualitative_criminology`) carry a medium or low confidence
+  and have no entry of their own in this log. What is recorded for them?
+- **Options considered:** (a) one entry that records the inclusion and
+  the features of the six rows as they stand; (b) one entry per row.
+- **Decision:** (a). Each row meets the three criteria under D-100 and
+  D-101 and is `register_only`. The two features are those of D-108, as
+  read against the pages of the services on 2026-12-24 to 2026-12-28.
+  - `cadernos_de_linguistica`: `author_initiated` (high);
+    `publishes_work: true`, `binary_editorial_decision` (medium); from
+    2020. The preprint is public before review; signed reviews and
+    replies are published with an accepted article.
+  - `orvium`: `author_initiated` (medium); `publishes_work: true`,
+    `evaluation_outcome: unknown` (low); from 2020; provisional. Public
+    reviews were found in five communities, but the row covers all
+    communities of the catalogue, each with its own rules, and no
+    platform-wide rule was found for what follows the review or for a
+    declined work. Hence `unknown` and provisional, although reviews
+    are public.
+  - `hydrosphere`: `author_initiated` (high); `publishes_work: true`,
+    `binary_mechanistic_rule` (medium); from 2024. Two Commended
+    statuses lead to the version of record. Medium: the editors conclude
+    the stage and decide alone on manuscripts not revised.
+  - `jnos`: `author_initiated` (high); `publishes_work: true`,
+    `binary_editorial_decision` (medium); from 2022. Medium: the pages
+    read name a stage of editorial decisions; who takes the decision
+    was not confirmed by a quotation, and no rule was found for a
+    preprint after a negative decision.
+  - `journal_of_the_academy_of_public_health`: `author_initiated`
+    (high); `publishes_work: true`, `evaluation_outcome: none` (medium);
+    from 2025; provisional by the row-specific ruling of 2026-11-23,
+    because reviews before posting cannot be ruled out for part of the
+    works.
+  - `qualitative_criminology`: `author_initiated` (high);
+    `publishes_work: true`, `binary_editorial_decision` (medium); 2021
+    to 2022, closed. The row covers one arrangement of the journal:
+    preprints on CrimRxiv, reviews published there during
+    consideration, a decision of the journal. Medium: the arrangement
+    is read from archived copies. Of the records of Knowledge Futures
+    read on 2026-11-30, two belong to this row; other reviews on
+    CrimRxiv are the excluded record `crimrxiv_reviews` (D-093).
+- **Evidence:** the pages listed in `evidence_url` of the six rows and
+  the saved copies read on 2026-12-24 to 2026-12-28; the notes of each
+  row state what was read and what was not found.
+- **Consequences:** no field of the register changes. The requirement
+  that an assignment with medium or low confidence has an entry in this
+  log is met for the six rows.
