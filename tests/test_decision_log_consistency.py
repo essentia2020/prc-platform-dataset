@@ -26,6 +26,15 @@ def test_decision_attribution(repo_root):
         assert "**Decision:**" in section.group(), decision
 
 
+def test_decision_numbering_has_no_gaps(repo_root):
+    text = (repo_root / "docs/decisions.md").read_text(encoding="utf-8")
+    numbers = [int(m) for m in re.findall(r"^## D-(\d{3})\b", text, re.M)]
+    assert numbers, "no D- headings found in docs/decisions.md"
+    assert numbers == list(range(1, numbers[-1] + 1)), (
+        f"D- headings have gaps or are out of order: last is D-{numbers[-1]:03d}"
+    )
+
+
 def test_current_sites_keep_both_doi_stems(rows):
     pairs = {
         "health_open_research": ("healthopenres", "amrcopenres"),
