@@ -934,7 +934,7 @@ platforms:
     counting_event_date_field: issued
     evidence_url:
       - https://api.crossref.org/works?filter=issn:2752-5813,type:journal-article&rows=0
-    verified_on: "2026-10-27"
+    verified_on: "2026-12-27"
 
   - row_id: bioethics_open_research
     row_label: "Bioethics Open Research"
@@ -2428,7 +2428,7 @@ platforms:
     evidence_url:
       - https://sciety.org/groups/access-microbiology/about
       - https://www.microbiologyresearch.org/content/journal/acmi/about
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   # ---------------------------------------------------------- Review Commons
   - row_id: review_commons
@@ -3749,7 +3749,7 @@ platforms:
     evidence_url:
       - https://peeriodicals.com/about
       - https://peeriodicals.com/
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-27"
 
   - row_id: digital_csic_review_module
     row_label: "DIGITAL.CSIC — open peer review module (author-invited reviews outside journals)"
@@ -3833,7 +3833,7 @@ platforms:
       - "https://www.cid.csic.es/biblioteca/article/open-peer-review-module?lang=en"
       - "https://bibliotecas.csic.es/es/modulo-revisiones-abiertas-dc-destacado"
       - "https://digital.csic.es/bitstream/10261/135982/4/FAQs_OPRM.pdf"
-    verified_on: "2026-11-20"
+    verified_on: "2026-12-27"
 
   - row_id: researchhub_funding_proposals
     row_label: "ResearchHub — public paid reviews of funding proposals (ResearchHub Journal)"
@@ -6275,7 +6275,7 @@ platforms:
       - "https://journals.uclpress.co.uk/ucloe/site/how-it-works/"
       - "https://journals.uclpress.co.uk/ucloe/site/journal-policies/"
       - "https://journals.uclpress.co.uk/ucloe/site/about/"
-    verified_on: "2026-11-29"
+    verified_on: "2026-12-28"
 
   - row_id: qualitative_criminology
     row_label: "Qualitative Criminology — open review of submissions posted on CrimRxiv (2021–2022)"

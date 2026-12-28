@@ -4615,3 +4615,31 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   describe the period covered by the data. Open for the release after the next:
   `status = closed`, `coverage_end_year`, and whether the journal after
   the change enters the register as a separate row.
+
+## D-114: `verified_on` is updated when the content of a row changes
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** The pages of the services were read again between
+  2026-12-24 and 2026-12-28 for `publishes_work`, `evaluation_outcome`
+  and `evaluation_mode`. `verified_on` of every row still carries a date
+  of October or November 2026. Which rows take a new date?
+- **Options considered:** (a) every row read in December; (b) only the
+  rows whose content was changed after the reading; (c) no row.
+- **Decision:** (b). `verified_on` is the date at which the
+  classification of the row was last checked as a whole
+  (`docs/limitations.md`, section Classification). The December reading
+  checked three features, not the whole row, so a new date on a row that
+  was only confirmed would overstate the check. A row whose status, value
+  or note was changed takes the date of that change.
+- **Evidence:** the reading log (`docs/axis2_reading_log.csv`, kept
+  outside the repository) holds the date of reading of every feature in
+  `read_on`.
+- **Consequences:** five rows change `verified_on` in
+  `config/platforms.csv` and `config/platforms.yaml`: `peeriodicals`
+  (D-110), `cobot` (D-111) and `digital_csic_review_module` (D-112) to
+  2026-12-27; `access_microbiology` (D-113) and `ucl_open_environment`
+  (correction of `model_note`) to 2026-12-28. The rule applies to later
+  changes. A sentence on the dates of the December reading is to be
+  added to `docs/limitations.md` with the texts of the next release.
