@@ -5643,11 +5643,7 @@ platforms:
       an evaluation, so the class stays community_initiated below high
       confidence.
     configuration_confidence: low
-    configuration_note: >-
-      Assessments refer to works published elsewhere; the journal publishes no
-      articles and takes no decision on acceptance. Low: one independent
-      review was found, the other assessments are examples or a self-review,
-      and the synthesis by editors described on the site was not observed.
+    configuration_note: "Assessments refer to works published elsewhere; the journal publishes no articles and takes no decision on acceptance. A full assessment grades a work on up to five factors on scales of 1 to 100; the one independent review found gives grades on three of them (80, 90, 90) (D-115). Low: one independent review was found, the other assessments are examples or a self-review, and the synthesis by editors described on the site was not observed."
     provisional: true
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -5665,7 +5661,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: during_review
-    evaluation_outcome: none
+    evaluation_outcome: ratings
     evaluation_mode: human
     data_source: none
     register_status: register_only
@@ -5694,7 +5690,7 @@ platforms:
       - "https://meetingorganizer.copernicus.org/EMS2018/EMS2018-711.pdf"
       - "https://reimaginereview.asapbio.org/listing/grassroots-journals/"
       - "https://skepticalscience.com/victor-venema-1971-2022.html"
-    verified_on: "2026-11-26"
+    verified_on: "2026-12-28"
 
   - row_id: error
     row_label: "ERROR — error reviews of published psychology papers"

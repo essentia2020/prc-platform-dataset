@@ -4643,3 +4643,34 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   (correction of `model_note`) to 2026-12-28. The rule applies to later
   changes. A sentence on the dates of the December reading is to be
   added to `docs/limitations.md` with the texts of the next release.
+
+## D-115: Grassroots Journals: evaluation_outcome
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** The register holds `grassroots_journals` with
+  `evaluation_outcome = none`, on the ground that the journal takes no
+  decision on acceptance. The rules of the journal describe graded
+  assessments. Which value does the row take?
+- **Options considered:** (a) `ratings`; (b) keep `none`, because one
+  graded review was observed and the synthesis of the editors was not.
+- **Decision:** (a). `evaluation_outcome: ratings`;
+  `publishes_work = false` and `evaluation_mode = human` stay;
+  `configuration_confidence` stays `low` and the row stays provisional.
+- **Evidence:** read on 2026-12-28.
+  1. Information for authors, reviewers and editors of the demonstration
+     journal (archived copy of 2023-06-02, file 03 of the row): "The
+     studies are graded on five factors", three mandatory and two used
+     where applicable, on scales of 1 to 100.
+  2. The one independent review (2018-05-24; file 04 of the row, the
+     page at the earlier blog address, printed on 2026-12-28) gives
+     grades on three factors: 80, 90 and 90; two are marked as not
+     relevant.
+  3. No decision on acceptance is described or observed; no synthesis by
+     the editors was found.
+- **Consequences:** one row changes in `config/platforms.csv` and
+  `config/platforms.yaml` and moves to another row of the 2x3 table;
+  the platform table of the README changes in one line; `verified_on`
+  becomes 2026-12-28 (D-114). The value rests on the rules and on one
+  review, which the note of the row states.

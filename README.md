@@ -206,7 +206,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `journal_of_the_academy_of_public_health` | Real Clear Foundation | `author_initiated` (high) | `true`, `none` (medium) (provisional) | none | first_public_posting | 2025–cutoff | not_machine_readable |
 | `bioverlay` | biOverlay (volunteer editorial team) | `community_initiated` (high) | `false`, `narrative` (high) | none | earliest_qualifying_evaluation | 2018–2019 | not_machine_readable |
 | `the_winnower` | The Winnower | `author_initiated` (medium) | `true`, `ratings` (medium) | none | first_public_posting | 2014–2016 | not_machine_readable |
-| `grassroots_journals` | Grassroots Journals | `community_initiated` (medium) | `false`, `none` (low) (provisional) | none | earliest_qualifying_evaluation | 2018–2018 | not_machine_readable |
+| `grassroots_journals` | Grassroots Journals | `community_initiated` (medium) | `false`, `ratings` (low) (provisional) | none | earliest_qualifying_evaluation | 2018–2018 | not_machine_readable |
 | `error` | Psychology of Digitalisation Lab, University of Bern | `mixed` (medium) | `false`, `ratings` (high) | none | earliest_qualifying_evaluation | 2024–cutoff | not_machine_readable |
 | `faculty_opinions` | Faculty Opinions Ltd (H1) | `community_initiated` (high) | `false`, `ratings` (high) | none | earliest_qualifying_evaluation | 2022–2024 | not_machine_readable |
 | `joss` | Open Journals (fiscal sponsor: NumFOCUS) | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | joss_catalogue | final_article | 2016–cutoff | machine_readable |
