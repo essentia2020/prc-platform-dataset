@@ -8,7 +8,7 @@ its evaluation produces for it** (`evaluation_outcome`) — plus a register
 of evidence fields. Counts are
 derived from the Crossref REST API and Sciety docmaps and, for two rows,
 from the JOSS catalogue and from Wikiversity with Wikidata; they are
-organised as observation series per register row and year.
+organised as one series of yearly counts per register item.
 
 ## Purpose
 
@@ -22,7 +22,7 @@ platform exhibits. See `docs/analysis_plan.md`.
 ## Start here for reuse
 
 - Which services are in the register, and why? `config/platforms.yaml`
-  (one row per observation series) and `config/excluded_candidates.yaml`;
+  (one row per register item) and `config/excluded_candidates.yaml`;
   `docs/register_construction.md` explains how the list was assembled.
 - How many works per platform and year? `reports/tables/works_by_row_year.csv`
   (one row per series) and `reports/tables/register_summary.csv` (totals).
@@ -89,10 +89,11 @@ editorial decision; the decision itself is observed
 (`editorial_decision_observed: binary`, `review_disclosure_timing:
 with_acceptance`).
 
-## Rows are series, not organisations
+## Items are not organisations
 
-A register row is an **observation series**: one organisation, one counting
-event, one extraction selector. One organisation may own several rows
+A register row describes one **item**: one organisation, one counting
+event, one extraction selector. An item is identified by `row_id`; the
+word "series" is kept for the yearly counts of an item. One organisation may own several rows
 (Qeios has two, linked by `organisation_id = qeios`). Series are comparable
 over time within a row, never between rows, and rows of one organisation are
 never summed. The unit of analysis is the unique research work per row per
@@ -103,15 +104,15 @@ between them is reported, not an error. Only the two Qeios series are required
 to be disjoint.
 
 Counts of the register itself (from `config/platforms.yaml`): 75
-observation series of 57 organisations; 45 series have `register_status =
+items of 57 organisations; 45 items have `register_status =
 quantified` and 30 are `register_only`. Run `run_20261201_01`
-(`reports/tables/register_summary.csv`) covers all 75 series, and each of
-the 45 quantified series carries a value in `unique_works_to_cutoff`; no
-series is `source_not_covering` in this run. The values sum to 115,480.
+(`reports/tables/register_summary.csv`) covers all 75 items, and each of
+the 45 quantified items carries a value in `unique_works_to_cutoff`; no
+item is `source_not_covering` in this run. The values sum to 115,480.
 The all-rows deduplicated series holds 115,125 works: the 107 works of
 `wikijournal` enter no group, and 248 counts fall away because a work is
 counted in more than one series
-(`reports/tables/cross_platform_overlap.csv`). Five series are documented
+(`reports/tables/cross_platform_overlap.csv`). Five items are documented
 by a decision of their own: `jmirx_bio` is walked by ISSN scope (D-072),
 `joss` is read from the catalogue of the journal (D-104),
 `ucl_open_environment` from Crossref (D-095), `wikijournal` from
@@ -119,7 +120,7 @@ Wikiversity, Wikidata and Crossref (D-105) and `peerref` from its Crossref
 `peer-review` records (D-106; 11 works).
 "Platform" in this README means a service
 described by one or more rows, never a count; counts are stated per
-series, per organisation or per numeric series as above.
+item, per organisation or per numeric series as above.
 
 ## Platform register
 
@@ -376,8 +377,11 @@ tools/       audit_text.py (repository text audit), check_register_prefixes.py
              datacite_offline_check.py (checks cited in docs/decisions.md)
 tests/       pytest suite and fixtures
 data/        raw/ (outside Git), interim/ (outside Git), processed/, manifests/
-             (walk manifests per run; probes/ with one-off probe outputs cited
-             in docs/decisions.md)
+             (walk manifests per run; probes/ with the single probe files
+             that docs/decisions.md cites by name and checksum), probes/
+             (one folder per check with all that the check produced: its
+             script where one was kept, request log, stored responses and
+             derived tables)
 reports/     tables/, figures/, CHECKSUMS.txt
 logs/        extraction_<run_id>.jsonl (outside Git)
 (root)       README.md, CITATION.cff, LICENSE, LICENSE-DATA, datapackage.json

@@ -33,7 +33,7 @@ and of the analytical tables (section 6) are also declared in
 
 ### 2.1 `config/platforms.yaml` → `config/platforms.csv`
 
-One line per register row (observation series). Lists are joined with `; `;
+One line per register row (one item). Lists are joined with `; `;
 `extraction_selector` is compact JSON.
 
 | Column | Type | Allowed values | Example |
@@ -315,6 +315,12 @@ order mark or CRLF line ends where the retrieving shell wrote them — because
 `data/manifests/**` from end-of-line normalisation, and `SHA256SUMS` in the
 directory lists the expected digests (checked by the test suite). Probe
 files are evidence for a decision, not inputs to any pipeline stage.
+
+`data/probes/` is a different directory. It holds one folder per check
+with all that the check produced: its script where one was kept, the
+request log, the stored responses and the derived tables.
+`data/manifests/probes/` holds only the single files whose SHA-256 a
+decision entry records.
 
 ### 3.1 Request sidecar `attempt_<k>.request.json`
 

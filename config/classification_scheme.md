@@ -157,9 +157,9 @@ Decision rules applied in this release:
   entering public discussion for hand-verified journals; rejected discussion
   preprints are not categorically invisible in that series.
 
-## Register rows are observation series
+## Register rows describe items
 
-A register row is an **observation series** defined by one organisation, one
+A register row describes one **item**, defined by one organisation, one
 counting event and one extraction selector. One organisation may own several
 rows (for example two Qeios rows, linked by `organisation_id = qeios`) when
 different counting events are observed. Series are comparable over time

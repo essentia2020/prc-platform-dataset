@@ -18,9 +18,9 @@
 
 ## Unit of analysis
 
-The **unique research work per register row (series) per year** of its
+The **unique research work per register item per year** of its
 earliest qualifying event. Reviews, versions, rounds and responses never
-increase counts. A register row is an observation series (one organisation,
+increase counts. A register row describes one item (one organisation,
 one counting event, one extraction selector); series are comparable over
 time within a row, never between rows. Rows of the same organisation are
 never summed.

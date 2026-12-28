@@ -176,10 +176,10 @@ catalogue or list of the service itself (`joss`, D-104; `wikijournal`,
 D-105). Counts therefore describe the
 machine-readable part of the PRC landscape, not the whole of it. In numbers
 (register of this release and `register_summary.csv` of run_20261201_01):
-75 observation series of 57 organisations; 45 quantified and 30
-register-only series; all 75 series in the summary of the run, and each
-of the 45 quantified series with a value in `unique_works_to_cutoff`.
-Five series are documented by a decision of their own: `jmirx_bio`
+75 items of 57 organisations; 45 quantified and 30
+register-only items; all 75 items in the summary of the run, and each
+of the 45 quantified items with a value in `unique_works_to_cutoff`.
+Five items are documented by a decision of their own: `jmirx_bio`
 (D-072), `joss` (D-104), `ucl_open_environment` (D-095), `wikijournal`
 (D-105) and `peerref` (D-106).
 
@@ -195,8 +195,8 @@ Five series are documented by a decision of their own: `jmirx_bio`
 
 ## Group tables sum series with different counting events
 
-`works_by_class_year` and its deduplicated counterpart sum observation
-series whose counting events
+`works_by_class_year` and its deduplicated counterpart sum the series
+of items whose counting events
 differ: a posting event (first public posting), an evaluation event
 (earliest qualifying evaluation) or a final article. The sum runs along a
 classification axis, not along a process: a group cell is the number of
