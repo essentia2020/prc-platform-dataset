@@ -2582,10 +2582,7 @@ platforms:
       Authors seek journal-independent peer review of their outputs; the
       platform organises review and publishes reports.
     configuration_confidence: high
-    configuration_note: >-
-      Service on preprints hosted elsewhere. The website is online without a
-      closure notice, but the most recent Sciety activity dates from 2023,
-      hence status dormant with medium certainty.
+    configuration_note: "Service on preprints hosted elsewhere. On 2026-12-28 the website of the service showed a notice of its hosting provider that the account has expired; no closure notice of the service was found, and the most recent Sciety activity dates from 2023, hence status dormant with medium certainty."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -2634,7 +2631,7 @@ platforms:
     evidence_url:
       - https://www.peerref.com/
       - https://sciety.org/groups/peerref
-    verified_on: "2026-10-20"
+    verified_on: "2026-12-28"
 
   # ------------------------------------------------------- Biophysics Colab
   - row_id: biophysics_colab
@@ -4484,13 +4481,7 @@ platforms:
     status: active
     launch_year: 2026
     model_since: 2026
-    model_note: >-
-      Catalogue of the top 574 of 57,455 bioRxiv preprints posted between May
-      2025 and April 2026, ranked by "QED Score", an AI-based metric of
-      originality and validity computed on anonymised manuscripts. Automated
-      evaluation: shown separately and excluded from class totals and from the
-      grand total. The pre-submission tool of the same operator is an excluded
-      candidate (criterion 2). On 2026-11-24 the selection mark and a one-sentence assessment were readable without login; the score and the full analysis required free registration.
+    model_note: "Catalogue of the top 574 of 57,455 bioRxiv preprints posted between May 2025 and April 2026, ranked by \"QED Score\", an AI-based metric of originality and validity computed on anonymised manuscripts. Automated evaluation: shown separately and excluded from class totals and from the grand total. The pre-submission tool of the same operator is an excluded candidate (criterion 2). On 2026-12-28 the selection, the abstract and a summary of the claims of the preprint written by the service (\"QED claims analysis\") were readable without login; the sentence in quotation marks under an entry is signed with names of authors of the preprint and is not an assessment by the service; the score and the full analysis are reached through buttons and required free registration on 2026-11-24. The catalogue showed 571 entries on 2026-12-28."
     coverage_start_year: 2026
     coverage_end_year: null
     discipline_scope: life_sciences
@@ -4521,7 +4512,7 @@ platforms:
     review_has_doi: false
     editorial_decision_observed: none
     review_disclosure_timing: none
-    evaluation_outcome: narrative
+    evaluation_outcome: ratings
     evaluation_mode: automated
     data_source: none
     register_status: register_only
@@ -4542,7 +4533,7 @@ platforms:
       - "https://the-one-percent.qedscience.com/"
       - "https://www.qedscience.com/news/qed-science-launches-ai-infrastructure-for-scientific-validation"
       - "https://www.qedscience.com/white-papers/qed-score-a-validated-ai-based-quality-metric"
-    verified_on: "2026-11-20"
+    verified_on: "2026-12-28"
 
   - row_id: sinai_immunology_review_project
     row_label: "Sinai Immunology Review Project"
@@ -4948,11 +4939,7 @@ platforms:
     classification_note: >-
       Authors post their own papers on the platform.
     configuration_confidence: medium
-    configuration_note: >-
-      The AI evaluation is not a publication decision: a paper scored 2.7
-      out of 10 stayed public, and one paper was public before its
-      evaluation. Whether the full text of the evaluation is shown to
-      readers is not established.
+    configuration_note: "The AI evaluation is not a publication decision: a paper scored 2.7 out of 10 stayed public, and one paper was public before its evaluation. The text of the evaluation is shown to readers on the page of the paper (two records read on 2026-12-28); the terms of use state that the outputs do not constitute peer review or publication decisions."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -4991,7 +4978,7 @@ platforms:
       - "https://airaxiv.com/"
       - "https://airaxiv.com/papers/terms-of-use/"
       - "https://airaxiv.com/papers/view/2505.0001/"
-    verified_on: "2026-11-23"
+    verified_on: "2026-12-28"
 
   - row_id: cadernos_de_linguistica
     row_label: "Cadernos de Linguística"

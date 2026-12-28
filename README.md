@@ -191,7 +191,7 @@ but not included are in `config/excluded_candidates.yaml`.
 | `rio_voluntary_review` | Pensoft Publishers | `author_initiated` (high) | `true`, `none` (medium) | none | first_public_posting | 2015–cutoff | not_machine_readable |
 | `replication_research` | University of Münster (Münster Center for Open Science) with FORRT | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2025–cutoff | not_machine_readable |
 | `psicologica` | Spanish Society for Experimental Psychology (SEPEX) with the University of Valencia | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2022–cutoff | not_machine_readable |
-| `qed_science_the_one_percent` | QED Science | `community_initiated` (high) | `false`, `narrative` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
+| `qed_science_the_one_percent` | QED Science | `community_initiated` (high) | `false`, `ratings` (high) | none | earliest_qualifying_evaluation | 2026–cutoff | not_machine_readable |
 | `sinai_immunology_review_project` | Precision Immunology Institute, Icahn School of Medicine at Mount Sinai | `community_initiated` (medium) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2020–2020 | not_machine_readable |
 | `preprint_club` | Preprint Club (cross-institutional journal club) | `community_initiated` (high) | `false`, `none` (high) | none | earliest_qualifying_evaluation | 2020–cutoff | not_machine_readable |
 | `discrete_analysis` | Discrete Analysis | `author_initiated` (high) | `true`, `binary_editorial_decision` (medium) | none | final_article | 2016–cutoff | not_machine_readable |

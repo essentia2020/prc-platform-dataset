@@ -4674,3 +4674,36 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   the platform table of the README changes in one line; `verified_on`
   becomes 2026-12-28 (D-114). The value rests on the rules and on one
   review, which the note of the row states.
+
+## D-116: QED Science, The 1%: evaluation_outcome
+
+- **Date:** 2026-12-28
+- **Status:** decided; applied 2026-12-28
+- decided_by: researcher
+- **Question:** The register holds `qed_science_the_one_percent` with
+  `evaluation_outcome = narrative`, on the ground of a one-sentence
+  assessment readable without login. Is that sentence an assessment by
+  the service, and which value does the row take?
+- **Options considered:** (a) `ratings`, for the score and the selection
+  by score; (b) keep `narrative`, on the ground of the summary of claims
+  shown by the service.
+- **Decision:** (a). `evaluation_outcome: ratings`;
+  `publishes_work = false` and `evaluation_mode = automated` stay.
+- **Evidence:** pages of the service printed without login on
+  2026-12-28 (files 01 and 04 of the row), the launch announcement of
+  2026-06-24 (file 02) and the white paper of 2026-06-18 (file 03).
+  1. The sentence in quotation marks under an entry of the catalogue is
+     signed with names of authors of the preprint; it is a statement of
+     the authors.
+  2. The text written by the service that is readable without login
+     ("QED claims analysis") summarises the claims of the preprint; it
+     states no judgement.
+  3. The result of the evaluation is the QED Score, described by the
+     service as a quality metric of originality and validity, and the
+     selection of the top preprints by that score. The page of an entry
+     offers the score through a button.
+- **Consequences:** one row changes in `config/platforms.csv` and
+  `config/platforms.yaml`; `model_note` is corrected; the platform table
+  of the README changes in one line; `verified_on` becomes 2026-12-28
+  (D-114). The row has automated evaluation and belongs to no cell of
+  the 2x3 table, so the table does not change.
