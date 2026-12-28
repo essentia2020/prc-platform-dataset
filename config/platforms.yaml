@@ -758,12 +758,7 @@ platforms:
     status: closed
     launch_year: 2022
     model_since: 2022
-    model_note: >-
-      D-052: F1000-hosted venue; 44 journal-article records 2022–2025 (last new submission 2025-01-27, last issued 2025-06-17). Dormant: not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned record under ISSN 2752-8286); confirmed against Crossref and the venue site on 2026-10-27.
-      D-071: own About page states that the journal is closed to all
-      submissions (https://molecularpsychology.org/about, retrieved
-      2026-11-05); closure date not stated; open series to the cutoff under
-      the D-024 convention.
+    model_note: "D-052: F1000-hosted venue; 44 journal-article records 2022–2025 (last new submission 2025-01-27, last issued 2025-06-17). Not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned record under ISSN 2752-8286); confirmed against Crossref and the venue site on 2026-10-27. D-071: the site of the journal states that it is closed to all submissions (https://molecularpsychology.org/about, retrieved 2026-11-05; banner in file molecular_psychology__20261227__03.pdf, p. 1); closure date not stated; open series to the cutoff under the D-024 convention."
     coverage_start_year: 2022
     coverage_end_year: null
     discipline_scope: life_sciences
@@ -822,7 +817,7 @@ platforms:
     status: closed
     launch_year: 2021
     model_since: 2021
-    model_note: "D-052: F1000-hosted venue announced on 2021-09-29 and announced to be open for submissions from November 2021 (launch 2021); 29 journal-article records 2022–2024 (first articles 2022, last new submission and last issued 2024-06-03). Not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned record under ISSN 2754-7531); confirmed against Crossref and the venue site on 2026-10-27. D-121: the venue site carries a banner stating that the venue has now closed for submissions (file materials_open_research__20261225__05.pdf, p. 1; seen on 2026-12-27); no successor is named; closure date not stated; open series to the cutoff under the D-024 convention."
+    model_note: "D-052: F1000-hosted venue announced on 2021-09-29, with submissions planned to open in November 2021 (launch 2021); 29 journal-article records 2022–2024 (first articles 2022, last new submission and last issued 2024-06-03). Not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned record under ISSN 2754-7531); confirmed against Crossref and the venue site on 2026-10-27. D-121: the venue site carries a banner stating that the venue has now closed for submissions (file materials_open_research__20261225__05.pdf, p. 1; seen on 2026-12-27); no successor is named; closure date not stated; open series to the cutoff under the D-024 convention."
     coverage_start_year: 2021
     coverage_end_year: null
     discipline_scope: physical_sciences
@@ -883,7 +878,7 @@ platforms:
     status: closed
     launch_year: 2022
     model_since: 2022
-    model_note: "D-052: F1000-hosted venue; 42 journal-article records 2022–2025 (last new submission 2024-11-18, last issued 2025-04-10), all still owned under 10.12688. Dormant: not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned journal-article record under ISSN 2752-5813); confirmed against Crossref and the venue site on 2026-10-27. 28 of the 10.21956/cobot review records are owned under prefix 10.1080 (member 301; confirmed on 10.21956/cobot.18994.r28390) and 28 further peer-review records exist under 10.1080/27525813.*; 10.1080 owns 215 peer-review records in total, so it is walked as a second review prefix. D-111: the venue site carries a banner on every page stating that the site is no longer accepting submissions (https://collaborative-robot.org/about, read 2026-12-27); closure date not stated; open series to the cutoff under the D-024 convention."
+    model_note: "D-052: F1000-hosted venue; 42 journal-article records 2022–2025 (last new submission 2024-11-18, last issued 2025-04-10), all still owned under 10.12688. Not listed on the F1000 venues page and no Taylor & Francis continuation (no 10.1080-owned journal-article record under ISSN 2752-5813); confirmed against Crossref and the venue site on 2026-10-27. 28 of the 10.21956/cobot review records are owned under prefix 10.1080 (member 301; confirmed on 10.21956/cobot.18994.r28390) and 28 further peer-review records exist under 10.1080/27525813.*; 10.1080 owns 215 peer-review records in total, so it is walked as a second review prefix. D-111: the venue site carries a banner on every page stating that the site is no longer accepting submissions (https://collaborative-robot.org/about, read 2026-12-27); closure date not stated; open series to the cutoff under the D-024 convention."
     coverage_start_year: 2022
     coverage_end_year: null
     discipline_scope: physical_sciences
@@ -1347,7 +1342,7 @@ platforms:
       F1000 model for social sciences (publish-first, invited open peer
       review after publication). Launched February 2019.
     configuration_confidence: medium
-    configuration_note: "The platform site describes invited open post-publication review but no longer lists approval statuses. Reading of 2026-12-27: an original article PDF (10.35241/emeraldopenres.13382.1, published 22 April 2020) carries the F1000-type count '1 approved, 3 approved with reservations' and four named reports with their own DOIs, dated after publication; on emerald.com the re-hosted articles keep the named reviews with a recommendation but show no count. The sentence of the rule that links statuses to indexing was not found in the files read and is taken from the operating model. Content was re-hosted on Emerald Insight as volume 1 (2023) and the platform is treated as closed to new submissions from 2023; the closure date is not stated on the platform site, the Emerald page of the title states 'EOR closed to new submissions in 2023'. D-014 fixes status closed and the series end at 2023. On re-hosting, the articles were re-registered as 10.1108/eor-* primaries whose issued dates can reflect later original versions; the former 10.35241 DOIs are Crossref aliases of those primaries and resolve to them. Explicit version and alias evidence joins the 13140 records; the earliest issued date among retrieved records supplies the event."
+    configuration_note: "The platform site describes invited open post-publication review but no longer lists approval statuses. Reading of 2026-12-27: an original article PDF (10.35241/emeraldopenres.13382.1, published 22 April 2020) carries the F1000-type count '1 approved, 3 approved with reservations' and four named reports with their own DOIs, dated after publication; on emerald.com the re-hosted articles keep the named reviews with a recommendation but show no count. The archived How it Works page states the rule: an article is indexed after at least two Approved statuses or one Approved and two Approved with Reservations, and no editor decides. Content was re-hosted on Emerald Insight as volume 1 (2023) and the platform is treated as closed to new submissions from 2023; the closure date is not stated on the platform site, the Emerald page of the title states 'EOR closed to new submissions in 2023'. D-014 fixes status closed and the series end at 2023. On re-hosting, the articles were re-registered as 10.1108/eor-* primaries whose issued dates can reflect later original versions; the former 10.35241 DOIs are Crossref aliases of those primaries and resolve to them. Explicit version and alias evidence joins the 13140 records; the earliest issued date among retrieved records supplies the event."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -1425,15 +1420,7 @@ platforms:
     status: active
     launch_year: 2024
     model_since: 2024
-    model_note: >-
-      D-064 (supersedes D-025): counted from Crossref peer-review records
-      under 10.70744 (review reports rv<n> and editorial assessments ea),
-      the counting event being the earliest such record per reviewed work
-      (issued date); the series is continuous from 2024-11-20. A record
-      whose is-review-of target is MetaROR's own placeholder DOI
-      (10.70744/MetaROR.placeholder01, used where the reviewed preprint
-      carries a DataCite DOI) is kept with record_flag placeholder_target
-      and creates no work.
+    model_note: "D-064 (supersedes D-025): counted from Crossref peer-review records under 10.70744 (review reports rv<n> and editorial assessments ea), the counting event being the earliest such record per reviewed work (issued date); the series is continuous from 2024-11-20 (the earliest Crossref record of a review in the saved response was created on 2024-12-04). A record whose is-review-of target is MetaROR's own placeholder DOI (10.70744/MetaROR.placeholder01, used where the reviewed preprint carries a DataCite DOI) is kept with record_flag placeholder_target and creates no work."
     coverage_start_year: 2024
     coverage_end_year: null
     discipline_scope: metaresearch
@@ -2581,7 +2568,7 @@ platforms:
       Authors seek journal-independent peer review of their outputs; the
       platform organises review and publishes reports.
     configuration_confidence: high
-    configuration_note: "Service on preprints hosted elsewhere. On 2026-12-28 the website of the service showed a notice of its hosting provider that the account has expired; no closure notice of the service was found, and the most recent Sciety activity dates from 2023, hence status dormant with medium certainty."
+    configuration_note: "Service on preprints hosted elsewhere. On 2026-12-28 the website of the service showed a notice of its hosting provider that the account has expired; no closure notice of the service was found, and the most recent Sciety activity dates from 2023, hence status dormant; a closure of the service is not established."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -3633,10 +3620,7 @@ platforms:
       other users after publication. Entry of the work is by author
       publication only.
     configuration_confidence: high
-    configuration_note: >-
-      Publication is immediate, reviews are public and linked, and no
-      accept/reject decision follows. No separate summary curation output is
-      issued beyond the linked reviews; medium confidence for that reason.
+    configuration_note: "Publication is immediate, reviews are public and linked, and no accept/reject decision follows. No separate summary curation output is issued beyond the linked reviews."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -4122,16 +4106,7 @@ platforms:
     status: active
     launch_year: 2026
     model_since: 2026
-    model_note: >-
-      Non-profit platform (ISSN 3143-8040) that describes itself as being in
-      beta. A submission receives a DOI and becomes public immediately;
-      review then stays open without a fixed end-state. First-time
-      submissions pass a brief editorial check before going live. Authors
-      may publish new versions. A formal contestation, filed and voted on by
-      users with standing in the discipline, can end in a new version, a
-      retraction or no change. The platform computes an Article Impact
-      Factor for each article and Impact Factors for authors and reviewers.
-      Works published elsewhere and imported by users can also be reviewed.
+    model_note: "Non-profit platform (ISSN 3143-8040) that describes itself as being in beta. A submission receives a DOI and goes live once it is approved; review then stays open without a fixed end-state. First-time submissions pass a brief editorial check before going live. Authors may publish new versions. A formal contestation, filed and voted on by users with standing in the discipline, can end in a new version, a retraction or no change. The platform computes an Article Impact Factor for each article and Impact Factors for authors and reviewers. Works published elsewhere and imported by users can also be reviewed."
     coverage_start_year: 2026
     coverage_end_year: null
     discipline_scope: multidisciplinary
@@ -4244,16 +4219,7 @@ platforms:
       Works enter by author submission only; who writes the
       post-publication reviews does not change the class.
     configuration_confidence: medium
-    configuration_note: >-
-      Under the rules of the journal, articles of these types are open to
-      post-publication review, with open, signed reviews; no decision
-      follows review and no summary curation output is issued. In 20
-      articles read on 2026-11-20 (not a random sample) no review or
-      comment dated after publication was found on the pages of the
-      journal: 14 articles had no reviews and 6 had ten reviews marked as
-      pre-submission or pre-publication; hence low. Before publication an editor evaluates the
-      manuscript and may accept, reject or return it; this is treated as
-      editorial screening, not as evaluation in the sense of criterion 1.
+    configuration_note: "Under the rules of the journal, articles of these types are open to post-publication review, with open, signed reviews; no decision follows review and no summary curation output is issued. In 20 articles read on 2026-11-20 (not a random sample) no review or comment dated after publication was found on the pages of the journal: 14 articles had no reviews and 6 had ten reviews marked as pre-submission or pre-publication; hence medium. Before publication an editor evaluates the manuscript and may accept, reject or return it; this is treated as editorial screening, not as evaluation in the sense of criterion 1."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -4800,8 +4766,7 @@ platforms:
       Any user, including an author, may submit a paper; a daily job submits
       the most upvoted papers of a public feed.
     configuration_confidence: high
-    configuration_note: >-
-      The service neither hosts the preprints nor takes publication decisions.
+    configuration_note: "The service does not publish the preprints on the authors' behalf (it preserves the original bytes under an llmXive cover page) and takes no publication decision."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -5058,20 +5023,7 @@ platforms:
     status: active
     launch_year: 2020
     model_since: null
-    model_note: >-
-      Platform of communities (74 in the public catalogue) that host
-      preprints and reviews; each community sets its own rules, among them
-      journals and conferences. Public review reports were found in five
-      communities: Blockchain, The Evolving Scholar and its conference
-      BMD 2023 (both of TU Delft OPEN Publishing), Evidence-Based
-      Medicine at Unieuro and the conference STI 2023, most of the
-      reports in STI 2023 and in the two communities of TU Delft OPEN
-      Publishing. All communities of the catalogue are part of this row
-      and have no rows of their own. No date was found
-      for the start of open review on the platform; the earliest public
-      work with a review that was checked is dated 2020-12-27, which sets
-      the years of this row. The operator changed from Orvium OÜ (Estonia)
-      on 2026-08-26.
+    model_note: "Platform of communities (74 in the public catalogue; 76 sets in the OAI-PMH ListSets answer of 2026-12-24) that host preprints and reviews; each community sets its own rules, among them journals and conferences. Public review reports were found in five communities: Blockchain, The Evolving Scholar and its conference BMD 2023 (both of TU Delft OPEN Publishing), Evidence-Based Medicine at Unieuro and the conference STI 2023, most of the reports in STI 2023 and in the two communities of TU Delft OPEN Publishing. All communities of the catalogue are part of this row and have no rows of their own. No date was found for the start of open review on the platform; the earliest public work with a review that was checked is dated 2020-12-27, which sets the years of this row. The operator changed from Orvium OÜ (Estonia) on 2026-08-26."
     coverage_start_year: 2020
     coverage_end_year: null
     discipline_scope: multidisciplinary
@@ -5525,7 +5477,7 @@ platforms:
       clubs publishing reviews of external works, is described in the model
       note and not classified separately.
     configuration_confidence: medium
-    configuration_note: "The work was public on the platform before any review, and reviews stayed open for the life of the paper; no decision on acceptance by editors is described on the pages read. Requirements for reviewers were not found. Reviews carry four rating fields (originality of work, quality of writing, quality of figures, confidence in paper), seen on archived article pages of June 2014; the values are graphics and were not read. The launch announcement says a DOI is given to the final paper after revision by the authors, not at first posting. An archived catalogue listing names a binary decision without saying what it is."
+    configuration_note: "The work was public on the platform before any review, and reviews stayed open for the life of the paper; no decision on acceptance by editors is described on the pages read. Requirements for reviewers were not found. Reviews carry four rating fields (originality of work, quality of writing, quality of figures, confidence in paper), seen on archived article pages of June 2014; the values are graphics; the rendered pages of the review of 17 Jun 2014 show 4, 4, 3 and 4 stars of 5. The launch announcement says a DOI is given to the final paper after revision by the authors, not at first posting. An archived catalogue listing names a binary decision without saying what it is."
     provisional: false
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -5707,7 +5659,7 @@ platforms:
       encouraged. Both routes are described on the page for authors; the share
       of each is not published.
     configuration_confidence: high
-    configuration_note: "Reports, author responses and decisions refer to works published elsewhere; the project publishes no papers. The decision grades the errors found (minor, moderate or major) and may recommend a correction; it is not a decision to accept or reject the work. The decision uses fixed categories of error severity and is recorded as ratings."
+    configuration_note: "Reports, author responses and decisions refer to works published elsewhere; the project publishes no papers. The decision grades the errors found (no errors, minor, indeterminable, moderate, major or severe) and may recommend a correction; it is not a decision to accept or reject the work. The decision uses fixed categories of error severity and is recorded as ratings."
     provisional: false
     publish_arrangement: external_preprint_server
     review_arrangement: platform_own
@@ -5773,42 +5725,7 @@ platforms:
     status: dormant
     launch_year: 2002
     model_since: 2022
-    model_note: >-
-      A service of expert recommendations of published research in the life
-      sciences and medicine, launched in 2002 as Faculty of 1000 Biology,
-      combined with its medical counterpart into F1000 Prime in 2009,
-      separated from the F1000 group and renamed Faculty Opinions in 2020,
-      acquired by H1 in 2022 and renamed H1 Connect in July 2023; it is not
-      F1000Research. Specialty leads appoint experts; the experts choose
-      articles and post a signed, dated recommendation with a rating on a
-      scale of three grades (Good, Very Good, Exceptional), a commentary and
-      classifications; each recommendation has a DOI. The operator states that
-      preprints may be recommended and that a dissenting opinion has its own
-      DOI; neither was confirmed on a page. The operator states that since May
-      2022 all article recommendations are free to access for anyone who
-      registers (announcement of 2022-05-10); three recommendations, of 2007,
-      2019 and 2024, were read in full without an account on 2026-11-24.
-      Before that the service was offered by subscription with a free trial;
-      how much of a recommendation was open then was not established, and the
-      model is dated from 2022 (D-101). Two libraries report that
-      institutional subscriptions were discontinued on 2024-01-31. The fields
-      of this row describe the article recommendations. The evaluations of
-      clinical trials launched in 2023 are a second channel of this row: one,
-      of 2023-12-01, signed and with a rating of its own scale, was read
-      without an account, and no DOI of its own was found. Landmark
-      Evaluations, offered to institutional subscribers, were not read and are
-      recorded as an excluded candidate (h1_landmark_evaluations, D-101). The
-      latest recommendation is of 2024-02-16: Crossref holds no record under
-      the prefix 10.3410 created or published after that day (queried
-      2026-11-26). The home page of the service showed a section of article
-      recommendations on 2024-03-02 and no longer on 2024-04-02, when it
-      invited healthcare professionals to humanitarian medical work; the
-      recommendations are served from an archive address first captured on
-      2024-08-08, and their pages are marked as archived. No closure is
-      announced, hence dormant; the end year is the year of the last result of
-      evaluation found (rule 4). Crossref also holds recommendations dated
-      from July 2001, deposited in 2012, before the launch year stated by the
-      operator. Entered under D-100 and D-101.
+    model_note: "A service of expert recommendations of published research in the life sciences and medicine, launched in 2002 as Faculty of 1000 Biology, combined with its medical counterpart into F1000 Prime in 2009, separated from the F1000 group and renamed Faculty Opinions in 2020, acquired by H1 in 2022 and renamed H1 Connect in July 2023; it is not F1000Research. Specialty leads appoint experts; the experts choose articles and post a signed, dated recommendation with a rating on a scale of three grades (Good, Very Good, Exceptional), a commentary and classifications; each recommendation has a DOI. The operator states that preprints may be recommended and that a dissenting opinion has its own DOI; neither was confirmed on a page. The operator states that since May 2022 all article recommendations are free to access for anyone who registers (announcement of 2022-05-10); three recommendations, of 2007, 2019 and 2024, were read in full without an account on 2026-11-24. Before that the service was offered by subscription with a free trial; how much of a recommendation was open then was not established, and the model is dated from 2022 (D-101). Two libraries report that institutional subscriptions were discontinued on 2024-01-31. The fields of this row describe the article recommendations. The evaluations of clinical trials launched in 2023 are a second channel of this row: one, of 2023-11-30, signed and with a rating of its own scale, was read without an account, and no DOI of its own was found. Landmark Evaluations, offered to institutional subscribers, were not read and are recorded as an excluded candidate (h1_landmark_evaluations, D-101). The latest recommendation is dated 2024-02-16 in its Crossref deposit (issued 2023-12-30; the page shows 15 February 2024): Crossref holds no record under the prefix 10.3410 created or published after that day (queried 2026-11-26). The home page of the service showed a section of article recommendations on 2024-03-02 and no longer on 2024-04-02, when it invited healthcare professionals to humanitarian medical work; the recommendations are served from an archive address first captured on 2024-08-08, and their pages are marked as archived. No closure is announced, hence dormant; the end year is the year of the last result of evaluation found (rule 4). Crossref also holds recommendations dated from July 2001, deposited in 2012, before the launch year stated by the operator. Entered under D-100 and D-101."
     coverage_start_year: 2022
     coverage_end_year: 2024
     discipline_scope: life_sciences
@@ -6032,7 +5949,7 @@ platforms:
     status: active
     launch_year: 2014
     model_since: 2014
-    model_note: "Journals published on Wikiversity by a user group of the Wikimedia movement: WikiJournal of Medicine (created on 2014-03-25 as Wikiversity Journal of Medicine; the publisher was renamed WikiJournal on 2016-09-07), WikiJournal of Science (first regular issue 2018) and WikiJournal of Humanities (first issue 2018). The group was recognised in 2016, registered in Sweden in 2017 and in Connecticut, United States, on 2020-06-22; the country is that of the current registration. A fourth journal, of psychology, psychiatry and behavioural sciences, is listed since 2023 with its first issue marked as upcoming and is not part of this row. An author can submit in three ways: as a public preprint on the preprint pages of the group, as a public Wikipedia article, or by e-mail in confidence; the share of confidential submissions is not established, hence provisional. On the confidential route the editorial guidelines of the group require that the work is kept confidential until publication and that discussions of it are held privately, so neither the work nor its review is public before publication; the public submission page is the preferred route (guidelines read on 2026-12-28). A check of 2026-11-27 covered the 135 works that carry a dated public review; 134 could be measured. For 116 of them the page of the manuscript on Wikiversity was older than the first review by a day or more and held, at the date of the review, at least 5,000 bytes or at least half of its present text. Of the other 18, the page of 4 was created after the date of the review, the page of 6 on the same day, the page of 7 was older but held a stub, and 1 was a short page of images. The check shows that a page existed and how large it was, not what it said, and it covers only works whose review is public. In four works checked on 2026-11-23 (accepted in 2014, 2019, 2020 and 2026) the manuscript was public on Wikiversity before the first public review, by 15 days to six months; for a pilot of 2012 no public text before the review was found. In the 29 issues of the three journals 113 works were listed on 2026-11-23; a dated review was found for 108 of them, the others being two editorials and three volumes of conference proceedings. The papers inside these volumes carry the mark of the site for peer-reviewed pages, but no public report was found for a volume, and they are not counted here; the humanities journal has listed proceedings only since 2025. Counting preprints as well, 135 works carry a dated review, the earliest of 2013 and the latest of 2026-11-21. Until 2017-01-04 the medical journal did not require two independent reviewers. Entered under D-100 and D-101."
+    model_note: "Journals published on Wikiversity by a user group of the Wikimedia movement: WikiJournal of Medicine (created on 2014-03-25 as Wikiversity Journal of Medicine; the publisher was renamed WikiJournal on 2016-09-07), WikiJournal of Science (first regular issue 2018) and WikiJournal of Humanities (first issue 2018). The group was recognised in 2016, registered in Sweden in 2017 according to one page of the group (2017-10-23) and in 2016 according to another (2016-11-30) and in Connecticut, United States, on 2020-06-22; the country is that of the current registration. A fourth journal, of psychology, psychiatry and behavioural sciences, is listed since 2023 with its first issue marked as upcoming and is not part of this row. An author can submit in three ways: as a public preprint on the preprint pages of the group, as a public Wikipedia article, or by e-mail in confidence; the share of confidential submissions is not established, hence provisional. On the confidential route the editorial guidelines of the group require that the work is kept confidential until publication and that discussions of it are held privately, so neither the work nor its review is public before publication; the public submission page is the preferred route (guidelines read on 2026-12-28). A check of 2026-11-27 covered the 135 works that carry a dated public review; 134 could be measured. For 116 of them the page of the manuscript on Wikiversity was older than the first review by a day or more and held, at the date of the review, at least 5,000 bytes or at least half of its present text. Of the other 18, the page of 4 was created after the date of the review, the page of 6 on the same day, the page of 7 was older but held a stub, and 1 was a short page of images. The check shows that a page existed and how large it was, not what it said, and it covers only works whose review is public. In four works checked on 2026-11-23 (accepted in 2014, 2019, 2020 and 2026) the manuscript was public on Wikiversity before the first public review, by 15 days to six months; for a pilot of 2012 no public text before the review was found. In the 29 issues of the three journals 113 works were listed on 2026-11-23; a dated review was found for 108 of them, the others being two editorials and three volumes of conference proceedings. The papers inside these volumes carry the mark of the site for peer-reviewed pages, but no public report was found for a volume, and they are not counted here; the humanities journal has listed proceedings only since 2025. Counting preprints as well, 135 works carry a dated review, the earliest of 2013 and the latest of 2026-11-21. Until 2017-01-04 the medical journal did not require two independent reviewers. Entered under D-100 and D-101."
     coverage_start_year: 2014
     coverage_end_year: null
     discipline_scope: multidisciplinary
@@ -6045,23 +5962,7 @@ platforms:
       Comments of other users of the wiki supplement the invited reviews and
       are not counted as reviews.
     configuration_confidence: low
-    configuration_note: >-
-      Row-specific ruling of 2026-11-26, provisional. Reviews are posted on
-      the discussion page of the manuscript under an open licence, with the
-      date and the reviewed version; authors reply on the same page; reviewers
-      recommend acceptance, revision or rejection and the editorial board
-      decides. Reviewers are named unless they ask to remain anonymous.
-      Reviews are public before the decision and stay public after a
-      rejection: of two declined submissions read, one kept its full text and
-      two reviews, the other its review and the decision but not its text, and
-      authors may delete a declined draft. Low: a confidential route exists,
-      on which the work is not public before its review, and its share is not
-      documented: among the works with a public review, 18 of 134 had no
-      substantial public page a day or more before the review (check of
-      2026-11-27), and a submission declined in confidence leaves no public
-      trace. Reviews have no DOI and no Crossref record of the type
-      peer-review exists under the prefix 10.15347; accepted articles receive
-      a DOI.
+    configuration_note: "Row-specific ruling of 2026-11-26, provisional. Reviews are posted on the discussion page of the manuscript under an open licence, with the date and the reviewed version; authors reply on the same page; reviewers recommend acceptance, revision or rejection and the editorial board decides. Reviewers are named unless they ask to remain anonymous. Reviews are public before the decision and stay public after a rejection: of two declined submissions read, one kept its full text and two reviews, the other its review and the decision but not its text, and whether authors may delete a declined draft is still a matter of debate in the guidelines. Low: a confidential route exists, on which the work is not public before its review, and its share is not documented: among the works with a public review, 18 of 134 had no substantial public page a day or more before the review (check of 2026-11-27), and a submission declined in confidence leaves no public trace. Reviews have no DOI and no Crossref record of the type peer-review exists under the prefix 10.15347; accepted articles receive a DOI."
     provisional: true
     publish_arrangement: platform_own
     review_arrangement: platform_own
@@ -6220,37 +6121,7 @@ platforms:
     status: closed
     launch_year: 2013
     model_since: 2021
-    model_note: >-
-      Journal published since 2013 (ISSN 2766-6972), named on the SWOSU
-      Digital Commons site as the official journal of the Southwestern
-      Association of Criminal Justice; its articles are registered with
-      Crossref by Knowledge Futures. The row covers one arrangement of the
-      journal, now closed. An editorial of 2021-05-26 announced that papers
-      would from then on be submitted through CrimRxiv, the open archive for
-      criminology. Archived copies of the pages of the journal show the
-      arrangement: submission started on the collection of the journal on
-      CrimRxiv, where a preprint was shared and submitted for review
-      (2021-09-24, 2021-10-24); reviews were published on CrimRxiv with
-      DOIs (2021-10-15, 2022-05-28). On 2022-05-28 the journal announced that
-      it was not receiving submissions because of a change of editor, and on
-      2022-08-11 its page asked for submission by e-mail to the editor. The
-      pages of the journal read on 2026-11-30 describe submission by e-mail
-      and reviews published on the site of the journal; they do not say that
-      a paper is public before review, and that later arrangement is not part
-      of this row. Of 26 works with reviews dated after 2021-05-26 in the
-      review collection of CrimRxiv, 18 have a preprint dated before the
-      first review, and for 13 of these an article of the journal was found;
-      for 8 works no preprint date was established, and no work has a review
-      dated before its preprint. The list of reviews is incomplete: the page
-      shows 100 entries and one review was found outside it. The latest
-      reviews in the collection of the journal are dated 2022-05-24. The end
-      year is the year of the last result of evaluation found (D-100, rule
-      4). The collection page of the journal on CrimRxiv no longer exists,
-      the pages of the reviews do not name the journal, and the article pages
-      read carry no links to the reviews, so the tie between a review and the
-      journal rests on the archived copies. Reviews of articles published
-      before the editorial (April and May 2021) were written on manuscripts
-      for which no preprint was found and are outside this row.
+    model_note: "Journal published since 2013 (ISSN 2766-6972), named on the SWOSU Digital Commons site as the official journal of the Southwestern Association of Criminal Justice; its articles are registered with Crossref by Knowledge Futures. The row covers one arrangement of the journal, now closed. An editorial of 2021-05-26 announced that papers would from then on be submitted through CrimRxiv, the open archive for criminology. Archived copies of the pages of the journal show the arrangement: submission started on the collection of the journal on CrimRxiv, where a preprint was shared and submitted for review (2021-09-24, 2021-10-24); reviews were published on CrimRxiv with DOIs (2021-10-15, 2022-05-28). On 2022-05-28 the journal announced that it was not receiving submissions because of a change of editor, and on 2022-08-11 its page asked for submission by e-mail to the editor. The pages of the journal read on 2026-11-30 describe submission by e-mail and reviews published on the site of the journal; they do not say that a paper is public before review, and that later arrangement is not part of this row. Of 26 works with reviews dated after 2021-05-26 in the review collection of CrimRxiv, 18 have a preprint dated before the first review, and for 13 of these an article of the journal was found; for 8 works no preprint date was established, and no work has a review dated before its preprint. The list of reviews is incomplete: the page shows 99 entries and one review was found outside it. The latest reviews in the collection of the journal are dated 2022-05-24. The end year is the year of the last result of evaluation found (D-100, rule 4). The collection page of the journal on CrimRxiv no longer exists, the pages of the reviews do not name the journal, and the article pages read carry no links to the reviews, so the tie between a review and the journal rests on the archived copies. Reviews of articles published before the editorial (April and May 2021) were written on manuscripts for which no preprint was found and are outside this row."
     coverage_start_year: 2021
     coverage_end_year: 2022
     discipline_scope: social_sciences
