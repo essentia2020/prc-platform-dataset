@@ -5172,9 +5172,12 @@ platforms:
     configuration_note: >-
       Submissions are posted as preprints after an initial selection;
       reports by named student reviewers are published next to the preprint
-      and to the final version, and an open editorial meeting decides on
-      final publication. No rule was found for the preprint and its reports
-      after a negative decision. Only two reports are registered with
+      and to the final version. Once a manuscript has passed review, open
+      editorial meetings discuss its final publication under a structured
+      protocol (issue 1, p. 33); the stage 'Editorial decisions' is named
+      only in a figure of the journal's page. No rule was found for the
+      preprint and its reports after a negative decision. Only two reports
+      are registered with
       Crossref as peer-review records; a report of 2025 is registered as a
       journal article without a relation.
     provisional: false
@@ -5217,7 +5220,7 @@ platforms:
       - "https://s-nos.org/wp-content/uploads/2023/12/NOS-Issue-1_v1.1.pdf"
       - "https://journal.medicine.berlinexchange.de/articles"
       - "https://doi.org/10.56776/abbd964d.2aecbd19"
-    verified_on: "2026-11-23"
+    verified_on: "2026-12-29"
 
   - row_id: mboc_preprint_highlights
     row_label: "MBoC Preprint Highlights"
