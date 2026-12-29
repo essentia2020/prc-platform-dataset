@@ -70,6 +70,20 @@ revised on the same data.
 - No count changed: `unique_works_to_cutoff` still sums to 115,480 over the
   45 quantified items, and the all-rows deduplicated total is still 115,125.
 
+### Archive and identifiers
+`prc-platform-dataset_run_20261201_01_v1.7.0.zip`: 804 payload files
+(+ `SHA256SUMS.txt`), 104,424,834 bytes, SHA-256
+`f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`. The archive
+is identical, byte for byte, to the ones deposited on 2026-12-04
+(10.5281/zenodo.24815426) and on 2026-12-07 (10.5281/zenodo.24916446): the
+harvested data did not change. Per-file sums in
+`reports/release_archive_run_20261201_01_v1.7.0.sha256` (804 payload
+entries). The archive was built by `tools/build_release_archive.py` against
+the S13 evidence of the data baseline 106e4bd. Zenodo DOI: pending
+(reserved on the Zenodo draft before publication); all versions
+10.5281/zenodo.23812672. `CITATION.cff` carries `date-released:
+2026-12-29`, the candidate date.
+
 ## 1.6.1
 
 Documentation release of 2026-12-07. Run `run_20261201_01`; no harvest was made, and no count, table, figure or record file changes.
