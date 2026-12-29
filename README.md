@@ -354,7 +354,8 @@ docs/        analysis_plan.md, data_dictionary.md, decisions.md, limitations.md,
              register_construction.md (how the candidate list was assembled),
              zenodo_description.md (description text for the archive record),
              search_log.csv and candidate_log.csv (the search for register
-             candidates and its outcomes),
+             candidates and its outcomes), axis2_reading_log.csv (one line
+             per quote read from the pages of the register rows),
              reviews/ (responses to the external review and the internal
              pre-submission review, 2026-11-05; response to the internal
              review of 2026-12-02)

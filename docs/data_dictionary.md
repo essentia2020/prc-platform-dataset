@@ -272,6 +272,31 @@ of that source in `docs/candidate_log.csv`, by outcome.
 | `register_row`, `excluded`, `covered_by_row`, `not_candidate`, `not_verifiable`, `pending` | integer | number of lines with that outcome | `17` |
 | `note` | string | — | — |
 
+### 2.5 `docs/axis2_reading_log.csv`
+
+One line per quote read from the page of a register row (D-123). Rows are
+appended and earlier rows are kept, so `value` is the value at the time of
+reading and may differ from the register; lines with the other `feature`
+values (`access`, `selector`, `register`) record pages that do not carry
+one of the two features. `file` and `sha256` name a saved copy of the page
+kept outside the repository and let a reader verify a copy; the saved
+copies are not distributed (they hold third-party content). The audit
+rules R1, R2 and R4 are not applied to the column `quote`, which holds
+verbatim text of third parties that the project does not word (D-123).
+
+| Column | Type | Allowed values | Example |
+|---|---|---|---|
+| `row_id` | string | a `row_id` of `config/platforms.csv` | `jnos` |
+| `url` | URL | address of the page that was read | — |
+| `read_on` | date | date on which the page was read | `2026-12-29` |
+| `feature` | enum | `publishes_work`, `evaluation_outcome`, `evaluation_mode`, `access`, `selector`, `register` | `evaluation_outcome` |
+| `value` | string or empty | value of the feature as read at the time of reading; empty when the page names none | `binary_editorial_decision` |
+| `quote` | string | verbatim text of the page that grounds the value; one line per quote; not audited for R1, R2 and R4 | — |
+| `file` | string | name of the saved copy, kept outside the repository; the copies are not distributed | `jnos__20261228__05.pdf` |
+| `sha256` | string or empty | SHA-256 of the saved copy | — |
+| `archive_url` | URL or empty | Wayback address of the page; empty when no capture was made | — |
+| `note` | string | — | — |
+
 ## 3. Raw layer (`data/raw/`, outside Git) and manifests (`data/manifests/`, tracked)
 
 ```

@@ -4695,6 +4695,10 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   (correction of `model_note`) to 2026-12-28. The rule applies to later
   changes. A sentence on the dates of the December reading is to be
   added to `docs/limitations.md` with the texts of the next release.
+- **Note, 2026-12-29:** the reading log is published in the repository
+  (D-123); the saved copies of the pages are not distributed. The row
+  `jnos` takes `verified_on` 2026-12-29 with the note correction of the
+  same day.
 
 ## D-115: Grassroots Journals: evaluation_outcome
 
@@ -4999,3 +5003,38 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
   `config/classification_scheme.md`. No value changes. The rule was
   applied to the two rows named above only; the other rows were not
   read again under it, and that pass is left to the next release.
+
+## D-123: The reading log is published in the repository; the saved copies are not distributed
+
+- **Date:** 2026-12-29
+- **Status:** decided; applied 2026-12-29
+- decided_by: researcher
+- **Question:** The reading log of the December check
+  (`docs/axis2_reading_log.csv`) is kept outside the repository; the
+  repository ships no ground for the values it records. Should the log
+  be published?
+- **Options considered:** (a) publish the log in the repository, the
+  saved copies stay outside; (b) publish log and copies; (c) keep both
+  outside.
+- **Decision:** (a). The log joins the repository as a table of
+  `datapackage.json` next to `search-log` and `candidate-log`; rows are
+  appended and earlier rows are kept, so `value` is the value at the
+  time of reading. The saved copies of the pages hold third-party
+  content and are not distributed; `file` and `sha256` of a line
+  identify a copy so that a copy can be verified. The column `quote`
+  holds verbatim text of third parties, which the project does not
+  word: the audit rules R1, R2 and R4 are not applied to that one
+  column of that one file, implemented as a declared, tested scope rule
+  of `tools/audit_text.py`; every other column and every other file
+  stay under all rules, and the R1 hit of a note is reworded. Option
+  (b) would need the permission of the page owners; option (c) leaves
+  the ground unpublished.
+- **Evidence:** the reading log; item 8 of the addendum to the facts
+  sheet of 2026-12-29 and the ruling of the same day.
+- **Consequences:** `docs/axis2_reading_log.csv` is tracked;
+  `datapackage.json` gains the resource `reading-log`;
+  `docs/data_dictionary.md` gains section 2.5; `docs/limitations.md`
+  gains the paragraph on the log; `docs/release_notes.md` and the
+  README say that the log is in the repository; the audit gains the
+  scope rule and its tests. The note of `jnos` is corrected on the same
+  day (see D-114).

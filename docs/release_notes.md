@@ -22,7 +22,7 @@ revised on the same data.
   and the grounds for, the two features. The other 46 fields are unchanged.
   The register unit is an item; "series" names its yearly counts.
 - All 75 rows were read against their own pages in December 2026
-  (`docs/axis2_reading_log.csv`, kept outside the repository); the register
+  (`docs/axis2_reading_log.csv`, now in the repository); the register
   was brought in line with the reading and with the consistency report of
   2026-12-28.
 
@@ -52,6 +52,8 @@ revised on the same data.
 - D-122: a service with several formats or tracks records the most formal
   outcome, and a track on which the work is evaluated before it is public
   lies outside the row.
+- D-123: the reading log is published in the repository; the saved copies
+  of the pages are not distributed.
 
 ### Changes for users of 1.6.1
 - Read the two features `publishes_work` and `evaluation_outcome` instead of

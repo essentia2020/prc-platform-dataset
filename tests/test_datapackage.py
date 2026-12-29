@@ -124,6 +124,7 @@ def test_schema_describes_register_and_search_logs():
     paths = {r["path"] for r in load_schema(ROOT)["resources"]}
     for required in ("config/platforms.csv", "config/excluded_candidates.csv",
                      "docs/candidate_log.csv", "docs/search_log.csv",
+                     "docs/axis2_reading_log.csv",
                      "data/processed/data_quality_log.csv"):
         assert required in paths
 

@@ -521,3 +521,16 @@ release freeze.
   for this run carry Crossref `has-part` relations. They are kept as
   deposited in `relation_json` of the records file; no extraction,
   pairing, deduplication or counting rule names this relation type.
+
+## Reading log
+
+`docs/axis2_reading_log.csv` records one line per quote read from the pages
+of the register rows (D-123). The saved copies of the pages are not
+distributed (they hold third-party content); `file` and `sha256` of a line
+identify a copy so that a copy can be verified. Lines whose quote does not
+carry the value of the line were kept, and later lines were appended with
+the grounding quote (check of 2026-12-28). For `jnos` the word "decision"
+stands only in a figure of the page of the journal; the description of the
+procedure speaks of a manuscript that has passed review and of editorial
+meetings on the final publication (issue 1, p. 33). Captures of some pages
+could not be obtained at the time of reading and are marked in the log.
