@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this dataset or its code, please cite it using the metadata below."
 type: dataset
-title: "PRC Platform Dataset 1.6.1"
-version: "1.6.1"
-doi: "10.5281/zenodo.24916446"
-date-released: "2026-12-07"
+title: "PRC Platform Dataset 1.7.0"
+version: "1.7.0"
+doi: "10.5281/zenodo.pending"
+date-released: "2026-12-29"
 authors:
   - family-names: Kochetkov
     given-names: Dmitry
@@ -16,12 +16,13 @@ license:
 repository-code: "https://github.com/essentia2020/prc-platform-dataset"
 abstract: >-
   An open, reproducible dataset of research works flowing through
-  Publish-Review-Curate (PRC) platforms. Platforms are classified on two
-  independent axes (who initiates the evaluation; workflow configuration) and
-  described by a register of evidence fields. Counts are derived from the
+  Publish-Review-Curate (PRC) platforms. Platforms are classified by who
+  initiates the evaluation and described by two workflow features (whether
+  the service publishes the work; what the evaluation produces for it) and
+  a register of evidence fields. Counts are derived from the
   Crossref REST API and Sciety docmaps and, for two rows, from the JOSS
   catalogue and from Wikiversity with Wikidata; they are organised as
-  observation series per register row and year.
+  one series of yearly counts per register item.
 keywords:
   - publish-review-curate
   - preprint review
@@ -54,7 +55,7 @@ references:
     issue: 2
     doi: "10.1002/leap.2046"
     url: "https://doi.org/10.1002/leap.2046"
-    notes: "Conceptual source for the workflow-configuration axis."
+    notes: "Conceptual source for the two workflow features."
   - type: generic
     title: "Crossing the Chasm: The Publish-Review-Curate Model and the Future of Peer Review"
     authors:

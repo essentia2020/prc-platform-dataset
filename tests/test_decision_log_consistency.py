@@ -137,5 +137,5 @@ def test_cutoff_and_release_metadata(repo_root):
     assert run.analysis_cutoff_date.isoformat() == "2026-09-30"
     assert not run.cutoff_is_year_end
     cff = yaml.safe_load((repo_root / "CITATION.cff").read_text(encoding="utf-8"))
-    assert cff["doi"] == "10.5281/zenodo.24916446"                              # reserved on the Zenodo draft, 2026-12-07 (D-006)
+    assert cff["doi"] == "10.5281/zenodo.pending"                              # marked placeholder; the DOI is reserved at publication (D-006)
     assert cff["repository-code"] == "https://github.com/essentia2020/prc-platform-dataset"

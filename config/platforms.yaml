@@ -1,4 +1,4 @@
-# Platform register — source of truth for PRC Platform Dataset 1.6.1
+# Platform register — source of truth for PRC Platform Dataset 1.7.0
 #
 # Rows are items, not organisations. One organisation may own
 # several rows (linked by organisation_id) when different counting events are

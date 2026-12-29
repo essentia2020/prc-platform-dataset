@@ -1,4 +1,4 @@
-# Classification scheme — PRC Platform Dataset 1.6.1
+# Classification scheme — PRC Platform Dataset 1.7.0
 
 This document defines the inclusion criteria, the two classification axes,
 the register-row conventions and the controlled vocabularies used in

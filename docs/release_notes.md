@@ -1,11 +1,74 @@
 # Release notes
 
-## Next release
+## 1.7.0
 
+Release candidate of 2026-12-29. Run `run_20261201_01`; analysis cutoff
+2026-09-30. No harvest was made and no count, record file or interim file
+changed: the register, the tables, the figures and the documentation are
+revised on the same data.
+
+### Scope of the release
 - `prc_configuration` is withdrawn (D-108): removed from the register, the
-  CSV, the README table and the schema; the two tables by configuration and
-  Figure 6 are removed; `publishes_work` and `evaluation_outcome` describe
-  the rows instead.
+  CSV, the README table and the schema; the two tables by configuration
+  (`works_by_configuration_year`, `unique_works_by_configuration_year`) and
+  Figure 6 are removed; Figures 7 and 8 keep their numbers. Two features
+  replace it: `publishes_work` (whether the service publishes the work) and
+  `evaluation_outcome` (what the evaluation produces:
+  `binary_mechanistic_rule`, `binary_editorial_decision`, `ratings`,
+  `narrative`, `none`, `unknown`).
+- `config/platforms.csv`: the field `prc_configuration` is removed;
+  `publishes_work` and `evaluation_outcome` are added; `configuration_confidence`
+  and `configuration_note` keep their names and state the confidence in,
+  and the grounds for, the two features. The other 46 fields are unchanged.
+  The register unit is an item; "series" names its yearly counts.
+- All 75 rows were read against their own pages in December 2026
+  (`docs/axis2_reading_log.csv`, kept outside the repository); the register
+  was brought in line with the reading and with the consistency report of
+  2026-12-28.
+
+### Decisions of this release
+- D-109: `publishes_work` is decided by an own DOI of the service for the
+  work or by a statement on its pages; where the two disagree, the DOI has
+  priority.
+- D-110: Peeriodicals is closed, `coverage_end_year` 2026, confidence medium.
+- D-111: Cobot is closed, no end year ("closure date not stated").
+- D-112: DIGITAL.CSIC review module: `publishes_work` false.
+- D-113: Access Microbiology: the end of the preprint workflow is recorded
+  in the note; the row stays active here and closes in the next release.
+- D-114: `verified_on` is the date the whole row was last checked; 33 rows
+  whose content changed take new dates (2 on 2026-12-27, 31 on 2026-12-28).
+- D-115: Grassroots Journals: `evaluation_outcome` ratings.
+- D-116: QED Science, The 1%: `evaluation_outcome` ratings (the score and
+  the selection by score).
+- D-117: ScienceOpen reviews and ResearchHub funding proposals:
+  `evaluation_outcome` ratings.
+- D-118: record of inclusion of the six rows entered on 2026-11-23 and
+  2026-11-30.
+- D-119: PREreview and AiraXiv: `evaluation_outcome` ratings.
+- D-120: Biophysics Colab: `binary_editorial_decision`; Life Science Editors
+  Foundation: `narrative`; the Academy of Public Health row keeps `none`
+  and covers one track only.
+- D-121: Materials Open Research is closed, no end year.
+- D-122: a service with several formats or tracks records the most formal
+  outcome, and a track on which the work is evaluated before it is public
+  lies outside the row.
+
+### Changes for users of 1.6.1
+- Read the two features `publishes_work` and `evaluation_outcome` instead of
+  `prc_configuration`; the tables by configuration and Figure 6 no longer
+  exist, and Figures 7 and 8 keep their numbers.
+- `config/platforms.csv` lost one column and gained two; scripts that name
+  `prc_configuration` must be updated.
+- Values that changed: `evaluation_outcome` of `grassroots_journals`,
+  `qed_science_the_one_percent`, `scienceopen_reviews`,
+  `researchhub_funding_proposals`, `prereview` and `airaxiv` is now
+  `ratings`; `biophysics_colab` is `binary_editorial_decision`;
+  `life_science_editors_foundation` is `narrative`; `publishes_work` of
+  `digital_csic_review_module` is now `false`. Peeriodicals, Cobot and
+  Materials Open Research are `closed`. `verified_on` of 33 rows moved to
+  December 2026.
+- No count changed: `unique_works_to_cutoff` still sums to 115,480 over the
+  45 quantified items, and the all-rows deduplicated total is still 115,125.
 
 ## 1.6.1
 

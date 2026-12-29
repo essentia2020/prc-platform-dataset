@@ -1,4 +1,4 @@
-# Decision log — PRC Platform Dataset 1.6.1
+# Decision log — PRC Platform Dataset 1.7.0
 
 Numbered record of every design, classification and process decision. 
 Each entry states the date, the question, the options considered, the 
