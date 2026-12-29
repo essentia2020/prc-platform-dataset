@@ -28,7 +28,7 @@ jmirx_bio,jmir,mixed,medium,medium,quantified,quantified,machine_readable,crossr
 access_microbiology,microbiology_society,author_initiated,high,medium,quantified,quantified,machine_readable,both,false,complete,2022,2026,2022,2026,850,445,0,0
 review_commons,review_commons,author_initiated,high,high,quantified,quantified,machine_readable,both,false,complete,2020,2026,2020,2026,1446,35,0,0
 peerref,peerref,author_initiated,high,high,quantified,quantified,partial_coverage,both,false,complete,2022,2026,2022,2023,11,0,0,0
-biophysics_colab,science_colab,mixed,low,high,quantified,quantified,machine_readable,both,false,complete,2021,2026,2021,2025,32,0,0,0
+biophysics_colab,science_colab,mixed,low,medium,quantified,quantified,machine_readable,both,false,complete,2021,2026,2021,2025,32,0,0,0
 qeios_hosted_works,qeios,author_initiated,medium,medium,quantified,quantified,partial_coverage,crossref,false,complete,2019,2026,2019,2026,3593,2011,0,4
 qeios_external_works,qeios,community_initiated,medium,high,quantified,quantified,partial_coverage,crossref,false,complete,2020,2026,2020,2026,1694,14,0,0
 prereview,prereview,community_initiated,medium,medium,quantified,quantified,partial_coverage,sciety,false,complete,2019,2026,2019,2026,1571,208,0,21
@@ -43,7 +43,7 @@ life_science_editors,life_science_editors,mixed,low,medium,quantified,quantified
 the_unjournal,unjournal,mixed,medium,high,quantified,quantified,partial_coverage,both,false,complete,2023,2026,2023,2026,36,0,0,0
 scienceopen_reviews,scienceopen,mixed,medium,medium,register_only,register_only,not_machine_readable,none,false,,2014,2026,,,,,,
 octopus,octopus,author_initiated,high,high,register_only,register_only,not_machine_readable,none,false,,2022,2026,,,,,,
-peeriodicals,pubpeer_foundation,community_initiated,medium,high,register_only,register_only,not_machine_readable,none,false,,2018,2026,,,,,,
+peeriodicals,pubpeer_foundation,community_initiated,medium,medium,register_only,register_only,not_machine_readable,none,false,,2018,2026,,,,,,
 digital_csic_review_module,csic,author_initiated,high,medium,register_only,register_only,not_machine_readable,none,false,,2016,2018,,,,,,
 researchhub_funding_proposals,researchhub,author_initiated,medium,medium,register_only,register_only,not_machine_readable,none,false,,2025,2026,,,,,,
 screenit,screenit,community_initiated,high,high,register_only,register_only,not_machine_readable,none,false,,2020,2022,,,,,,
