@@ -11,6 +11,11 @@ and to every commit message.  Four rules are implemented:
     R3  citation context      mentions of the conceptual sources outside the
                               permitted, allow-listed spans
     R4  author voice          first-person plural and third-person self-reference
+
+One declared scope rule limits the engine: in ``docs/axis2_reading_log.csv`` the
+column ``quote`` holds verbatim text of third parties, which the project does not
+word, so R1, R2 and R4 are not applied to that one column of that one file;
+every other column of the file and every other file remain under all rules.
                               in documentation and docstrings
 
 Exit status: 0 only when there are zero unresolved hits; 1 when hits remain;
@@ -27,7 +32,8 @@ Allow-list (``config/audit_allowlist.yaml``): each entry has ``rule_id``,
 ``file`` and exactly one of ``literal`` or ``yaml_path``; it exempts only the
 matched span under the named rule.  Fixture spans between
 ``# audit-fixture: begin`` / ``# audit-fixture: end`` (or the HTML-comment
-form) are exempt from R2 and R3 only.  Nothing ever exempts R1.
+form) are exempt from R2 and R3 only.  Nothing ever exempts R1, outside the
+declared reading-log scope rule above.
 """
 
 from __future__ import annotations
@@ -81,6 +87,10 @@ CONTEXT_WORDS_RE = re.compile(
 CONTEXT_WINDOW = 80
 CURRENT_RELEASE = {"1.7.0", "v1.7.0"}  # pinned to [project].version by tests; see release_from_pyproject()
 RELEASE_NOTES_PATH = "docs/release_notes.md"
+# Declared scope rule: the quote column of the reading log carries verbatim
+# third-party text and is not audited for R1, R2 and R4 (D-123).
+READING_LOG_PATH = "docs/axis2_reading_log.csv"
+READING_LOG_QUOTE_RULES = ("R1", "R2", "R4")
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 DEPENDENCY_LABELS_RE = re.compile(
     r"(?:python|pyyaml|pandas|seaborn|matplotlib|pytest|pip|schema|cff-version)",
@@ -280,6 +290,10 @@ class Engine:
         hits.extend(self.rule_r2(text, path, fixture_spans + allow["R2"]))
         hits.extend(self.rule_r3(text, path, fixture_spans + allow["R3"]))
         hits.extend(self.rule_r4(text, path, allow["R4"]))
+        if path == READING_LOG_PATH:
+            quote_spans = reading_log_quote_spans(text)
+            hits = [h for h in hits if h.rule not in READING_LOG_QUOTE_RULES
+                    or not _in_reading_log_quote(h, quote_spans)]
         if revision:
             hits = [Hit(h.rule, h.path, h.line, h.col, h.matched, h.detail, revision) for h in hits]
         return hits
@@ -319,6 +333,65 @@ def _position(text: str, offset: int) -> tuple[int, int]:
     line = text.count("\n", 0, offset) + 1
     col = offset - (text.rfind("\n", 0, offset) + 1) + 1
     return line, col
+
+
+def _csv_field_spans(line: str) -> list[tuple[int, int]]:
+    """Inner (start, end) spans of the fields of one CSV record, 0-based.
+
+    Handles quoted fields with doubled quotes; the log holds no newline
+    inside a cell, so records are lines.
+    """
+    spans: list[tuple[int, int]] = []
+    i, n = 0, len(line)
+    while i < n:
+        if line[i] == '"':
+            start = i + 1
+            i += 1
+            while i < n:
+                if line[i] == '"':
+                    if i + 1 < n and line[i + 1] == '"':
+                        i += 2
+                        continue
+                    spans.append((start, i))
+                    i += 1
+                    break
+                i += 1
+        else:
+            start = i
+            while i < n and line[i] != ",":
+                i += 1
+            spans.append((start, i))
+        if i < n and line[i] == ",":
+            i += 1
+            if i == n:
+                spans.append((n, n))
+                break
+        else:
+            break
+    return spans
+
+
+def reading_log_quote_spans(text: str) -> list[tuple[int, int, int]]:
+    """1-based (line, col_start, col_end) spans of the quote column of the log."""
+    lines = text.split("\n")
+    if not lines:
+        return []
+    header_fields = _csv_field_spans(lines[0])
+    names = [lines[0][s:e] for s, e in header_fields]
+    if "quote" not in names:
+        return []
+    quote_idx = names.index("quote")
+    spans: list[tuple[int, int, int]] = []
+    for line_no, line in enumerate(lines[1:], start=2):
+        fields = _csv_field_spans(line)
+        if len(fields) > quote_idx:
+            s, e = fields[quote_idx]
+            spans.append((line_no, s + 1, e + 1))
+    return spans
+
+
+def _in_reading_log_quote(hit: Hit, spans: Sequence[tuple[int, int, int]]) -> bool:
+    return any(line == hit.line and cs <= hit.col <= ce for line, cs, ce in spans)
 
 
 def _in_spans(start: int, end: int, spans: Sequence[Span]) -> bool:
