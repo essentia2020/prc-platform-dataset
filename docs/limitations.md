@@ -415,7 +415,11 @@ limits.
   deposited in error would merge two different works, and a pair that
   neither record asserts stays two works.
 - OpenAlex is a diagnostic source (D-041, D-066). The volume check
-  compares each quantified Crossref row's included works with OpenAlex by
+  covers every item with counts whose `data_source` is `crossref` or
+  `both` (35 in run_20261201_01); two of them, `biophysics_colab` and
+  `rapid_reviews_infectious_diseases`, are counted from Sciety with
+  Crossref as the cross-check, and their works are resolved by
+  `work_doi`. It compares the included works of each such item with OpenAlex by
   DOI and, where a source id is configured, with the source's own yearly
   counts; a difference is recorded in the data-quality log and never
   corrects a series, a coverage status or a register field. OpenAlex's

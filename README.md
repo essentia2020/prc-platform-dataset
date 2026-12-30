@@ -278,7 +278,7 @@ Stage order, fixed in `src/run_pipeline.py`:
 5. `extract_wikiversity_reviewed` — for a register row counted from Wikiversity (D-105): the discussion pages that use the review template, the Wikidata item and statements of every article page and the Crossref journal articles under the DOI prefix of the journals → `data/raw/wikiversity/…`, `data/interim/wikiversity_works__<row_id>.csv`; requests nothing when no row is counted from Wikiversity
 6. `normalise` — `src/normalise/clean_and_normalise.py`: record-level layer `data/processed/records_<row_id>.csv` (work, evaluation and relation lines; canonical identifiers; evaluation identity; source-precision dates) plus `normalisation_summary.json`; rows with a blocked scope get no file
 7. `analyse` — `src/analyse/build_aggregates.py`: work-level decisions `data/processed/works_included.csv`, `analysis_manifest.json`, run counts in `data_quality_log.csv`, every table in `reports/tables/*.csv|md`
-8. `openalex_diagnostics` — `src/extract/openalex_diagnostics.py` (D-041, D-066): resolves the included works of every quantified Crossref row in OpenAlex by DOI (batches of at most 100) and, where a source id is configured, retrieves the source's yearly counts; tests the residual Gates Open Research / VeriXiv works (no Crossref relation from either side) for a shared OpenAlex work id. Output: `openalex_volume_check` and `openalex_pair_signal` rows in `data_quality_log.csv`, raw responses under `data/raw/openalex/…`, a summary under `openalex_diagnostics` in the run manifest. Nothing from OpenAlex enters a record file, `works_included.csv`, a table or a figure; a failed or capped walk yields no row and blocks nothing. Requires `PRC_OPENALEX_API_KEY` (never read from a tracked file, never written to a sidecar); per-run request cap in `config/sources.yaml`. Run it again after any re-run of `analyse` (complete walks are reused without requests)
+8. `openalex_diagnostics` — `src/extract/openalex_diagnostics.py` (D-041, D-066): resolves in OpenAlex by DOI (batches of at most 100) the included works of every item with counts whose `data_source` is `crossref` or `both` (35 in `run_20261201_01`; two of them, `biophysics_colab` and `rapid_reviews_infectious_diseases`, are counted from Sciety with Crossref as the cross-check; their works are resolved by `work_doi`, the works of the other rows by the DOI of the counting record) and, where a source id is configured, retrieves the source's yearly counts; tests the residual Gates Open Research / VeriXiv works (no Crossref relation from either side) for a shared OpenAlex work id. Output: `openalex_volume_check` and `openalex_pair_signal` rows in `data_quality_log.csv`, raw responses under `data/raw/openalex/…`, a summary under `openalex_diagnostics` in the run manifest. Nothing from OpenAlex enters a record file, `works_included.csv`, a table or a figure; a failed or capped walk yields no row and blocks nothing. Requires `PRC_OPENALEX_API_KEY` (never read from a tracked file, never written to a sidecar); per-run request cap in `config/sources.yaml`. Run it again after any re-run of `analyse` (complete walks are reused without requests)
 9. `report` — `src/report/make_reports.py`: Figures 1–5, 7, 8 in `reports/figures/*.png|svg` (matplotlib, Agg backend) and `reports/CHECKSUMS.txt` over processed files, tables and figures. Figures 2, 3 and 8 draw group cells that are lower bounds with a dotted hatch; each such figure is a lower bound and excludes the rows named in the table footnotes and in its own footer (D-061). Figure 8 stacks the all-rows total by the register row of each work's earliest counting event, merging rows below 1,000 works over the whole period into `Other`
 
 Extraction is idempotent: raw HTTP responses are immutable
@@ -497,11 +497,15 @@ discussion for individually verified journals. Full statement:
    (per-platform data confirmation).
 3. OpenAlex as a diagnostic source (D-066). Two of the three permitted
    uses run as the `openalex_diagnostics` stage: the per-row volume check
-   (rows resolved by counting-record DOI, one `openalex_volume_check` row
-   each) and the Gates Open Research–VeriXiv pair signal on the D-041
-   residual (one `openalex_pair_signal` row). `run_20261201_01` left 35
-   rows of the first kind and one of the second; both leave rows in the
-   data-quality log only. Still open: source-level yearly counts (deferred
+   (every item with counts whose `data_source` is `crossref` or `both`;
+   one `openalex_volume_check` row each) and the Gates Open
+   Research–VeriXiv pair signal on the D-041 residual (one
+   `openalex_pair_signal` row). `run_20261201_01` left 35 rows of the
+   first kind and one of the second; both leave rows in the data-quality
+   log only. Two of the 35, `biophysics_colab` and
+   `rapid_reviews_infectious_diseases`, are counted from Sciety with
+   Crossref as the cross-check; their works are resolved by `work_doi`,
+   the works of the other rows by the DOI of the counting record. Still open: source-level yearly counts (deferred
    because the OpenAlex source of a merged Copernicus record is the final
    article, D-066 follow-up 2), and the topic, country and citation
    enrichment for the article, which is done outside the release pipeline

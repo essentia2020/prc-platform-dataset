@@ -746,9 +746,15 @@ The OpenAlex diagnostics stage (D-066; runs after `analyse`) adds its own
 and `effect_on_counts` `none (diagnostic)`, replacing only rows of its two
 issue types for the same `run_id`:
 
-* `openalex_volume_check` — one row per quantified Crossref register
-  row whose included works were resolved in OpenAlex by the DOI of their
-  counting record (`counting_record_id`, version suffix included);
+* `openalex_volume_check` — one row per item with counts whose
+  `data_source` is `crossref` or `both` (35 in `run_20261201_01`; two of
+  them, `biophysics_colab` and `rapid_reviews_infectious_diseases`, are
+  counted from Sciety with Crossref as the cross-check) and whose
+  included works were resolved in OpenAlex by the DOI of their
+  counting record (`counting_record_id`, version suffix included); where
+  that id is not a DOI, the DOI of the posting record
+  (`posting_record_id`) is used and then `work_doi`, which is the case
+  of every work of the two rows counted from Sciety;
   `n_records_affected` (0 is a valid observation) is the number of
   included works with no OpenAlex record under that primary DOI.
   `description` gives, per counting year, the row count, the works
