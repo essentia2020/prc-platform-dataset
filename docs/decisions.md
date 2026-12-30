@@ -1897,6 +1897,27 @@ The descriptive `doi_pattern` of `access_microbiology` was tightened to `^10\.10
   ignores later manifest writes; the diagnostics write leaves the field; a
   full offline run, diagnostics, and a second analyse produce identical
   tables).
+- Note 2026-12-30 (volume check of run_20261201_01): the check of
+  run_20261201_01 has 35 rows; 107 626 DOIs requested; 33 141 found under
+  the requested DOI; 74 485 not found under it; 73 823 returned under
+  another primary DOI (stated in 27 rows). The numbers are sums over the
+  rows and are not deduplicated. F1000-type rows: `f1000research` 4 977 of
+  12 385 not found under the requested DOI (4 965 returned under another
+  primary DOI), `wellcome_open_research` 1 264 of 4 066 (1 262),
+  `open_research_europe` 786 of 1 577 (785). The findings of
+  run_20261102_01 in the entry stay as the record of that run. The cause of
+  the difference between the two runs is not established. A work returned
+  under another primary DOI counts as not found
+  (`docs/data_dictionary.md`). Scope: the check covers every item with
+  counts whose `data_source` is `crossref` or `both` (35 in
+  run_20261201_01); two of them, `biophysics_colab` and
+  `rapid_reviews_infectious_diseases`, are counted from Sciety with
+  Crossref as the cross-check. The works of a row are resolved by the DOI
+  of the counting record (`counting_record_id`); where that id is not a
+  DOI, by the DOI of the posting record (`posting_record_id`) and then by
+  `work_doi`. In the two rows the counting record is a Sciety docmap and
+  the posting record is empty, so their works are resolved by `work_doi`.
+  The decision above is unchanged.
 
 ## D-067: F1000Research: both DOI forms enter the row selector
 

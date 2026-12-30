@@ -428,6 +428,12 @@ limits.
   answers a Copernicus discussion-paper DOI with the record of the merged 
   final article (run_20261201_01: 58 393 of 67 135 included works are
   answered under a different primary DOI).
+  In run_20261201_01 this also concerns the F1000-type rows:
+  `f1000research` 4 977 of 12 385 included works are not found under the
+  requested DOI (4 965 are returned under another primary DOI),
+  `wellcome_open_research` 1 264 of 4 066 (1 262) and
+  `open_research_europe` 786 of 1 577 (785); the cause of the difference
+  from run_20261102_01 is not established (D-066, note of 2026-12-30).
 - Seven venues on the F1000 infrastructure entered the register as
   provisional rows (flags cleared by D-071 on 2026-11-05) after run_20261026_01 found their works and reviews in
   the complete 10.12688 / 10.21956 walks (D-052): Stosunki Międzynarodowe –
