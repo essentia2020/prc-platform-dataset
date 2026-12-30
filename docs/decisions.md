@@ -70,8 +70,7 @@ D-107 records the decision of 2026-12-02 on the field
 2026-12-02 are appended to D-033 and D-092.
 D-108 and D-109 record the decisions of 2026-12-27 on recording the workflow
 configuration as two features, with the column `prc_configuration`
-withdrawn, and on the test for `publishes_work`; they are preliminary until
-discussed with the co-author.
+withdrawn, and on the test for `publishes_work`.
 Decision entries in this log are identified by decision number, date and subject.
 
 ---
@@ -321,6 +320,9 @@ Decision entries in this log are identified by decision number, date and subject
   `docs/register_construction.md`, a methodological document of the same
   kind as `config/classification_scheme.md` (two literal spans: the full
   citation and the short form used in the same paragraph).
+- Note of 2026-12-30: since D-108 the second source is cited as background
+  on the PRC model and its variants; it is not the source of the two
+  workflow features.
 
 ---
 
@@ -4394,10 +4396,7 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
 ## D-108: Workflow configuration is recorded as two features; `prc_configuration` is withdrawn
 
 - **Date:** 2026-12-27
-- **Status:** decided; preliminary until discussed with the co-author. The
-  values are being read against the own pages of the services
-  (`docs/axis2_reading_log.csv`). Not yet applied to the schema, the tables
-  and the figures
+- **Status:** decided; applied 2026-12-27 (note below)
 - decided_by: researcher
 - **Question:** Axis 2 assigned each row one of four configurations
   (`core_publish_first`, `approval_threshold`, `hybrid_public_discussion`,
@@ -4454,8 +4453,7 @@ ending `8.4.088-update-1` and `8.4.088-update-2` remain distinct.
 ## D-109: `publishes_work` is decided by a DOI of the service for the work
 
 - **Date:** 2026-12-27
-- **Status:** decided; preliminary until discussed with the co-author; the
-  notes of the register applied 2026-12-27
+- **Status:** decided; the notes of the register applied 2026-12-27
 - decided_by: researcher
 - **Question:** Under D-108 `publishes_work` asks whether the service
   presents the work as its own publication. Services that evaluate a work

@@ -35,8 +35,9 @@ revised on the same data.
 - D-112: DIGITAL.CSIC review module: `publishes_work` false.
 - D-113: Access Microbiology: the end of the preprint workflow is recorded
   in the note; the row stays active here and closes in the next release.
-- D-114: `verified_on` is the date the whole row was last checked; 33 rows
-  whose content changed take new dates (2 on 2026-12-27, 31 on 2026-12-28).
+- D-114: `verified_on` is the date the whole row was last checked; 34 rows
+  whose content changed take new dates (2 on 2026-12-27, 31 on 2026-12-28,
+  1 on 2026-12-29).
 - D-115: Grassroots Journals: `evaluation_outcome` ratings.
 - D-116: QED Science, The 1%: `evaluation_outcome` ratings (the score and
   the selection by score).
@@ -67,7 +68,7 @@ revised on the same data.
   `ratings`; `biophysics_colab` is `binary_editorial_decision`;
   `life_science_editors_foundation` is `narrative`; `publishes_work` of
   `digital_csic_review_module` is now `false`. Peeriodicals, Cobot and
-  Materials Open Research are `closed`. `verified_on` of 33 rows moved to
+  Materials Open Research are `closed`. `verified_on` of 34 rows moved to
   December 2026.
 - No count changed: `unique_works_to_cutoff` still sums to 115,480 over the
   45 quantified items, and the all-rows deduplicated total is still 115,125.

@@ -55,7 +55,7 @@ references:
     issue: 2
     doi: "10.1002/leap.2046"
     url: "https://doi.org/10.1002/leap.2046"
-    notes: "Conceptual source for the two workflow features."
+    notes: "Background on the Publish-Review-Curate model and its variants (Model 4a and Model 4b). The two workflow features of this dataset are defined in config/classification_scheme.md."
   - type: generic
     title: "Crossing the Chasm: The Publish-Review-Curate Model and the Future of Peer Review"
     authors:
