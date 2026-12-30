@@ -152,8 +152,12 @@ coverage. No outcome is claimed for that request.
 - The sources of run_20261201_01 were read on one day, 2026-12-01 (UTC),
   two months after the cutoff of 2026-09-30. The run manifest states the
   start of every walk, and the header of every table states the time of
-  the last walk of a counting source (2026-12-01T09:14:36Z). The records
-  carry the corrections of metadata made up to that day; a run on
+  the last walk of a counting source (2026-12-01T09:14:36Z).
+  `retrieval_finished_at` of the run manifest reads 2026-12-02T14:43:53Z,
+  because on 2 December the scope entries were recorded again from the
+  stored pages after the selector of `open_research_europe` was changed
+  (DQ-027); no walk of the run is dated 2 December. The records
+  carry the corrections of metadata made up to 2026-12-01; a run on
   another day can return other records for the same cutoff.
 - The cutoff year is a partial year (`year_to_date`) unless the cutoff is
   31 December; a lower value in that year is never evidence of decline.

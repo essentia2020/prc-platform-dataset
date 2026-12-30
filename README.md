@@ -118,6 +118,12 @@ by a decision of their own: `jmirx_bio` is walked by ISSN scope (D-072),
 `ucl_open_environment` from Crossref (D-095), `wikijournal` from
 Wikiversity, Wikidata and Crossref (D-105) and `peerref` from its Crossref
 `peer-review` records (D-106; 11 works).
+The sources of the run were read on 2026-12-01; the header of the tables
+gives the last walk of a counting source (2026-12-01T09:14:36Z).
+`retrieval_finished_at` of the run manifest reads 2026-12-02T14:43:53Z,
+because on 2 December the scope entries were recorded again from the
+stored pages after the selector of `open_research_europe` was changed
+(DQ-027); no walk of the run is dated 2 December.
 "Platform" in this README means a service
 described by one or more rows, never a count; counts are stated per
 item, per organisation or per numeric series as above.
