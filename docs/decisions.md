@@ -1516,6 +1516,11 @@ history rewrite is involved (D-004, D-042): the files were never committed.
   `pending`) are unchanged. The records 10.5281/zenodo.24815426 and
   10.5281/zenodo.24916446 remain available. The decision above is
   unchanged.
+- Note 2026-12-31 (history scan): the history scan of 2026-12-30
+  reports nine findings: the five of record named above and four more, two
+  R2 hits in 9cb84a1 (a score in a register note, reworded in ab1cf19) and
+  two R3 hits in the 7c2543e commit message (name and year of a work that
+  CITATION.cff lists). No R1 finding. The history is not rewritten.
 
 ## D-057: Windowed retrieval for `works__10.5256__peer-review` (D-045 option c)
 Two shape-consistent walks of this scope on 2026-10-27 (31 non-empty pages and an
