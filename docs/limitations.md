@@ -101,7 +101,10 @@ in the title stay counted (20 works, DQ-025).
   are observable — 42 of 106 records under the community stem on
   2026-10-31; its `journal-article` evaluation summaries carry no relation
   and are not counted, and evaluations published without a Crossref record
-  are missed).
+  are missed), and `metaror` (D-064, note of 2026-12-31: in
+  run_20261201_01, 34 of the 79 manuscripts with review records are
+  reached only through the placeholder DOI, cannot be identified and are
+  not counted).
 
 ### Pending external requests
 
@@ -140,7 +143,7 @@ coverage. No outcome is claimed for that request.
 - Two rows are dated from other fields. JOSS is dated by `published_at`
   of the catalogue of the journal, taken as a UTC date (D-104).
   WikiJournal is dated by the Crossref `issued` date of the DOI stated in
-  the Wikidata item of the work (D-105). In the collection of 2026-11-29
+  the Wikidata item of the work (D-105). In the collection of 2026-12-01
   that date is a year only for 79 of the 108 works, so the row supports
   counts by year and nothing finer. For most works the date of
   publication is the date of acceptance: of 43 works whose page states a
@@ -230,7 +233,8 @@ and D-058). The cell is published as a lower bound and names the rows:
 
 - `lower_bound_rows` — members with `data_status partial_coverage`
   (`prelights`, `prereview`, `qeios_hosted_works`, `qeios_external_works`,
-  `the_unjournal` from D-063, `peerref` from D-106) or a
+  `the_unjournal` from D-063, `peerref` from D-106, `metaror` from the
+  note of 2026-12-31 to D-064) or a
   `partial_known_scope` cell (the EGUsphere attribution of
   `copernicus_interactive_public_peer_review`) are counted; their series
   are lower bounds, so the group cell is one.
@@ -244,7 +248,7 @@ and D-058). The cell is published as a lower bound and names the rows:
 
 Such a cell carries `coverage = partial_coverage` (or
 `partial_known_scope` when that is the only lower-bound status present and
-nothing is excluded); Figures 2, 3, 6 and 8 draw it with a dotted hatch and
+nothing is excluded); Figures 2, 3 and 8 draw it with a dotted hatch and
 name the rows once in the footer. A group cell whose in-range members are
 all excluded stays blank, never a zero. The row-level table and the
 coverage matrix remain fully populated; a complete row keeps `year_to_date`
@@ -442,6 +446,14 @@ limits.
   `wellcome_open_research` 1 264 of 4 066 (1 262) and
   `open_research_europe` 786 of 1 577 (785); the cause of the difference
   from run_20261102_01 is not established (D-066, note of 2026-12-30).
+  The row of `pci_recommendations` in the volume check
+  (`DQ-run_20261201_01-oa-022`) rests on the responses stored on
+  2026-12-01, which were requested for the 794 works resolved by DOI
+  before the correction of the selector of the row (D-049, note of
+  2026-12-31). No request was sent after the correction. The row
+  therefore reads 1 358 included works, 792 found and 566 not found; 564
+  of the 566 are the works added by the correction, which were not
+  requested. The other 35 rows of the volume check are unchanged.
 - Seven venues on the F1000 infrastructure entered the register as
   provisional rows (flags cleared by D-071 on 2026-11-05) after run_20261026_01 found their works and reviews in
   the complete 10.12688 / 10.21956 walks (D-052): Stosunki Międzynarodowe –
@@ -477,7 +489,7 @@ release freeze.
 
 - **WikiJournal: what is counted.** The row counts works of three
   journals whose discussion page on Wikiversity carries the review
-  template (108 on 2026-11-29). Editorials and volumes of conference
+  template (108 on 2026-12-01). Editorials and volumes of conference
   proceedings carry none and are not counted. Crossref holds 120
   `journal-article` records under the prefix of the publisher; the 10
   that no listed work names enter no count (the probe of 2026-11-28
@@ -490,10 +502,13 @@ release freeze.
   DOI is registered with DataCite (arXiv, OSF) cannot carry a Crossref
   `is-review-of` relation to that DOI, so MetaROR points them at its own
   placeholder DOI `10.70744/MetaROR.placeholder01` (one manuscript in the
-  probe of 2026-10-31; D-064). Such records are kept with `record_flag
+  probe of 2026-10-31; D-064; in run_20261201_01, 34 of the 79 manuscripts
+  with review records, with 125 of the 287 records: note of 2026-12-31 to
+  D-064). Such records are kept with `record_flag
   placeholder_target`, create no work and are counted per run in the
   `placeholder_relation` row of the data-quality log; the reviewed
-  manuscripts are absent from the `metaror` series.
+  manuscripts are absent from the `metaror` series, which is a lower bound
+  (`data_status partial_coverage`).
 - **Evaluation summaries without a relation (The Unjournal).** Thirteen 
   journal-article records under the community stem d28e8e57 (10 author 
   responses and 3 evaluation summaries, per the service's reply of 2026-10-31) 

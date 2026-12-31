@@ -108,9 +108,9 @@ items of 57 organisations; 45 items have `register_status =
 quantified` and 30 are `register_only`. Run `run_20261201_01`
 (`reports/tables/register_summary.csv`) covers all 75 items, and each of
 the 45 quantified items carries a value in `unique_works_to_cutoff`; no
-item is `source_not_covering` in this run. The values sum to 115,480.
-The all-rows deduplicated series holds 115,125 works: the 107 works of
-`wikijournal` enter no group, and 248 counts fall away because a work is
+item is `source_not_covering` in this run. The values sum to 116,044.
+The all-rows deduplicated series holds 115,684 works: the 107 works of
+`wikijournal` enter no group, and 253 counts fall away because a work is
 counted in more than one series
 (`reports/tables/cross_platform_overlap.csv`). Five items are documented
 by a decision of their own: `jmirx_bio` is walked by ISSN scope (D-072),
@@ -401,9 +401,11 @@ logs/        extraction_<run_id>.jsonl (outside Git)
 The repository tracks configuration, documentation, the data-quality log,
 the page manifests, the published tables and figures and `reports/CHECKSUMS.txt`
 (D-056). Harvested records are not tracked: for each run they are deposited
-as a release archive. Release 1.7.0 deposits the S13-validated snapshot of
-`run_20261201_01` (data baseline 106e4bd) as
-`prc-platform-dataset_run_20261201_01_v1.7.0.zip` (104,424,834 bytes): 804
+as a release archive. Release 1.7.0 deposits the snapshot of
+`run_20261201_01` validated by the reproduction check S13 (the stages from
+the stored responses to the tables and figures are repeated offline and
+every file is compared by checksum; data baseline 26fe2d2) as
+`prc-platform-dataset_run_20261201_01_v1.7.0.zip` (104,505,801 bytes): 804
 payload files — `data/interim/*` (101 CSV files plus `.gitkeep`),
 `data/processed/records_*.csv`, `works_included.csv`,
 `normalisation_summary.json`, `analysis_manifest.json` (48 files) and a copy
@@ -411,20 +413,29 @@ of `data/manifests/run_20261201_01/` (654 files) — plus `SHA256SUMS.txt`
 with the digest of each file (805 ZIP members). The same sums and the sum of
 the archive itself are in
 `reports/release_archive_run_20261201_01_v1.7.0.sha256`. Archive SHA-256:
-`f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`.
+`59e2949c3cecf002365f04d22cf60c3a837a1ef7ec2959a19fbe5c22ca961ee1`.
 The data-quality log is kept in the repository only.
-The archive is identical, byte for byte, to the one deposited for this run
+The archive is no longer identical to the one deposited for this run
 on 2026-12-04
 ([10.5281/zenodo.24815426](https://doi.org/10.5281/zenodo.24815426)) and to
 the archive of 2026-12-07
 ([10.5281/zenodo.24916446](https://doi.org/10.5281/zenodo.24916446)),
-which remain available; the harvested data is unchanged.
+which remain available. The stored responses and the requests are
+unchanged: no harvest was made, and the 654 manifest files are the same.
+The records and the counts of one row differ: `pci_recommendations` was
+read again from the stored responses after the correction of its selector
+(D-049, note of 2026-12-31), which changes two interim files, the record
+file of the row, `works_included.csv`, `normalisation_summary.json`,
+`analysis_manifest.json` and `SHA256SUMS.txt`; the other 798 members are
+identical, byte for byte. Outside the archive, the status of one series
+differs: the register and the tables publish `metaror` as a lower bound
+(D-064, note of 2026-12-31).
 Zenodo DOI of this archive:
 [10.5281/zenodo.25795446](https://doi.org/10.5281/zenodo.25795446);
 all versions of the
 dataset: [10.5281/zenodo.23812672](https://doi.org/10.5281/zenodo.23812672).
 The archive was built by `tools/build_release_archive.py` against the S13
-evidence of 106e4bd: snapshot and evidence hashes checked before and after
+evidence of 26fe2d2: snapshot and evidence hashes checked before and after
 the build, the ZIP re-extracted and every payload hash verified.
 
 The archives of the preceding runs remain available and unchanged:

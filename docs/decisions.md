@@ -1270,6 +1270,27 @@ nor evaluations of the row. Evaluation records deposited under a work type
 are a general selector facility (`evaluation_record_types`,
 `evaluation_doi_regex`).
 
+Note of 2026-12-31: the internal review of 2026-12-31 found that the
+selector kept a recommendation only when every valid target of its
+`is-review-of` relations lay outside 10.24072. Of the 1,428 recommendation
+records of run_20261201_01, 569 name an article of Peer Community Journal
+(10.24072/pcjournal.<n>; 572 such targets) next to the external work and
+were dropped; 858 were kept. Since commit `199244b` one valid external
+target is enough; a target under 10.24072 creates no work and is not
+written to the interim file of the row. The run was read again from the
+stored responses; no request was sent. Recommendation records by year of
+issue, before and after: 2016: 14 and 14; 2017: 24 and 27; 2018: 23 and
+29; 2019: 47 and 62; 2020: 61 and 87; 2021: 41 and 85; 2022: 36 and 105;
+2023: 127 and 244; 2024: 161 and 283; 2025: 114 and 248; 2026: 210 and
+243, 50 of them after the cutoff in both; in all 858 and 1,427. One
+record, 10.24072/pci.evolbiol.100019, has no `is-review-of` relation and
+stays unattributed. Works of the series, before and after: 2017: 23 and
+26; 2018: 22 and 28; 2019: 45 and 60; 2020: 59 and 82; 2021: 40 and 83;
+2022: 35 and 103; 2023: 123 and 240; 2024: 159 and 281; 2025: 115 and 249;
+2026 to the cutoff: 160 and 193; in all 781 and 1,345. The 14 works of
+2016 lie before the eligible range and the 50 works dated after the cutoff
+are excluded, as before. The decision is unchanged.
+
 ## D-050: JMIRx Med: no review records; companion items excluded
 **Context:** `prefix:10.2196,type:peer-review` is complete with 0 items. Of the
 622 journal-article records under ISSN 2563-6316, 316 are titled "Peer
@@ -1521,6 +1542,25 @@ history rewrite is involved (D-004, D-042): the files were never committed.
   R2 hits in 9cb84a1 (a score in a register note, reworded in ab1cf19) and
   two R3 hits in the 7c2543e commit message (name and year of a work that
   CITATION.cff lists). No R1 finding. The history is not rewritten.
+- Note 2026-12-31 (archive of 1.7.0 built again): after the correction of
+  the series of `pci_recommendations` (D-049, note of 2026-12-31) the
+  archive `prc-platform-dataset_run_20261201_01_v1.7.0.zip` was built again
+  by `tools/build_release_archive.py` from the snapshot that S13 validated
+  at 26fe2d2 (101 interim files and 84 downstream files identical, no
+  network request, protected inputs unchanged). 804 payload files (interim
+  102 including `.gitkeep`, processed 48, manifests 654), 805 ZIP members,
+  104,505,801 bytes, SHA-256
+  `59e2949c3cecf002365f04d22cf60c3a837a1ef7ec2959a19fbe5c22ca961ee1`. Seven
+  members differ from the archive of 2026-12-29: two interim files, the
+  record file of the row, `works_included.csv`,
+  `normalisation_summary.json`, `analysis_manifest.json` and
+  `SHA256SUMS.txt`; the 654 manifest files are the same. The words
+  "identical, byte for byte" of the note on the DOI of the 1.7.0 archive
+  no longer apply. The external checksum file
+  `reports/release_archive_run_20261201_01_v1.7.0.sha256` carries the
+  reserved DOI in its header. The verification report
+  `S1-archive-verification-v1.7.0.json` is kept outside Git. The decision
+  above is unchanged.
 
 ## D-057: Windowed retrieval for `works__10.5256__peer-review` (D-045 option c)
 Two shape-consistent walks of this scope on 2026-10-27 (31 non-empty pages and an

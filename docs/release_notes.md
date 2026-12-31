@@ -3,9 +3,31 @@
 ## 1.7.0
 
 Release of 2026-12-31. Run `run_20261201_01`; analysis cutoff
-2026-09-30. No harvest was made and no count, record file or interim file
-changed: the register, the tables, the figures and the documentation are
-revised on the same data.
+2026-09-30. No harvest was made: the stored responses and the requests are
+those of 1.6.0 and 1.6.1. The run was read again from the stored responses
+after a correction of one selector; the series of `pci_recommendations`
+and the totals that contain it changed, and the series of `metaror` is
+marked as a lower bound. The register, the tables, the figures and the
+documentation are revised.
+
+### Corrections
+- `pci_recommendations`: the selector dropped a recommendation that
+  names, next to the external work, an article of Peer Community Journal
+  under 10.24072, so 569 of the 1,428 recommendation records of the run
+  were not read (D-049, note of 2026-12-31). The series gains 564 works: 3,
+  6, 15, 23, 43, 68, 117, 122, 134 and 33 for 2017 to 2026 (2026 to the
+  cutoff), and holds 1,345 works instead of 781. The series of this row in
+  1.5.0, 1.6.0 and 1.6.1 is lower for the same reason. No other series of
+  `works_by_row_year` changed. In `unique_works_all_rows_by_row_year` one
+  work of 2024 moves from `arcadia_science` to `pci_recommendations`,
+  because the recommendation is now its earliest event.
+- `metaror`: the series is published as a lower bound (`data_status
+  partial_coverage`; D-064, note of 2026-12-31). For 34 of the 79
+  manuscripts with review records in the run, every record points to the
+  placeholder DOI 10.70744/metaror.placeholder01; these manuscripts cannot
+  be identified and are not counted. The values of the series (3, 17 and
+  21 works for 2024 to 2026) are unchanged; until now they were published
+  without this status.
 
 ### Scope of the release
 - `prc_configuration` is withdrawn (D-108): removed from the register, the
@@ -19,7 +41,7 @@ revised on the same data.
 - `config/platforms.csv`: the field `prc_configuration` is removed;
   `publishes_work` and `evaluation_outcome` are added; `configuration_confidence`
   and `configuration_note` keep their names and state the confidence in,
-  and the grounds for, the two features. The other 46 fields are unchanged.
+  and the grounds for, the two features. The other 45 fields are unchanged.
   The register unit is an item; "series" names its yearly counts.
 - All 75 rows were read against their own pages in December 2026
   (`docs/axis2_reading_log.csv`, now in the repository); the register
@@ -70,19 +92,32 @@ revised on the same data.
   `digital_csic_review_module` is now `false`. Peeriodicals, Cobot and
   Materials Open Research are `closed`. `verified_on` of 34 rows moved to
   December 2026.
-- No count changed: `unique_works_to_cutoff` still sums to 115,480 over the
-  45 quantified items, and the all-rows deduplicated total is still 115,125.
+- Counts changed in one row (see Corrections): `unique_works_to_cutoff`
+  sums to 116,044 over the 45 quantified items (115,480 in 1.6.1), and the
+  all-rows deduplicated total is 115,684 (115,125 in 1.6.1); five of the
+  564 added works are counted in another series as well, so 253 counts
+  instead of 248 fall away in the deduplicated total.
+- `data_status` of `metaror` is `partial_coverage`; its cells of 2024 to
+  2026 carry `coverage = partial_coverage`, and the group cells that
+  contain them name the row in `lower_bound_rows`.
 
 ### Archive and identifiers
 `prc-platform-dataset_run_20261201_01_v1.7.0.zip`: 804 payload files
-(+ `SHA256SUMS.txt`), 104,424,834 bytes, SHA-256
-`f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`. The archive
-is identical, byte for byte, to the ones deposited on 2026-12-04
-(10.5281/zenodo.24815426) and on 2026-12-07 (10.5281/zenodo.24916446): the
-harvested data did not change. Per-file sums in
+(+ `SHA256SUMS.txt`), 104,505,801 bytes, SHA-256
+`59e2949c3cecf002365f04d22cf60c3a837a1ef7ec2959a19fbe5c22ca961ee1`. The archive
+is no longer identical to the ones deposited on 2026-12-04
+(10.5281/zenodo.24815426) and on 2026-12-07 (10.5281/zenodo.24916446),
+which remain available. The stored responses and the requests are
+unchanged, and the 654 manifest files are the same. Seven members differ:
+`data/interim/crossref_peer_reviews__pci_recommendations.csv`,
+`data/interim/crossref_peer_reviews__unattributed__10.24072.csv`,
+`data/processed/records_pci_recommendations.csv`,
+`data/processed/works_included.csv`,
+`data/processed/normalisation_summary.json`,
+`data/processed/analysis_manifest.json` and `SHA256SUMS.txt`. Per-file sums in
 `reports/release_archive_run_20261201_01_v1.7.0.sha256` (804 payload
 entries). The archive was built by `tools/build_release_archive.py` against
-the S13 evidence of the data baseline 106e4bd. Zenodo DOI:
+the S13 evidence of the data baseline 26fe2d2. Zenodo DOI:
 10.5281/zenodo.25795446; all versions
 10.5281/zenodo.23812672. `CITATION.cff` carries `date-released:
 2026-12-31`, the release date.

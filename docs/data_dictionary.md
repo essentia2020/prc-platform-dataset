@@ -45,17 +45,16 @@ One line per register row (one item). Lists are joined with `; `;
 | `prc_role` | enum | `integrated_platform`, `review_service`, `curation_service`, `overlay_journal` | `integrated_platform` |
 | `status` | enum | `active`, `dormant`, `closed` | `active` |
 | `launch_year` | integer | 1990–2100 | `2019` |
-| `model_since` | integer or empty | year | `2023` |
+| `model_since` | integer or empty | year since which the service has worked under the model described by the row; empty when not set | `2023` |
 | `model_note` | string or empty | workflow, site-renaming or venue-change notes | D-012 site-renaming note |
 | `coverage_start_year` | integer or empty | ≥ `launch_year`; empty requires explicit run-derived policy | `2019` |
 | `coverage_end_year` | integer or empty | empty = open series to cutoff; a `closed` row leaves it empty only when its `model_note` states "closure date not stated" (D-071, D-024 convention) | `` |
 | `discipline_scope` | enum | `life_sciences`, `physical_sciences`, `social_sciences`, `metaresearch`, `multidisciplinary` | `life_sciences` |
 | `country_of_operator` | string | free text | `United Kingdom` |
 | `initiation_class` | enum | `author_initiated`, `community_initiated`, `mixed` | `author_initiated` |
-| `classification_confidence` | enum | `high`, `medium`, `low` | `medium` |
+| `classification_confidence` | enum | `high`, `medium`, `low`: confidence of the assignment of `initiation_class` | `medium` |
 | `classification_note` | string | — | — |
-| `prc_configuration` | enum | `core_publish_first`, `approval_threshold`, `hybrid_public_discussion`, `review_or_curation_service` | `approval_threshold` (withdrawn (D-108)) |
-| `configuration_confidence` | enum | `high`, `medium`, `low` | `medium` |
+| `configuration_confidence` | enum | `high`, `medium`, `low`: confidence in the assignment of the two features `publishes_work` and `evaluation_outcome` | `medium` |
 | `configuration_note` | string | — | — |
 | `provisional` | boolean | — | `false` |
 | `publish_arrangement`, `review_arrangement`, `curation_arrangement` | enum | `platform_own`, `external_preprint_server`, `partner_journal`, `none`, `unknown` | `platform_own` |

@@ -27,7 +27,7 @@ this release).
 
 Contents of the archive (805 ZIP members, file
 `prc-platform-dataset_run_20261201_01_v1.7.0.zip`, SHA-256
-f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff): the record files
+59e2949c3cecf002365f04d22cf60c3a837a1ef7ec2959a19fbe5c22ca961ee1): the record files
 `data/processed/records_<row_id>.csv` (one line per work record, evaluation
 record and evaluation relation), `works_included.csv` (one line per work,
 included or excluded, with the counting event and the exclusion reason),
@@ -37,15 +37,26 @@ included or excluded, with the counting event and the exclusion reason),
 each file. Raw HTTP responses are not deposited; the manifests record every
 accepted page.
 
-This archive is the S13-validated snapshot of `run_20261201_01` (data
-baseline 106e4bd). A run id
+This archive is the snapshot of `run_20261201_01` validated by the
+reproduction check S13: the stages from the stored responses to the tables
+and figures are repeated offline and every file is compared by checksum
+(data baseline 26fe2d2). A run id
 can span documented extensions, so the release version, the baseline commit
-and the archive hash identify the snapshot. The archive is identical, byte
-for byte, to the one deposited for this run on 2026-12-04 under
+and the archive hash identify the snapshot. The archive is no longer
+identical to the one deposited for this run on 2026-12-04 under
 https://doi.org/10.5281/zenodo.24815426 and to the archive of 2026-12-07
-under https://doi.org/10.5281/zenodo.24916446, which remain available;
-the harvested data is unchanged; the register, the tables, the figures
-and the documentation changed. The archives of the preceding
+under https://doi.org/10.5281/zenodo.24916446, which remain available.
+The stored responses and the requests are unchanged: no harvest was made,
+and the page manifests are the same. The records and the counts of one
+row differ: `pci_recommendations` was read again from the stored
+responses after the correction of its selector (D-049, note of
+2026-12-31), and its series holds 1,345 works to the cutoff instead of
+781. Seven of the 805 members differ: two interim files, the record file
+of the row, `works_included.csv`, `normalisation_summary.json`,
+`analysis_manifest.json` and `SHA256SUMS.txt`. Outside the archive, the
+status of one series differs: the register and the tables publish
+`metaror` as a lower bound (D-064, note of 2026-12-31). The register, the
+tables, the figures and the documentation changed. The archives of the preceding
 runs remain available and unchanged: `run_20261102_01` under
 https://doi.org/10.5281/zenodo.24015301 (its first deposit, of 2026-11-02,
 under https://doi.org/10.5281/zenodo.23891928) and `run_20261027_01` under
