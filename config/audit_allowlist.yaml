@@ -149,7 +149,7 @@ allowlist:
   # under R4).
   - rule_id: R4
     file: README.md
-    literal: "The analytical code in src/, tools/ and tests/ was written with the\nassistance of Perplexity. All design, classification and data-handling\ndecisions recorded in docs/decisions.md were taken by the researcher, who\nreviewed the code and its outputs and bears final responsibility for the\nintegrity of the data."
+    literal: "The analytical code in src/, tools/ and tests/ was written with the\nassistance of Perplexity. During the verification of the register, some of\nthe public pages of the services were retrieved and read with Perplexity\nComputer; the other pages were saved and read by the researcher. Automated\nreading was stopped where the terms of a service or its robots.txt file do\nnot permit it. Parts of the documentation were proofread with Perplexity\nand reviewed by the researcher. All design, classification and\ndata-handling decisions recorded in docs/decisions.md were taken by the\nresearcher, who reviewed the code and its outputs and bears final\nresponsibility for the integrity of the data. Every value entered in the\nregister was checked by the researcher against the page recorded as\nevidence."
   # docs/candidate_log.csv: reviewed exact full-line span only (2026-11-25).
   # The matched word belongs to the name of a community hosted by Orvium,
   # recorded as the service lists it; the line names no tool.

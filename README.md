@@ -475,10 +475,17 @@ the DOI of the Zenodo record (reserved at publication) and the date
 ## Authorship and tooling
 
 The analytical code in src/, tools/ and tests/ was written with the
-assistance of Perplexity. All design, classification and data-handling
-decisions recorded in docs/decisions.md were taken by the researcher, who
-reviewed the code and its outputs and bears final responsibility for the
-integrity of the data.
+assistance of Perplexity. During the verification of the register, some of
+the public pages of the services were retrieved and read with Perplexity
+Computer; the other pages were saved and read by the researcher. Automated
+reading was stopped where the terms of a service or its robots.txt file do
+not permit it. Parts of the documentation were proofread with Perplexity
+and reviewed by the researcher. All design, classification and
+data-handling decisions recorded in docs/decisions.md were taken by the
+researcher, who reviewed the code and its outputs and bears final
+responsibility for the integrity of the data. Every value entered in the
+register was checked by the researcher against the page recorded as
+evidence.
 
 ## Related publications
 
