@@ -36,7 +36,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | wellcome_open_research | author_initiated | 2017 | 2017 | 121 | false | complete | observable | observed | complete | complete | deduplicated |
 | gates_open_research | author_initiated | 2017 | 2017 | 17 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2017 | 2017 | 4 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2017 | 2017 | 23 | false | complete | observable | observed | complete | complete | deduplicated |
+| pci_recommendations | author_initiated | 2017 | 2017 | 26 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2017 | 2017 | 65 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2017 | 2017 | 3627 | false | complete | observable | observed | complete | complete | deduplicated |
 | joss | author_initiated | 2017 | 2017 | 138 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -46,7 +46,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | hrb_open_research | author_initiated | 2018 | 2018 | 28 | false | complete | observable | observed | complete | complete | deduplicated |
 | open_research_africa | author_initiated | 2018 | 2018 | 28 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2018 | 2018 | 291 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2018 | 2018 | 22 | false | complete | observable | observed | complete | complete | deduplicated |
+| pci_recommendations | author_initiated | 2018 | 2018 | 28 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2018 | 2018 | 117 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2018 | 2018 | 3839 | false | complete | observable | observed | complete | complete | deduplicated |
 | prelights | community_initiated | 2018 | 2018 | 13 | false | complete | observable | observed | partial_coverage | partial | deduplicated |
@@ -59,7 +59,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | open_research_africa | author_initiated | 2019 | 2019 | 29 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2019 | 2019 | 240 | false | complete | observable | observed | complete | complete | deduplicated |
 | emerald_open_research | author_initiated | 2019 | 2019 | 18 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2019 | 2019 | 45 | false | complete | observable | observed | complete | complete | deduplicated |
+| pci_recommendations | author_initiated | 2019 | 2019 | 60 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2019 | 2019 | 222 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2019 | 2019 | 3865 | false | complete | observable | observed | complete | complete | deduplicated |
 | qeios_hosted_works | author_initiated | 2019 | 2019 | 6 | false | complete | observable | observed | partial_coverage | partial | deduplicated |
@@ -75,7 +75,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | open_research_africa | author_initiated | 2020 | 2020 | 39 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2020 | 2020 | 293 | false | complete | observable | observed | complete | complete | deduplicated |
 | emerald_open_research | author_initiated | 2020 | 2020 | 53 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2020 | 2020 | 59 | false | complete | observable | observed | complete | complete | deduplicated |
+| pci_recommendations | author_initiated | 2020 | 2020 | 82 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2020 | 2020 | 281 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2020 | 2020 | 4609 | false | complete | observable | observed | complete | complete | deduplicated |
 | jmirx_med | mixed | 2020 | 2020 | 3 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -102,7 +102,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | routledge_open_research | author_initiated | 2021 | 2021 | 0 | false | complete | observable | observed_zero | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2021 | 2021 | 189 | false | complete | observable | observed | complete | complete | deduplicated |
 | emerald_open_research | author_initiated | 2021 | 2021 | 30 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2021 | 2021 | 40 | false | complete | observable | observed | complete | complete | deduplicated |
+| pci_recommendations | author_initiated | 2021 | 2021 | 83 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2021 | 2021 | 361 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2021 | 2021 | 4276 | false | complete | observable | observed | complete | complete | deduplicated |
 | jmirx_med | mixed | 2021 | 2021 | 40 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -134,7 +134,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | routledge_open_research | author_initiated | 2022 | 2022 | 15 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2022 | 2022 | 70 | false | complete | observable | observed | complete | complete | deduplicated |
 | emerald_open_research | author_initiated | 2022 | 2022 | 32 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2022 | 2022 | 35 | false | complete | observable | observed | complete | complete | deduplicated |
+| pci_recommendations | author_initiated | 2022 | 2022 | 102 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2022 | 2022 | 723 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2022 | 2022 | 4004 | false | complete | partial_known_scope | observed | partial_known_scope | partial | deduplicated |
 | jmirx_med | mixed | 2022 | 2022 | 26 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -174,7 +174,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | routledge_open_research | author_initiated | 2023 | 2023 | 33 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2023 | 2023 | 78 | false | complete | observable | observed | complete | complete | deduplicated |
 | emerald_open_research | author_initiated | 2023 | 2023 | 17 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2023 | 2023 | 122 | false | complete | observable | observed | complete | complete | deduplicated |
+| pci_recommendations | author_initiated | 2023 | 2023 | 238 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2023 | 2023 | 744 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2023 | 2023 | 4216 | false | complete | partial_known_scope | observed | partial_known_scope | partial | deduplicated |
 | jmirx_med | mixed | 2023 | 2023 | 4 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -215,8 +215,8 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | open_research_africa | author_initiated | 2024 | 2024 | 7 | false | complete | observable | observed | complete | complete | deduplicated |
 | routledge_open_research | author_initiated | 2024 | 2024 | 28 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2024 | 2024 | 84 | false | complete | observable | observed | complete | complete | deduplicated |
-| metaror | author_initiated | 2024 | 2024 | 2 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2024 | 2024 | 159 | false | complete | observable | observed | complete | complete | deduplicated |
+| metaror | author_initiated | 2024 | 2024 | 2 | false | complete | observable | observed | partial_coverage | partial | deduplicated |
+| pci_recommendations | author_initiated | 2024 | 2024 | 280 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2024 | 2024 | 496 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2024 | 2024 | 4330 | false | complete | partial_known_scope | observed | partial_known_scope | partial | deduplicated |
 | jmirx_med | mixed | 2024 | 2024 | 23 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -230,7 +230,7 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | prereview | community_initiated | 2024 | 2024 | 232 | false | complete | observable | observed | partial_coverage | partial | deduplicated |
 | prelights | community_initiated | 2024 | 2024 | 115 | false | complete | observable | observed | partial_coverage | partial | deduplicated |
 | rapid_reviews_infectious_diseases | community_initiated | 2024 | 2024 | 119 | false | complete | observable | observed | complete | complete | deduplicated |
-| arcadia_science | community_initiated | 2024 | 2024 | 262 | false | complete | observable | observed | complete | complete | deduplicated |
+| arcadia_science | community_initiated | 2024 | 2024 | 261 | false | complete | observable | observed | complete | complete | deduplicated |
 | asapbio_crowd_review | community_initiated | 2024 | 2024 | 0 | false | complete | observable | observed_zero | complete | complete | deduplicated |
 | asapbio_scielo_crowd_review | community_initiated | 2024 | 2024 | 0 | false | complete | observable | observed_zero | complete | complete | deduplicated |
 | life_science_editors_foundation | mixed | 2024 | 2024 | 3 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -256,8 +256,8 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | open_research_africa | author_initiated | 2025 | 2025 | 26 | false | complete | observable | observed | complete | complete | deduplicated |
 | routledge_open_research | author_initiated | 2025 | 2025 | 16 | false | complete | observable | observed | complete | complete | deduplicated |
 | meded_publish | author_initiated | 2025 | 2025 | 69 | false | complete | observable | observed | complete | complete | deduplicated |
-| metaror | author_initiated | 2025 | 2025 | 15 | false | complete | observable | observed | complete | complete | deduplicated |
-| pci_recommendations | author_initiated | 2025 | 2025 | 115 | false | complete | observable | observed | complete | complete | deduplicated |
+| metaror | author_initiated | 2025 | 2025 | 15 | false | complete | observable | observed | partial_coverage | partial | deduplicated |
+| pci_recommendations | author_initiated | 2025 | 2025 | 248 | false | complete | observable | observed | complete | complete | deduplicated |
 | scipost | author_initiated | 2025 | 2025 | 603 | false | complete | observable | observed | complete | complete | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2025 | 2025 | 5110 | false | complete | partial_known_scope | observed | partial_known_scope | partial | deduplicated |
 | jmirx_med | mixed | 2025 | 2025 | 39 | false | complete | observable | observed | complete | complete | deduplicated |
@@ -296,8 +296,8 @@ Attribution of each work in `unique_works_all_rows_year` to the row holding its 
 | open_research_africa | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 72 | true | complete | observable | observed | year_to_date | partial | deduplicated |
 | routledge_open_research | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 19 | true | complete | observable | observed | year_to_date | partial | deduplicated |
 | meded_publish | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 45 | true | complete | observable | observed | year_to_date | partial | deduplicated |
-| metaror | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 21 | true | complete | observable | observed | year_to_date | partial | deduplicated |
-| pci_recommendations | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 160 | true | complete | observable | observed | year_to_date | partial | deduplicated |
+| metaror | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 21 | true | complete | observable | observed | partial_coverage | partial | deduplicated |
+| pci_recommendations | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 193 | true | complete | observable | observed | year_to_date | partial | deduplicated |
 | scipost | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 445 | true | complete | observable | observed | year_to_date | partial | deduplicated |
 | copernicus_interactive_public_peer_review | author_initiated | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 4375 | true | complete | partial_known_scope | observed | partial_known_scope | partial | deduplicated |
 | jmirx_med | mixed | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 11 | true | complete | observable | observed | year_to_date | partial | deduplicated |

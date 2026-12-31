@@ -28,8 +28,8 @@ Empty cells are not zeros: see `observation_status` and `extraction_status` in t
 | routledge_open_research | f1000 | author_initiated | medium | high | quantified | quantified | machine_readable | crossref | false | complete | 2021 | 2026 | 2022 | 2026 | 111 | 1 | 0 | 0 |
 | meded_publish | amee | author_initiated | high | high | quantified | quantified | machine_readable | crossref | false | complete | 2016 | 2026 | 2016 | 2026 | 1365 | 19 | 0 | 5 |
 | emerald_open_research | emerald | author_initiated | high | medium | quantified | quantified | machine_readable | crossref | false | complete | 2019 | 2023 | 2019 | 2023 | 150 | 0 | 0 | 0 |
-| metaror | metaror | author_initiated | high | high | quantified | quantified | machine_readable | both | false | complete | 2024 | 2026 | 2024 | 2026 | 41 | 3 | 0 | 0 |
-| pci_recommendations | pci | author_initiated | high | high | quantified | quantified | machine_readable | both | false | complete | 2017 | 2026 | 2017 | 2026 | 781 | 50 | 0 | 14 |
+| metaror | metaror | author_initiated | high | high | quantified | quantified | partial_coverage | both | false | complete | 2024 | 2026 | 2024 | 2026 | 41 | 3 | 0 | 0 |
+| pci_recommendations | pci | author_initiated | high | high | quantified | quantified | machine_readable | both | false | complete | 2017 | 2026 | 2017 | 2026 | 1345 | 50 | 0 | 14 |
 | scipost | scipost | author_initiated | high | high | quantified | quantified | machine_readable | crossref | false | complete | 2016 | 2026 | 2016 | 2026 | 4073 | 114 | 23 | 0 |
 | copernicus_interactive_public_peer_review | copernicus | author_initiated | high | high | quantified | quantified | machine_readable | crossref | false | complete | 2001 | 2026 | 2001 | 2026 | 67135 | 1256 | 0 | 0 |
 | jmirx_med | jmir | mixed | medium | medium | quantified | quantified | machine_readable | crossref | false | complete | 2020 | 2026 | 2020 | 2026 | 147 | 480 | 4 | 0 |

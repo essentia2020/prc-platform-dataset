@@ -550,9 +550,9 @@ Empty cells are not zeros: see `observation_status` and `extraction_status` in t
 | metaror | 2021 | 2021 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | metaror | 2022 | 2022 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | metaror | 2023 | 2023 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
-| metaror | 2024 | 2024 | 3 | false | complete | observable | observed | complete | complete | row_series |
-| metaror | 2025 | 2025 | 17 | false | complete | observable | observed | complete | complete | row_series |
-| metaror | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 21 | true | complete | observable | observed | year_to_date | partial | row_series |
+| metaror | 2024 | 2024 | 3 | false | complete | observable | observed | partial_coverage | partial | row_series |
+| metaror | 2025 | 2025 | 17 | false | complete | observable | observed | partial_coverage | partial | row_series |
+| metaror | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 21 | true | complete | observable | observed | partial_coverage | partial | row_series |
 | pci_recommendations | 2001 | 2001 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | pci_recommendations | 2002 | 2002 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | pci_recommendations | 2003 | 2003 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
@@ -569,16 +569,16 @@ Empty cells are not zeros: see `observation_status` and `extraction_status` in t
 | pci_recommendations | 2014 | 2014 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | pci_recommendations | 2015 | 2015 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | pci_recommendations | 2016 | 2016 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
-| pci_recommendations | 2017 | 2017 | 23 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2018 | 2018 | 22 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2019 | 2019 | 45 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2020 | 2020 | 59 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2021 | 2021 | 40 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2022 | 2022 | 35 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2023 | 2023 | 123 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2024 | 2024 | 159 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2025 | 2025 | 115 | false | complete | observable | observed | complete | complete | row_series |
-| pci_recommendations | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 160 | true | complete | observable | observed | year_to_date | partial | row_series |
+| pci_recommendations | 2017 | 2017 | 26 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2018 | 2018 | 28 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2019 | 2019 | 60 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2020 | 2020 | 82 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2021 | 2021 | 83 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2022 | 2022 | 103 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2023 | 2023 | 240 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2024 | 2024 | 281 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2025 | 2025 | 249 | false | complete | observable | observed | complete | complete | row_series |
+| pci_recommendations | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | 193 | true | complete | observable | observed | year_to_date | partial | row_series |
 | scipost | 2001 | 2001 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | scipost | 2002 | 2002 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |
 | scipost | 2003 | 2003 |  | false | complete | observable | not_applicable | not_applicable | not_assessable | row_series |

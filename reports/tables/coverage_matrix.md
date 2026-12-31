@@ -550,9 +550,9 @@ Empty cells are not zeros: see `observation_status` and `extraction_status` in t
 | metaror | 2021 | 2021 | not_applicable | false | complete | observable | not_applicable |  |
 | metaror | 2022 | 2022 | not_applicable | false | complete | observable | not_applicable |  |
 | metaror | 2023 | 2023 | not_applicable | false | complete | observable | not_applicable |  |
-| metaror | 2024 | 2024 | complete | false | complete | observable | observed |  |
-| metaror | 2025 | 2025 | complete | false | complete | observable | observed |  |
-| metaror | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | year_to_date | true | complete | observable | observed |  |
+| metaror | 2024 | 2024 | partial_coverage | false | complete | observable | observed |  |
+| metaror | 2025 | 2025 | partial_coverage | false | complete | observable | observed |  |
+| metaror | 2026 | 2026 (year_to_date, cutoff 2026-09-30) | partial_coverage | true | complete | observable | observed |  |
 | pci_recommendations | 2001 | 2001 | not_applicable | false | complete | observable | not_applicable |  |
 | pci_recommendations | 2002 | 2002 | not_applicable | false | complete | observable | not_applicable |  |
 | pci_recommendations | 2003 | 2003 | not_applicable | false | complete | observable | not_applicable |  |
