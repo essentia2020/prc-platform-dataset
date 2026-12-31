@@ -1,5 +1,5 @@
 # archive: prc-platform-dataset_run_20261201_01_v1.7.0.zip
-# zenodo_doi: pending
+# zenodo_doi: 10.5281/zenodo.25795446
 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  data/interim/.gitkeep
 9caa490441c9d1fd874e6d968780a809eb3cd08c099998fbdc1b2e396cfb7d49  data/interim/crossref_peer_reviews__access_microbiology.csv
 4bd91bd0939fdf1a88b568d51148e8fc6a16569db53182e76077048742a28f2f  data/interim/crossref_peer_reviews__bioethics_open_research.csv

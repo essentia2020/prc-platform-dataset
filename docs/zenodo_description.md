@@ -2,8 +2,7 @@
 
 Text for the description field of the Zenodo record that holds the release
 archive of a run. The values below are those of the 1.7.0 archive of
-`run_20261201_01` (DOI pending; it is reserved on the Zenodo draft before
-publication) and match `README.md`,
+`run_20261201_01` (DOI 10.5281/zenodo.25795446) and match `README.md`,
 Data availability. For a later archive, update the archive name, the file
 count, the SHA-256 digest, the DOI and the paragraph on the archives of the
 preceding runs.
@@ -44,9 +43,9 @@ can span documented extensions, so the release version, the baseline commit
 and the archive hash identify the snapshot. The archive is identical, byte
 for byte, to the one deposited for this run on 2026-12-04 under
 https://doi.org/10.5281/zenodo.24815426 and to the archive of 2026-12-07
-under https://doi.org/10.5281/zenodo.24916446: the harvested data is
-unchanged; the register, the tables, the figures and the documentation
-changed. The archives of the preceding
+under https://doi.org/10.5281/zenodo.24916446, which remain available;
+the harvested data is unchanged; the register, the tables, the figures
+and the documentation changed. The archives of the preceding
 runs remain available and unchanged: `run_20261102_01` under
 https://doi.org/10.5281/zenodo.24015301 (its first deposit, of 2026-11-02,
 under https://doi.org/10.5281/zenodo.23891928) and `run_20261027_01` under

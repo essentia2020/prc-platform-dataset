@@ -39,7 +39,7 @@ def test_citation_declarations():
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     assert cff["version"] == __version__
     assert cff["title"] == f"PRC Platform Dataset {__version__}"
-    assert cff["doi"] == "10.5281/zenodo.pending"
+    assert cff["doi"] == "10.5281/zenodo.25795446"
 
 
 def test_document_title_lines():

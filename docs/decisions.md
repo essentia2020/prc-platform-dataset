@@ -1498,6 +1498,24 @@ history rewrite is involved (D-004, D-042): the files were never committed.
   carries the DOI in its header. The record 10.5281/zenodo.24815426
   remains available and unchanged. The verification report
   `S1-archive-verification-v1.6.1.json` is kept outside Git.
+- Note 2026-12-31 (DOI of the 1.7.0 archive): the archive
+  `prc-platform-dataset_run_20261201_01_v1.7.0.zip` was built on 2026-12-29
+  by `tools/build_release_archive.py` from the same snapshot and the same
+  S13 evidence of 106e4bd. It is identical, byte for byte, to the archives
+  of 2026-12-04 and 2026-12-07: 804 payload files, 805 ZIP members,
+  104,424,834 bytes, SHA-256
+  `f3e85b9e0d29f4aff3c9cdef75431e68c80b311544b083e66e4f4c277f7603ff`. Zenodo:
+  the version DOI 10.5281/zenodo.25795446 is reserved on the draft within
+  concept 10.5281/zenodo.23812672; the release date is 2026-12-31. The
+  external checksum file
+  `reports/release_archive_run_20261201_01_v1.7.0.sha256` carried
+  `# zenodo_doi: pending` at build time and was set to the reserved DOI on
+  2026-12-31; only that line changed (file SHA-256 da3aac32… → 633efa8c…).
+  The ZIP and the verification report
+  `S1-archive-verification-v1.7.0.json` (kept outside Git, still recording
+  `pending`) are unchanged. The records 10.5281/zenodo.24815426 and
+  10.5281/zenodo.24916446 remain available. The decision above is
+  unchanged.
 
 ## D-057: Windowed retrieval for `works__10.5256__peer-review` (D-045 option c)
 Two shape-consistent walks of this scope on 2026-10-27 (31 non-empty pages and an

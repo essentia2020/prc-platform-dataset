@@ -420,8 +420,8 @@ the archive of 2026-12-07
 ([10.5281/zenodo.24916446](https://doi.org/10.5281/zenodo.24916446)),
 which remain available; the harvested data is unchanged.
 Zenodo DOI of this archive:
-[10.5281/zenodo.pending](https://doi.org/10.5281/zenodo.pending)
-(reserved on the Zenodo draft before publication); all versions of the
+[10.5281/zenodo.25795446](https://doi.org/10.5281/zenodo.25795446);
+all versions of the
 dataset: [10.5281/zenodo.23812672](https://doi.org/10.5281/zenodo.23812672).
 The archive was built by `tools/build_release_archive.py` against the S13
 evidence of 106e4bd: snapshot and evidence hashes checked before and after
@@ -469,8 +469,8 @@ Citation metadata is in `CITATION.cff`. Source code and documentation:
 archive of each run is on Zenodo (see Data availability). The dataset is a supplement to the seminar presentation listed there under
 `references` (`isSupplementTo`; seminar page with the recording:
 <https://www.universiteitleiden.nl/en/events/2026/09/crossing-the-chasm-the-publish-review-curate-model-and-the-future-of-peer-review>);
-the DOI of the Zenodo record (reserved at publication) and the date
-2026-12-29 of the 1.7.0 candidate are recorded in `CITATION.cff`.
+the dataset DOI 10.5281/zenodo.25795446 and the release date
+2026-12-31 of the 1.7.0 archive are recorded in `CITATION.cff`.
 
 ## Authorship and tooling
 

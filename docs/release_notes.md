@@ -2,7 +2,7 @@
 
 ## 1.7.0
 
-Release candidate of 2026-12-29. Run `run_20261201_01`; analysis cutoff
+Release of 2026-12-31. Run `run_20261201_01`; analysis cutoff
 2026-09-30. No harvest was made and no count, record file or interim file
 changed: the register, the tables, the figures and the documentation are
 revised on the same data.
@@ -82,10 +82,10 @@ is identical, byte for byte, to the ones deposited on 2026-12-04
 harvested data did not change. Per-file sums in
 `reports/release_archive_run_20261201_01_v1.7.0.sha256` (804 payload
 entries). The archive was built by `tools/build_release_archive.py` against
-the S13 evidence of the data baseline 106e4bd. Zenodo DOI: pending
-(reserved on the Zenodo draft before publication); all versions
+the S13 evidence of the data baseline 106e4bd. Zenodo DOI:
+10.5281/zenodo.25795446; all versions
 10.5281/zenodo.23812672. `CITATION.cff` carries `date-released:
-2026-12-29`, the candidate date.
+2026-12-31`, the release date.
 
 ## 1.6.1
 

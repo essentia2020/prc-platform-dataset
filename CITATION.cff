@@ -3,8 +3,8 @@ message: "If you use this dataset or its code, please cite it using the metadata
 type: dataset
 title: "PRC Platform Dataset 1.7.0"
 version: "1.7.0"
-doi: "10.5281/zenodo.pending"
-date-released: "2026-12-29"
+doi: "10.5281/zenodo.25795446"
+date-released: "2026-12-31"
 authors:
   - family-names: Kochetkov
     given-names: Dmitry
