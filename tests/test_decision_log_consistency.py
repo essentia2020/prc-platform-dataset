@@ -122,7 +122,7 @@ def test_other_accepted_rulings(rows):
         assert rows[name]["extraction_selector"]["crossref"]["role"] == "primary"
         assert rows[name]["extraction_selector"]["sciety"]["role"] == "cross_check"
         assert rows[name]["review_to_object_relation"] == "crossref_is_review_of"
-    assert rows["metaror"]["data_status"] == "machine_readable"
+    assert rows["metaror"]["data_status"] == "partial_coverage"         # note of 2026-12-31 to D-064
     assert rows["the_unjournal"]["data_status"] == "partial_coverage"
     provisional = {row_id for row_id, row in rows.items() if row["provisional"]}
     assert provisional == {"episciences_published_review_reports", "orvium", "journal_of_the_academy_of_public_health",

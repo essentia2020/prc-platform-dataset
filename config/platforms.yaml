@@ -1420,7 +1420,7 @@ platforms:
     status: active
     launch_year: 2024
     model_since: 2024
-    model_note: "D-064 (supersedes D-025): counted from Crossref peer-review records under 10.70744 (review reports rv<n> and editorial assessments ea), the counting event being the earliest such record per reviewed work (issued date); the series is continuous from 2024-11-20 (the earliest Crossref record of a review in the saved response was created on 2024-12-04). A record whose is-review-of target is MetaROR's own placeholder DOI (10.70744/MetaROR.placeholder01, used where the reviewed preprint carries a DataCite DOI) is kept with record_flag placeholder_target and creates no work."
+    model_note: "D-064 (supersedes D-025): counted from Crossref peer-review records under 10.70744 (review reports rv<n> and editorial assessments ea), the counting event being the earliest such record per reviewed work (issued date); the series is continuous from 2024-11-20 (the earliest Crossref record of a review in the saved response was created on 2024-12-04). A record whose is-review-of target is MetaROR's own placeholder DOI (10.70744/MetaROR.placeholder01, used where the reviewed preprint carries a DataCite DOI) is kept with record_flag placeholder_target and creates no work. Manuscripts whose review records point only to the placeholder DOI 10.70744/metaror.placeholder01 cannot be identified and are not counted; the series is a lower bound (data_status partial_coverage)."
     coverage_start_year: 2024
     coverage_end_year: null
     discipline_scope: metaresearch
@@ -1454,7 +1454,7 @@ platforms:
     evaluation_mode: human
     data_source: both
     register_status: quantified
-    data_status: machine_readable
+    data_status: partial_coverage
     doi_prefix: "10.70744"
     doi_pattern: "^10\\.70744/metaror\\."
     doi_version_pattern: null

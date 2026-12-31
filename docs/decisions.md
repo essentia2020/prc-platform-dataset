@@ -1731,6 +1731,17 @@ The descriptive `doi_pattern` of `access_microbiology` was tightened to `^10\.10
   277 peer-review, 1 posted-content);
   https://metaror.org/set-of-metaror-manuscripts-with-a-datacite-doi/;
   https://sciety.org/groups/metaror; data/manifests/probes/crossref_probes_2026-10-31.txt.
+- Note of 2026-12-31: in run_20261201_01 the 287 review records of the row
+  belong to 79 manuscripts (DOI stem 10.70744/metaror.<n>). For 34 of them
+  (125 records) every is-review-of relation points to the placeholder DOI
+  10.70744/metaror.placeholder01; these manuscripts cannot be identified
+  and are absent from the series. By the year of their earliest record:
+  2024: 1, 2025: 10, 2026 to the cutoff: 21, after the cutoff: 2. The
+  series (3, 17, 21; 41 works to the cutoff) is therefore a lower bound in
+  all three years, and the row carries data_status partial_coverage. The
+  words "no partial_coverage" of the decision no longer apply. No estimate
+  of the true number of works is published. Found by the internal review
+  of 2026-12-31.
 
 ## D-065: Review Commons — Crossref peer-review records are the primary source
 

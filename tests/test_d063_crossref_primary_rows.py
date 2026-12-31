@@ -44,7 +44,9 @@ def test_register_rows_are_crossref_primary_with_sciety_cross_check(selectors):
         assert row["review_to_object_relation"] == "crossref_is_review_of"
         assert row["counting_event"] == "earliest_qualifying_evaluation"
         assert row["counting_event_date_field"] == "issued"
-    assert rows["metaror"]["data_status"] == "machine_readable"
+    # note of 2026-12-31 to D-064: manuscripts behind the placeholder DOI are not counted; lower bound
+    assert rows["metaror"]["data_status"] == "partial_coverage"
+    assert "10.70744/metaror.placeholder01 cannot be identified" in rows["metaror"]["model_note"]
     assert rows["the_unjournal"]["data_status"] == "partial_coverage"
     assert "d28e8e57" in rows["the_unjournal"]["model_note"]
     assert list(metaror.prefixes) == ["10.70744"] and list(unjournal.prefixes) == ["10.21428"]
