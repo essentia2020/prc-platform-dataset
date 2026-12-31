@@ -294,11 +294,12 @@ def flatten_reviews(store: RawStore, walk: WalkRecord, selectors: list[CrossrefS
             known = {t.doi for t in targets if t.doi and not t.flag}
             targets.extend(t for t in inverse if t.doi not in known)
         claimants = [s for s in selectors if s.claims_review(item, targets)]
-        keys = [s.row_id for s in claimants] or [unattributed]
-        for key in keys:
+        # A row whose works are the external targets keeps those lines only (D-049).
+        kept = {s.row_id: s.review_work_targets(targets) for s in claimants} or {unattributed: targets}
+        for key, lines in kept.items():
             base = flatten_item(item, platform_id=key, walk=walk, page=page.page,
                                 accepted_attempt=page.accepted_attempt, retrieved_at_utc=page.accepted_at_utc)
-            for target in targets:
+            for target in lines:
                 out[key].append({**base, "target_id_raw": target.raw, "target_id_type": target.id_type,
                                  "target_flag": target.flag, "target_relation_type": target.relation_type,
                                  "asserted_by": target.asserted_by, "target_doi_flag": target.doi_flag})

@@ -264,13 +264,12 @@ class CrossrefSelector:
                 # A declared review-DOI shape is the selector on a shared prefix (D-063):
                 # other communities' reviews under the same prefix are not this row's.
                 return False
-            under_prefix = any(doi.startswith(p.lower() + "/") for p in self.prefixes)
-            if not under_prefix:
+            if not self._under_prefix(doi):
                 return False
-            valid = [t for t in targets if not t.flag and (t.doi or t.raw)]
-            # A URL target identifies a work outside the row's prefix by construction.
-            return bool(valid) and all(
-                not t.doi or not any(t.doi.startswith(p.lower() + "/") for p in self.prefixes) for t in valid)
+            # One valid external target is enough (D-049): a recommendation that also points to
+            # a work under a prefix of the row is kept; that second target creates no work
+            # (see ``review_work_targets``).
+            return any(self._is_external_target(t) for t in targets)
         if self.container_titles and not self.journals:
             titles = [t.strip() for t in _as_list(item.get("container-title"))]
             if any(t in self.container_titles for t in titles):
@@ -280,6 +279,31 @@ class CrossrefSelector:
                 # publisher prefix would claim every review of every journal under it (D-054).
                 return False
         return any(t.doi and self.doi_in_scope(t.doi) for t in targets if not t.flag)
+
+    def _under_prefix(self, doi: str) -> bool:
+        return any(doi.startswith(p.lower() + "/") for p in self.prefixes)
+
+    def _is_external_target(self, target: "ReviewTarget") -> bool:
+        """Valid target outside the prefixes of the row.
+
+        A URL target identifies a work outside the row's prefix by construction.
+        """
+        if target.flag or not (target.doi or target.raw):
+            return False
+        return not target.doi or not self._under_prefix(target.doi)
+
+    def review_work_targets(self, targets: list["ReviewTarget"]) -> list["ReviewTarget"]:
+        """Targets of a claimed evaluation record that the row keeps as relation lines.
+
+        A row with ``target_filter: external`` and no ``review_doi_regex`` owns no
+        work records: its works are the external targets of its evaluation records
+        (D-049). A valid target under a prefix of the row creates no work and is not
+        written to the interim file of the row. Flagged targets are kept as they are.
+        Every other row keeps every target.
+        """
+        if self.target_filter != "external" or self.review_doi_regex:
+            return list(targets)
+        return [t for t in targets if t.flag or not (t.doi and self._under_prefix(t.doi))]
 
 
 @dataclass(frozen=True)
